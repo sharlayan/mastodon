@@ -2,6 +2,7 @@ import { authenticateFallback } from './auth.js';
 import * as antenna from './antenna.js';
 import { createDomainFilter } from './domain_filter.js';
 import { normalizeLanguage } from './language.js';
+import { loadSensitizedAccountIds, sensitizePayload } from './media_sensitization.js';
 import { createMisskeyExtension } from './misskey.js';
 
 const dispatchCallbacks = (callbacks, message, onError) => {
@@ -36,6 +37,14 @@ const createStreamingExtensions = (deps) => {
       payload.language = normalizeLanguage(payload.language);
       return createDomainFilter(req, payload);
     },
+    async refreshMediaSensitizations(req) {
+      try {
+        req.sensitizedAccountIds = await loadSensitizedAccountIds(deps.pgPool, req.accountId);
+      } catch (err) {
+        deps.logger.warn({ err, accountId: req.accountId }, 'Unable to load media sensitizations');
+      }
+    },
+    sensitizePayload,
     dispatchCallbacks,
   };
 };

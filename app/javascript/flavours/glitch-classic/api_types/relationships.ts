@@ -16,5 +16,6 @@ export interface ApiRelationshipJSON {
   notifying: boolean;
   requested_by: boolean;
   requested: boolean;
+  sensitizing_media: boolean;
   showing_reblogs: boolean;
 }

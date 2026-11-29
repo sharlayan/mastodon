@@ -3,7 +3,7 @@
 class AccountRelationshipsPresenter
   attr_reader :following, :followed_by, :blocking, :blocked_by,
               :muting, :requested, :requested_by, :domain_blocking, :domain_muting,
-              :endorsed, :account_note
+              :endorsed, :account_note, :sensitizing_media
 
   def initialize(accounts, current_account_id, **options)
     @accounts = accounts.to_a
@@ -22,6 +22,7 @@ class AccountRelationshipsPresenter
 
     @domain_blocking = domain_blocking_map
     @domain_muting   = domain_muting_map
+    @sensitizing_media = sensitizing_media_map
 
     cache_uncached!
 
@@ -84,6 +85,11 @@ class AccountRelationshipsPresenter
     Rails.cache.write_multi(to_cache, expires_in: 1.day)
 
     @accounts.to_h { |account| [account.id, mutes_by_domain[account.domain]] }
+  end
+
+  def sensitizing_media_map
+    sensitized_ids = AccountMediaSensitization.target_account_ids_for(@current_account_id)
+    @account_ids.index_with { |account_id| sensitized_ids.include?(account_id) }
   end
 
   def cached

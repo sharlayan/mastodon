@@ -4,6 +4,7 @@ module Sharlayan::DeleteAccountServiceExtensions
   PURGED_ASSOCIATIONS_WITHOUT_SIDE_EFFECTS = %w(
     reaction_mutes
     avatar_decoration_mutes
+    media_sensitizations
     favorite_emojis
     status_read_receipts
     page_daily_statistics

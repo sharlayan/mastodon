@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_27_094600) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_29_184900) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -58,6 +58,15 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_27_094600) do
     t.boolean "hide_from_home", default: false, null: false
     t.datetime "updated_at", null: false
     t.index ["account_id", "domain"], name: "index_account_domain_mutes_on_account_id_and_domain", unique: true
+  end
+
+  create_table "account_media_sensitizations", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "target_account_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id", "target_account_id"], name: "index_account_media_sensitizations_on_account_and_target", unique: true
+    t.index ["target_account_id"], name: "index_account_media_sensitizations_on_target_account_id"
   end
 
   create_table "account_migrations", force: :cascade do |t|
@@ -2680,6 +2689,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_27_094600) do
   add_foreign_key "account_conversations", "conversations", on_delete: :cascade
   add_foreign_key "account_deletion_requests", "accounts", on_delete: :cascade
   add_foreign_key "account_domain_blocks", "accounts", name: "fk_206c6029bd", on_delete: :cascade
+  add_foreign_key "account_media_sensitizations", "accounts", column: "target_account_id", on_delete: :cascade
+  add_foreign_key "account_media_sensitizations", "accounts", on_delete: :cascade
   add_foreign_key "account_migrations", "accounts", column: "target_account_id", on_delete: :nullify
   add_foreign_key "account_migrations", "accounts", on_delete: :cascade
   add_foreign_key "account_moderation_notes", "accounts", column: "target_account_id", on_delete: :cascade

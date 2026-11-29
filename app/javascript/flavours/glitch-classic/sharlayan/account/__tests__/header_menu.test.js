@@ -18,12 +18,14 @@ vi.mock('flavours/glitch-classic/initial_state', async (importOriginal) => {
 
 const api = vi.hoisted(() => ({
   post: vi.fn(),
+  delete: vi.fn(),
   mute: vi.fn(),
 }));
 
 vi.mock('flavours/glitch-classic/api', async (importOriginal) => ({
   ...(await importOriginal()),
   apiRequestPost: api.post,
+  apiRequestDelete: api.delete,
 }));
 
 vi.mock('flavours/glitch-classic/actions/reaction_mutes', () => ({
@@ -189,5 +191,36 @@ describe('sharlayan admin decoration items', () => {
     expect(
       headerMenu.sharlayanAdminDomainDecorationItems(context()),
     ).toEqual([]);
+  });
+});
+
+describe('sharlayanMediaSensitizationItems', () => {
+  const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
+
+  it('toggles the forced sensitive media relationship and stores the result', async () => {
+    api.post.mockResolvedValueOnce({ id: '1', sensitizing_media: true });
+    const enable = context();
+    const [enableItem] = headerMenu.sharlayanMediaSensitizationItems(enable);
+    expect(enableItem.text).toBe('account.menu.sensitize_media');
+    enableItem.action();
+    await settle();
+    expect(api.post).toHaveBeenLastCalledWith('v1/accounts/1/media_sensitization');
+    expect(enable.dispatch.mock.calls[0][0].payload.relationships).toEqual([
+      { id: '1', sensitizing_media: true },
+    ]);
+    expect(enable.dispatch.mock.calls[1][0].payload.message.id).toBe(
+      'account.menu.sensitize_media_done',
+    );
+
+    api.delete.mockResolvedValueOnce({ id: '1', sensitizing_media: false });
+    const disable = context({ relationship: { sensitizing_media: true } });
+    const [disableItem] = headerMenu.sharlayanMediaSensitizationItems(disable);
+    expect(disableItem.text).toBe('account.menu.unsensitize_media');
+    disableItem.action();
+    await settle();
+    expect(api.delete).toHaveBeenLastCalledWith('v1/accounts/1/media_sensitization');
+    expect(disable.dispatch.mock.calls[1][0].payload.message.id).toBe(
+      'account.menu.unsensitize_media_done',
+    );
   });
 });

@@ -4,6 +4,7 @@ import { defineMessages } from 'react-intl';
 import { isFulfilled } from '@reduxjs/toolkit';
 
 import { refetchAccount } from '@/flavours/glitch-classic/actions/accounts';
+import { fetchRelationshipsSuccess } from '@/flavours/glitch-classic/actions/accounts_typed';
 import {
   showAlert,
   showAlertForError,
@@ -13,7 +14,11 @@ import {
   unmuteDomain,
 } from '@/flavours/glitch-classic/actions/domain_mutes';
 import { createReactionMute } from '@/flavours/glitch-classic/actions/reaction_mutes';
-import { apiRequestPost } from '@/flavours/glitch-classic/api';
+import {
+  apiRequestDelete,
+  apiRequestPost,
+} from '@/flavours/glitch-classic/api';
+import type { ApiRelationshipJSON } from '@/flavours/glitch-classic/api_types/relationships';
 import {
   avatarDecorationsEnabled,
   showAvatarDecorations,
@@ -57,6 +62,24 @@ const messages = defineMessages({
   muteDomainReactions: {
     id: 'account.menu.mute_domain_reactions',
     defaultMessage: "Don't receive reactions from {domain}",
+  },
+  sensitizeMedia: {
+    id: 'account.menu.sensitize_media',
+    defaultMessage: "Always mark {name}'s media as sensitive",
+  },
+  unsensitizeMedia: {
+    id: 'account.menu.unsensitize_media',
+    defaultMessage: "Stop marking {name}'s media as sensitive",
+  },
+  sensitizeMediaDone: {
+    id: 'account.menu.sensitize_media_done',
+    defaultMessage:
+      "{name}'s media will be marked as sensitive in posts loaded from now on",
+  },
+  unsensitizeMediaDone: {
+    id: 'account.menu.unsensitize_media_done',
+    defaultMessage:
+      "{name}'s media will no longer be forced sensitive in posts loaded from now on",
   },
   muteDecorationsDone: {
     id: 'account.menu.mute_decorations_done',
@@ -133,6 +156,43 @@ export function sharlayanDomainMuteItems({
       dangerous: true,
       icon: VolumeOffIcon,
       iconId: 'domain-mute',
+    },
+  ];
+}
+
+export function sharlayanMediaSensitizationItems({
+  account,
+  relationship,
+  dispatch,
+  intl,
+}: SharlayanMenuContext): MenuItem[] {
+  const sensitizing = relationship?.sensitizing_media ?? false;
+  const url = `v1/accounts/${account.id}/media_sensitization` as const;
+
+  return [
+    {
+      text: intl.formatMessage(
+        sensitizing ? messages.unsensitizeMedia : messages.sensitizeMedia,
+        { name: account.username },
+      ),
+      action: () => {
+        (sensitizing
+          ? apiRequestDelete<ApiRelationshipJSON>(url)
+          : apiRequestPost<ApiRelationshipJSON>(url)
+        )
+          .then((updated) => {
+            dispatch(fetchRelationshipsSuccess({ relationships: [updated] }));
+            dispatch(
+              showAlert({
+                message: sensitizing
+                  ? messages.unsensitizeMediaDone
+                  : messages.sensitizeMediaDone,
+                values: { name: account.username },
+              }),
+            );
+          })
+          .catch((error: unknown) => dispatch(showAlertForError(error)));
+      },
     },
   ];
 }
