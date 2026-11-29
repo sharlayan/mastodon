@@ -7,6 +7,26 @@ module Sharlayan::Account::Interactions
 
   included do
     has_many :domain_mutes, class_name: 'AccountDomainMute', dependent: :destroy
+    has_many :media_sensitizations, class_name: 'AccountMediaSensitization', inverse_of: :account, dependent: :delete_all
+    has_many :media_sensitizations_targeting_account, class_name: 'AccountMediaSensitization', foreign_key: :target_account_id, inverse_of: :target_account, dependent: :delete_all
+  end
+
+  def sensitize_media!(other_account)
+    @media_sensitized_account_ids = nil
+    media_sensitizations.find_or_create_by!(target_account: other_account)
+  end
+
+  def unsensitize_media!(other_account)
+    @media_sensitized_account_ids = nil
+    media_sensitizations.find_by(target_account: other_account)&.destroy
+  end
+
+  def sensitizing_media?(other_account)
+    media_sensitized_account_ids.include?(other_account.id)
+  end
+
+  def media_sensitized_account_ids
+    @media_sensitized_account_ids ||= AccountMediaSensitization.target_account_ids_for(id)
   end
 
   def mute_domain!(other_domain, hide_from_home: nil)

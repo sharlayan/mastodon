@@ -3,6 +3,7 @@
 class REST::StatusSerializer < ActiveModel::Serializer
   include FormattingHelper
   include Sharlayan::RESTStatusSerialization
+  include Sharlayan::ViewerMediaSensitization
 
   # Please update `app/javascript/mastodon/api_types/statuses.ts` when making changes to the attributes
 
@@ -93,7 +94,7 @@ class REST::StatusSerializer < ActiveModel::Serializer
     if current_user? && current_user.account_id == object.account_id
       object.sensitive
     else
-      object.account.sensitized? || object.sensitive
+      object.account.sensitized? || object.sensitive || sensitized_by_viewer?(object.account_id)
     end
   end
 

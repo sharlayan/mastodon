@@ -23,6 +23,7 @@ const RelationshipFactory = Record<RelationshipShape>({
   notifying: false,
   requested_by: false,
   requested: false,
+  sensitizing_media: false,
   showing_reblogs: false,
 });
 

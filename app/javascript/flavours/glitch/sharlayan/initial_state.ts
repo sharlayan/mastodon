@@ -139,7 +139,7 @@ export const readSharlayanInitialState = (
       getMeta('avatar_decoration_shape') ?? (isSignedIn ? 'none' : 'round'),
     forceRoundAvatar: getMeta('force_round_avatar') ?? false,
     adminTimelineEnabled: getMeta('admin_timeline_enabled') === true,
-    adminTimelineOwnerViewer: getMeta('admin_timeline_owner_viewer'),
+    adminTimelineOwnerViewer: getMeta('admin_timeline_owner_viewer') === true,
     softHideDeletion: getMeta('soft_hide_deletion') === true,
     userThemesEnabled: getMeta('user_themes_enabled') !== false,
     serverStoredAccountSwitchingEnabled:

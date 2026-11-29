@@ -5,7 +5,8 @@ class REST::RelationshipSerializer < ActiveModel::Serializer
 
   attributes :id, :following, :showing_reblogs, :notifying, :languages, :followed_by,
              :blocking, :blocked_by, :muting, :muting_notifications, :muting_expires_at,
-             :requested, :requested_by, :domain_blocking, :domain_muting, :endorsed, :note
+             :requested, :requested_by, :domain_blocking, :domain_muting, :endorsed, :note,
+             :sensitizing_media
 
   def id
     object.id.to_s
@@ -70,6 +71,10 @@ class REST::RelationshipSerializer < ActiveModel::Serializer
 
   def domain_muting
     instance_options[:relationships].domain_muting[object.id] || false
+  end
+
+  def sensitizing_media
+    instance_options[:relationships].sensitizing_media[object.id] || false
   end
 
   def endorsed

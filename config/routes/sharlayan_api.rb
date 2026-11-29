@@ -130,6 +130,7 @@ namespace :api, format: false do
     end
 
     resource :domain_mutes, only: [:show, :create, :destroy]
+    resources :media_sensitizations, only: :index
 
     resources :account_switches, only: [:index, :destroy] do
       collection do
@@ -150,6 +151,7 @@ namespace :api, format: false do
         resources :page_series, only: :index
         resources :antennas, only: :index
         resources :exclude_antennas, only: :index
+        resource :media_sensitization, only: [:create, :destroy]
       end
 
       member do

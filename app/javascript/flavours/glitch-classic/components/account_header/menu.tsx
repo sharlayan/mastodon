@@ -51,6 +51,7 @@ import {
   sharlayanAdminAccountDecorationItems,
   sharlayanAdminDomainDecorationItems,
   sharlayanDomainMuteItems,
+  sharlayanMediaSensitizationItems,
   sharlayanReactionMuteItems,
   sharlayanRefetchProfileItems,
 } from '@/flavours/glitch-classic/sharlayan/account/header_menu';
@@ -579,6 +580,7 @@ function getMenuItems({
     items.push(...sharlayanDomainMuteItems(sharlayanContext));
   }
 
+  items.push(null, ...sharlayanMediaSensitizationItems(sharlayanContext));
   items.push(...sharlayanReactionMuteItems(sharlayanContext));
 
   if (

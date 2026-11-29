@@ -2,6 +2,7 @@
 
 class REST::StatusEditSerializer < ActiveModel::Serializer
   include FormattingHelper
+  include Sharlayan::ViewerMediaSensitization
 
   has_one :account, serializer: REST::AccountSerializer
 
@@ -13,6 +14,10 @@ class REST::StatusEditSerializer < ActiveModel::Serializer
   has_one :quote, serializer: REST::QuoteSerializer, if: -> { object.quote_id.present? }
 
   attribute :poll, if: -> { object.poll_options.present? }
+
+  def sensitive
+    object.sensitive || sensitized_by_viewer?(object.status.account_id)
+  end
 
   def content
     status_content_format(object)

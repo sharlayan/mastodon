@@ -68,6 +68,7 @@ initializeLogLevel(process.env, environment);
  *   necessaryScopes: string[]
  *   externalClient: boolean
  *   customEmojiMutes: unknown[]
+ *   sensitizedAccountIds?: Set<string>
  * }} Request
  */
 
@@ -492,6 +493,7 @@ const startServer = async () => {
     req.customEmojiMutes = req.externalClient ? await loadCustomEmojiMutes(req.accountId) : [];
     req.extraPermissions = result.rows[0].extra_permissions ?? 0;
     req.adminTimelineOwnerViewer = result.rows[0].admin_timeline_owner_viewer === true;
+    await extensions.refreshMediaSensitizations(req);
 
     return {
       accessTokenId: result.rows[0].id,
@@ -638,6 +640,8 @@ const startServer = async () => {
         }).catch((err) => {
           req.log.warn({ err }, `Unable to refresh custom emoji mute cache for ${req.accountId}`);
         });
+      } else if (event === 'media_sensitizations_changed') {
+        void extensions.refreshMediaSensitizations(req);
       }
     };
   };
@@ -797,6 +801,7 @@ const startServer = async () => {
      * @param {object|string} payload
      */
     const transmit = (event, payload) => {
+      payload = extensions.sensitizePayload(req, payload);
       if (req.externalClient && req.customEmojiMutes?.length > 0 && payload && typeof payload === 'object') {
         if (mutedReactionNotification(payload, req.customEmojiMutes)) return;
         payload = structuredClone(payload);
