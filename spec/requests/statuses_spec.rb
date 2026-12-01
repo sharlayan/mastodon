@@ -127,6 +127,27 @@ RSpec.describe 'Statuses' do
             expect(response.body)
               .to include(status.text)
           end
+
+          context 'with a Drive video attachment' do
+            let(:drive_file) { account.drive_files.create!(file: attachment_fixture('attachment.jpg')) }
+            let!(:media) do
+              drive_file.build_pointer(account).tap do |pointer|
+                pointer.type = :video
+                pointer.status = status
+                pointer.save!
+              end
+            end
+
+            it 'renders a player card with Drive resolver URLs', :aggregate_failures do
+              subject
+
+              expect(response).to have_http_status(200)
+              expect(response.parsed_body)
+                .to have_css("meta[property='og:image'][content='#{drive_media_url(media.drive_access_key, :small)}']", visible: :all)
+                .and have_css("meta[property='og:video'][content='#{drive_media_url(media.drive_access_key, :original)}']", visible: :all)
+                .and have_css("meta[property='twitter:card'][content='player']", visible: :all)
+            end
+          end
         end
 
         context 'with JSON' do
