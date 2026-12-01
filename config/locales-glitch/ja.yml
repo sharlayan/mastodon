@@ -55,7 +55,7 @@ ja:
   flavours:
     glitch-classic:
       description: 既存のglitch機能を維持し、サーバーやブラウザーの新インターフェース設定にかかわらず旧インターフェースを使用します。
-      name: Glitch Legacy
+      name: Glitch 4.x テーマ
   generic:
     edit: 編集
     use_this: これを使う

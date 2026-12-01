@@ -52,7 +52,7 @@ en:
   flavours:
     glitch-classic:
       description: Keeps existing glitch features and uses the legacy interface regardless of server or browser redesign settings.
-      name: Glitch Legacy
+      name: Glitch 4.x theme
   generic:
     edit: Edit
     use_this: Use this
