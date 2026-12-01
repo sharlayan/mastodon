@@ -9,6 +9,22 @@ html .icon-button .icon-repeat {
 
 .layout-single-column,
 .layout-multiple-columns {
+  .ui__navigation-bar__item .icon-bars {
+    @include icons.icon(menu, $size: 22px);
+
+    > path {
+      display: none;
+    }
+  }
+
+  .ui__navigation-bar__item--floating-compose .icon {
+    @include icons.icon(pen-nib, $size: 24px);
+
+    > path {
+      display: none;
+    }
+  }
+
   // Replace bookmark icon
   .status .icon-button:hover:focus .icon-bookmark,
   .status .icon-button:focus .icon-bookmark,

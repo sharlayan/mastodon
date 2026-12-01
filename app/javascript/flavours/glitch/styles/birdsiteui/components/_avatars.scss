@@ -1,21 +1,6 @@
 // Avatars, borders, hover/focus effects
 .layout-single-column,
 .layout-multiple-columns {
-  // Avatar
-  .status__avatar[style='width: 46px; height: 46px;'],
-  .account__avatar[style='width: 46px; height: 46px;'],
-  .status__avatar {
-    // Need to override inline styles
-    height: var(--size-avatar) !important;
-    max-height: var(--size-avatar) !important;
-    max-width: var(--size-avatar) !important;
-    min-height: var(--size-avatar) !important;
-    min-width: var(--size-avatar) !important;
-
-    // Need to override inline styles
-    width: var(--size-avatar) !important;
-  }
-
   // Improve "others you know follow" avatar group
   .avatar-group--compact .account__avatar {
     box-shadow: none;
@@ -93,5 +78,13 @@
   .search__popout em,
   .search-popout em {
     color: var(--color-light-text);
+  }
+
+  .account__avatar__decoration-layer,
+  .account__avatar__decoration {
+    background-color: transparent !important;
+    border: unset !important;
+    border-radius: unset !important;
+    box-shadow: unset !important;
   }
 }

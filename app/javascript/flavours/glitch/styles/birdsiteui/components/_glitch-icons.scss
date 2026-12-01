@@ -1,0 +1,231 @@
+@use '../variables/icon-mixin' as icons;
+
+.layout-single-column,
+.layout-multiple-columns {
+  .notification__filter-bar .icon-add_reaction {
+    background-color: currentColor;
+    background-image: none;
+    @include icons.icon-glyph(emoji);
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: var(--size-icon) var(--size-icon);
+    mask-size: var(--size-icon) var(--size-icon);
+  }
+
+  .status__action-bar .icon-mood,
+  .detailed-status__action-bar .icon-mood {
+    background: var(--color-dim);
+    @include icons.icon-glyph(emoji);
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: var(--size-icon) var(--size-icon);
+    mask-size: var(--size-icon) var(--size-icon);
+  }
+
+  .column-link .icon-campaign,
+  .column-link .icon-manufacturing,
+  .column-link .icon-cogs,
+  .column-link .icon-puzzle-piece,
+  .column-link .icon-mood,
+  .column-link .icon-calendar,
+  .column-link .icon-drafts,
+  .column-link .icon-note-stack-add,
+  .column-link .icon-inventory-2,
+  .column-link .icon-group,
+  .column-link .icon-users,
+  .column-link .icon-description,
+  .column-link .icon-cloud,
+  .column-link .icon-radar,
+  .column-link .icon-chat {
+    background-image: none;
+    background-color: var(--color-text-primary);
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: var(--size-icon) var(--size-icon);
+    mask-size: var(--size-icon) var(--size-icon);
+  }
+
+  .column-link .icon-users path {
+    display: none;
+  }
+
+  .column-link .icon-campaign {
+    @include icons.icon-glyph(megaphone);
+  }
+
+  .column-link .icon-manufacturing {
+    @include icons.icon-glyph(binocular);
+  }
+
+  .column-link .icon-cogs {
+    @include icons.icon-glyph(app-settings);
+  }
+
+  .column-link .icon-puzzle-piece {
+    @include icons.icon-glyph(puzzle);
+  }
+
+  .column-link .icon-mood {
+    @include icons.icon-glyph(emoji);
+  }
+
+  .column-link .icon-calendar {
+    @include icons.icon-glyph(calendar);
+  }
+
+  .column-link .icon-drafts {
+    @include icons.icon-glyph(drafts);
+  }
+
+  .column-link .icon-note-stack-add {
+    @include icons.icon-glyph(clips);
+  }
+
+  .column-link .icon-inventory-2 {
+    @include icons.icon-glyph(archive);
+  }
+
+  .column-link .icon-group {
+    @include icons.icon-glyph(group);
+  }
+
+  .column-link .icon-users {
+    @include icons.icon-glyph(community);
+  }
+
+  .column-link .icon-radar {
+    @include icons.icon-glyph(antenna);
+  }
+
+  .column-link .icon-description {
+    @include icons.icon-glyph(pages);
+  }
+
+  .column-link .icon-cloud {
+    @include icons.icon-glyph(cloud);
+  }
+
+  .column-link .icon-chat {
+    @include icons.icon-glyph(chat);
+  }
+
+  .column-link.active .icon-campaign {
+    @include icons.icon-glyph(megaphone, fill);
+  }
+
+  .column-link.active .icon-manufacturing {
+    @include icons.icon-glyph(binocular, fill);
+  }
+
+  .column-link.active .icon-cogs {
+    @include icons.icon-glyph(app-settings, fill);
+  }
+
+  .column-link.active .icon-puzzle-piece {
+    @include icons.icon-glyph(puzzle, fill);
+  }
+
+  .column-link.active .icon-mood {
+    @include icons.icon-glyph(emoji, fill);
+  }
+
+  .column-link.active .icon-calendar {
+    @include icons.icon-glyph(calendar, fill);
+  }
+
+  .column-link.active .icon-drafts {
+    @include icons.icon-glyph(drafts, fill);
+  }
+
+  .column-link.active .icon-note-stack-add {
+    @include icons.icon-glyph(clips, fill);
+  }
+
+  .column-link.active .icon-inventory-2 {
+    @include icons.icon-glyph(archive, fill);
+  }
+
+  .column-link.active .icon-group {
+    @include icons.icon-glyph(group, fill);
+  }
+
+  .column-link.active .icon-users {
+    @include icons.icon-glyph(community, fill);
+  }
+
+  .column-link.active .icon-description {
+    @include icons.icon-glyph(pages, fill);
+  }
+
+  .column-link.active .icon-radar {
+    @include icons.icon-glyph(antenna, fill);
+  }
+
+  .column-link.active .icon-chat {
+    @include icons.icon-glyph(chat, fill);
+  }
+
+  .item-list .lists__item__title .page-list-item__main-icon path,
+  .lists__item__title .page-list-item__main-icon path,
+  .item-list .lists__item__title .page-list-item__visibility-icon path,
+  .lists__item__title .page-list-item__visibility-icon path {
+    display: unset;
+  }
+}
+
+.app-body {
+  .inline-compose-shell__tab .icon-home path,
+  .inline-compose-shell__tab .icon-users path {
+    display: none;
+  }
+
+  .inline-compose-shell__tab .icon-globe > path,
+  .inline-compose-shell__add-button .icon-plus > path {
+    display: none;
+  }
+
+  .inline-compose-shell__tab .icon-globe {
+    @include icons.icon(planet, $color: currentcolor);
+  }
+
+  .inline-compose-shell__tab.active .icon-globe {
+    @include icons.icon-glyph(planet, fill);
+  }
+
+  .inline-compose-shell__add-button .icon-plus {
+    @include icons.icon(plus, $color: currentcolor);
+  }
+
+  .inline-compose-shell__tab .icon-home,
+  .inline-compose-shell__tab .icon-users {
+    background-color: currentColor;
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+  }
+
+  .inline-compose-shell__tab .icon-home {
+    @include icons.icon-glyph(home);
+  }
+
+  .inline-compose-shell__tab .icon-users {
+    @include icons.icon-glyph(community);
+  }
+
+  .inline-compose-shell__tab.active .icon-home {
+    @include icons.icon-glyph(home, fill);
+  }
+
+  .inline-compose-shell__tab.active .icon-users {
+    @include icons.icon-glyph(community, fill);
+  }
+}
