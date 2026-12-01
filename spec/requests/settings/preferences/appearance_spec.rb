@@ -4,7 +4,9 @@ require 'rails_helper'
 
 RSpec.describe 'Settings Preferences Appearance' do
   describe 'GET /settings/preferences/appearance' do
-    before { sign_in Fabricate(:user) }
+    let(:user) { Fabricate(:user) }
+
+    before { sign_in user }
 
     it 'renders the theme selector with standard label spacing and both legacy glitch skins' do
       get settings_preferences_appearance_path
@@ -24,6 +26,19 @@ RSpec.describe 'Settings Preferences Appearance' do
 
       expect(response).to have_http_status(200)
       expect(response.parsed_body.at_css('select#theme')).to be_nil
+    end
+
+    it 'restores the legacy settings columns only for the legacy flavour' do
+      %w(glitch-classic glitch).each do |flavour|
+        user.settings.update(flavour: flavour, skin: 'default')
+        user.save!
+
+        get settings_preferences_appearance_path
+
+        expect(response).to have_http_status(200)
+        expect(response.parsed_body.at_css('html')['data-user-flavour']).to eq(flavour)
+        expect(response.parsed_body.css('.admin-wrapper > .sidebar-wrapper--empty').size).to eq(flavour == 'glitch-classic' ? 1 : 0)
+      end
     end
   end
 
