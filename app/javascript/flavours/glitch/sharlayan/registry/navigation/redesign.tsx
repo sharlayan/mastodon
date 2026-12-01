@@ -446,15 +446,6 @@ export const SharlayanRedesignAccountMenuItems: React.FC = () => {
         defaultMessage: 'Muted words',
       }),
     },
-    null,
-    {
-      text: intl.formatMessage({
-        id: 'navigation_bar.app_settings',
-        defaultMessage: 'App settings',
-      }),
-      action: () =>
-        dispatch(openModal({ modalType: 'SETTINGS', modalProps: {} })),
-    },
   ];
 
   extendSharlayanMoreMenuItems(items, intl.formatMessage, () =>

@@ -418,7 +418,7 @@ describe('Sharlayan redesign navigation', () => {
     expect(paths()).toEqual(['/antennas', '/antennas/two', '/antennas/one']);
   });
 
-  it('connects custom mute screens, account switching, and app settings', () => {
+  it('connects custom mute screens and account switching', () => {
     renderNavigation(<SharlayanRedesignAccountMenuItems />);
 
     expect(paths()).toEqual([
@@ -433,11 +433,6 @@ describe('Sharlayan redesign navigation', () => {
     expect(context.dispatch).toHaveBeenLastCalledWith({
       type: 'OPEN_MODAL',
       payload: { modalType: 'ACCOUNT_SWITCHER', modalProps: {} },
-    });
-    fireEvent.click(screen.getByRole('button', { name: 'App settings' }));
-    expect(context.dispatch).toHaveBeenLastCalledWith({
-      type: 'OPEN_MODAL',
-      payload: { modalType: 'SETTINGS', modalProps: {} },
     });
   });
 

@@ -7,8 +7,11 @@ $sidebar-width: 300px;
 $content-width: 840px;
 
 .admin-wrapper {
-  display: flex;
-  justify-content: center;
+  display: grid;
+  grid-template-columns:
+    minmax($sidebar-width, 1fr)
+    minmax(0, $content-width)
+    minmax(0, 1fr);
   box-sizing: border-box;
   width: 100%;
   min-height: 100vh;
@@ -165,13 +168,17 @@ $content-width: 840px;
   }
 
   .content-wrapper {
+    grid-column: 2;
     box-sizing: border-box;
     width: 100%;
+    min-width: 0;
     max-width: $content-width;
     flex: 1 1 auto;
   }
 
   @media screen and (max-width: ($content-width + $sidebar-width)) {
+    grid-template-columns: $sidebar-width minmax(0, 1fr);
+
     .sidebar-wrapper--empty {
       display: none;
     }

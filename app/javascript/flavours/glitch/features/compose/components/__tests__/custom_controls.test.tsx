@@ -9,6 +9,8 @@ import type { Map as ImmutableMap } from 'immutable';
 
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 
+import koMessages from '@/flavours/glitch/locales/ko.json';
+
 import { ComposeCustomControls, ComposeMfmHint } from '../custom_controls';
 import { ComposeCustomSettings } from '../custom_settings';
 import { ComposeUploadButton, ComposeSideArmButton } from '../footer';
@@ -166,8 +168,17 @@ vi.mock('@/flavours/glitch/components/button', () => ({
 vi.mock('@/flavours/glitch/components/menu', () => ({
   Menu: ({ children }: { children: ReactNode }) => <div>{children}</div>,
   MenuList: ({ children }: { children: ReactNode }) => <div>{children}</div>,
-  MenuItemGroup: ({ children }: { children: ReactNode }) => (
-    <div>{children}</div>
+  MenuItemGroup: ({
+    children,
+    label,
+  }: {
+    children: ReactNode;
+    label?: ReactNode;
+  }) => (
+    <div>
+      {label}
+      {children}
+    </div>
   ),
   MenuItemDivider: () => <hr />,
   MenuTrigger: ({
@@ -252,6 +263,26 @@ beforeEach(() => {
 afterEach(cleanup);
 
 describe('redesign custom compose controls', () => {
+  it('localizes glitch formatting and federation settings in Korean', () => {
+    render(
+      <IntlProvider locale='ko' messages={koMessages}>
+        <GlitchSettings />
+      </IntlProvider>,
+    );
+
+    expect(screen.getByText('glitch-soc 설정')).toBeTruthy();
+    expect(
+      screen.getByRole('button', { name: '마크다운 서식 사용' }),
+    ).toBeTruthy();
+    expect(screen.getByRole('button', { name: '스레드 모드' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: '이 서버에만 게시' }));
+    expect(context.dispatch).toHaveBeenCalledWith({
+      type: 'CHANGE_OPTION',
+      name: 'do_not_federate',
+      value: true,
+    });
+  });
+
   it('selects circles, opens clip selection and loads or saves server drafts through existing actions', () => {
     renderControls(<ComposeCustomControls />);
     fireEvent.click(screen.getByRole('button', { name: 'Friends' }));

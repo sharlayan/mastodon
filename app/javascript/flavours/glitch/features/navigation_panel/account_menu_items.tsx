@@ -5,6 +5,7 @@ import { FormattedMessage } from 'react-intl';
 import {
   UserIcon,
   GearIcon,
+  SlidersHorizontalIcon,
   CirclesFourIcon,
   HeartIcon,
   BookmarkSimpleIcon,
@@ -47,6 +48,10 @@ export const AccountMenuItems: React.FC<{
     dispatch(openModal({ modalType: 'CONFIRM_LOG_OUT', modalProps: {} }));
   }, [dispatch]);
 
+  const openAppSettings = useCallback(() => {
+    dispatch(openModal({ modalType: 'SETTINGS', modalProps: {} }));
+  }, [dispatch]);
+
   if (!accountId) {
     return null;
   }
@@ -67,6 +72,13 @@ export const AccountMenuItems: React.FC<{
       <MenuItemLink as='a' href='/settings/preferences' icon={GearIcon}>
         <FormattedMessage id='tabs_bar.settings' defaultMessage='Settings' />
       </MenuItemLink>
+
+      <MenuItem icon={SlidersHorizontalIcon} onClick={openAppSettings}>
+        <FormattedMessage
+          id='navigation_bar.app_settings'
+          defaultMessage='App settings'
+        />
+      </MenuItem>
 
       <MenuItemDivider />
 

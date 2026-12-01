@@ -341,7 +341,7 @@ export const ChatMessage = ({ conversationId, statusId, prevStatusId, nextStatus
 
               {showContent && (
                 <>
-                  <StatusContent status={plainDisplayStatus} />
+                  <StatusContent status={plainDisplayStatus} className='chat-message__text' />
 
                   {renderMedia()}
                 </>

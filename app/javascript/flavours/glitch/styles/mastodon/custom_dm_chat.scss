@@ -281,7 +281,7 @@
     overflow-y: auto;
     overflow-x: hidden;
 
-    .status__content {
+    .chat-message__text {
       color: inherit;
       padding: 0;
     }
@@ -299,9 +299,9 @@
       overflow: hidden;
     }
 
-    .status__content + .media-gallery,
-    .status__content + .audio-player,
-    .status__content + .video-player {
+    .chat-message__text + .media-gallery,
+    .chat-message__text + .audio-player,
+    .chat-message__text + .video-player {
       margin-top: 8px;
     }
   }
@@ -331,7 +331,7 @@
       background: var(--color-bg-brand-base);
       color: var(--color-text-on-brand-base);
 
-      .status__content a {
+      .chat-message__text a {
         color: inherit;
         text-decoration: underline;
       }
@@ -375,7 +375,7 @@
       overflow: visible;
     }
 
-    .chat-message__bubble .status__content__text img.emojione.custom-emoji {
+    .chat-message__bubble .chat-message__text img.emojione.custom-emoji {
       display: block;
       width: 128px;
       height: 128px;
@@ -386,7 +386,7 @@
 
     &.chat-message--sticker-multiple
       .chat-message__bubble
-      .status__content__text
+      .chat-message__text
       img.emojione.custom-emoji {
       display: inline-block;
       width: 64px;
