@@ -3491,7 +3491,7 @@ a.status-card {
   inset-inline-end: 0;
   bottom: 0;
   opacity: 1;
-  background: var(--color-bg-overlay);
+  background: var(--color-modal-overlay, var(--color-bg-overlay));
   transition: background 0.5s;
 }
 
