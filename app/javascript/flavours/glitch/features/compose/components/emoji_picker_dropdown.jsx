@@ -20,8 +20,8 @@ import {
 } from '@/sharlayan/emoji_picker/favorites';
 import {
   computeEmojiPickerStyle,
-  EmojiPickerSizeObserver,
   loadEmojiPickerSize,
+  observeEmojiPickerSize,
 } from '@/sharlayan/emoji_picker/picker_size';
 
 import { EmojiPicker as EmojiPickerAsync } from '../../ui/util/async-components';
@@ -189,23 +189,9 @@ class EmojiPickerMenuImpl extends PureComponent {
   state = {
     modifierOpen: false,
     readyToFocus: false,
-    pickerSize: loadEmojiPickerSize(),
   };
 
-  sizeObserver = new EmojiPickerSizeObserver((pickerSize) => {
-    this.setState({ pickerSize });
-  }, () => !this.isHeldByScreen());
-
-  isHeldByScreen = () => {
-    if (!this.props.fitToViewport || !this.node) return false;
-
-    const style = getComputedStyle(this.node);
-    const maxHeight = parseFloat(style.maxHeight);
-    const maxWidth = parseFloat(style.maxWidth);
-
-    return (Number.isFinite(maxHeight) && this.node.offsetHeight >= maxHeight - 1) ||
-      (Number.isFinite(maxWidth) && this.node.offsetWidth >= maxWidth - 1);
-  };
+  pickerSize = loadEmojiPickerSize();
 
   componentDidMount() {
     // Because of https://github.com/react-bootstrap/react-bootstrap/issues/2614 we need
@@ -219,13 +205,9 @@ class EmojiPickerMenuImpl extends PureComponent {
     });
   }
 
-  componentWillUnmount() {
-    this.sizeObserver.dispose();
-  }
-
-  setRef = c => {
-    this.node = c;
-    this.sizeObserver.observe(this.node);
+  setRef = node => {
+    this.node = node;
+    return observeEmojiPickerSize(node);
   };
 
   getI18n = () => {
@@ -282,9 +264,9 @@ class EmojiPickerMenuImpl extends PureComponent {
 
     const title = intl.formatMessage(messages.emoji);
 
-    const { modifierOpen, pickerSize } = this.state;
+    const { modifierOpen } = this.state;
 
-    const pickerStyle = computeEmojiPickerStyle(style, pickerSize);
+    const pickerStyle = computeEmojiPickerStyle(style, this.pickerSize);
 
     return (
       <div className={classNames('emoji-picker-dropdown__menu', { selecting: modifierOpen, 'emoji-picker-dropdown__menu--fit': fitToViewport })} style={pickerStyle} ref={this.setRef}>

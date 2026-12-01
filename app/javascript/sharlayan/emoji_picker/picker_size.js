@@ -1,10 +1,19 @@
+import { debounce } from 'lodash';
+
 const STORAGE_KEY = 'mastodon-emojipicker-size';
 const SAVE_DEBOUNCE_MS = 500;
 
+function validPickerSize(width, height) {
+  const size = {};
+  if (Number.isFinite(width) && width > 0) size.width = width;
+  if (Number.isFinite(height) && height > 0) size.height = height;
+  return size.width || size.height ? size : null;
+}
+
 export function loadEmojiPickerSize() {
   try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    return saved ? JSON.parse(saved) : null;
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    return validPickerSize(saved?.width, saved?.height);
   } catch {
     return null;
   }
@@ -15,73 +24,37 @@ export function computeEmojiPickerStyle(style, pickerSize) {
     return style;
   }
 
-  return { ...style, width: pickerSize.width, height: pickerSize.height };
+  return { ...style, ...pickerSize };
 }
 
-export class EmojiPickerSizeObserver {
+export function observeEmojiPickerSize(node) {
+  if (!node) return undefined;
 
-  constructor(onResize, shouldKeep = () => true) {
-    this.onResize = onResize;
-    this.shouldKeep = shouldKeep;
-    this.observer = null;
-    this.timeout = null;
-    this.pendingSize = null;
-  }
+  let { width, height } = node.style;
 
-  observe(node) {
-    if (!node || this.observer) {
-      return;
-    }
-
-    this.observer = new ResizeObserver((entries) => {
-      for (const entry of entries) {
-        if (!this.shouldKeep()) {
-          continue;
-        }
-
-        const { width, height } = entry.contentRect;
-        this.save(width, height);
-        this.onResize({ width, height });
-      }
-    });
-
-    this.observer.observe(node);
-  }
-
-  save(width, height) {
-    if (this.timeout) {
-      clearTimeout(this.timeout);
-    }
-
-    this.pendingSize = { width, height };
-    this.timeout = setTimeout(() => this.flush(), SAVE_DEBOUNCE_MS);
-  }
-
-  flush() {
-    if (this.timeout) {
-      clearTimeout(this.timeout);
-      this.timeout = null;
-    }
-
-    if (!this.pendingSize) {
-      return;
-    }
-
-    const size = this.pendingSize;
-    this.pendingSize = null;
-
+  const save = debounce((size) => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(size));
     } catch {}
-  }
+  }, SAVE_DEBOUNCE_MS);
 
-  dispose() {
-    if (this.observer) {
-      this.observer.disconnect();
-      this.observer = null;
-    }
+  const captureResize = () => {
+    if (width === node.style.width && height === node.style.height) return;
+    ({ width, height } = node.style);
 
-    this.flush();
-  }
+    const size = validPickerSize(
+      width.endsWith('px') ? parseFloat(width) : undefined,
+      height.endsWith('px') ? parseFloat(height) : undefined,
+    );
+    if (size) save(size);
+  };
 
+  const observer = new MutationObserver(captureResize);
+  observer.observe(node, { attributes: true, attributeFilter: ['style'] });
+
+  return () => {
+    observer.disconnect();
+    captureResize();
+    save.flush();
+  };
 }
