@@ -10,7 +10,10 @@ html {
     mastodon-font-sans-serif, sans-serif;
 }
 
-html:where([data-user-flavour='glitch']:not(.system-font)) {
+html:is(
+    [data-user-flavour='glitch'],
+    [data-user-flavour='glitch-classic']
+  ):where(:not(.system-font)) {
   --font-body: var(--sharlayan-font-family);
   --font-heading: var(--sharlayan-font-family);
 }
