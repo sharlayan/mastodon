@@ -36,7 +36,7 @@ import { initialState, forceSingleColumn, me, owner, singleUserMode, trendsEnabl
 import { renderSharlayanRoutes } from 'flavours/glitch/sharlayan/registry/routes/render';
 import { SharlayanUiExtensions, shouldIgnoreSharlayanDropTarget } from 'flavours/glitch/sharlayan/registry/ui';
 
-import { openNewComposer } from '@/flavours/glitch/reducers/slices/composer';
+import { minimizeComposerToggle, openNewComposer } from '@/flavours/glitch/reducers/slices/composer';
 
 import { BundleColumnError } from './components/bundle_column_error';
 import { UploadArea } from './components/upload_area';
@@ -171,7 +171,7 @@ class SwitchingColumnsArea extends PureComponent {
     const { signedIn } = this.props.identity;
     const pathName = this.props.location.pathname;
 
-    const defaultHomepage = '/home';
+    const defaultHomepage = singleColumn ? '/home' : '/';
 
     let rootRedirect;
     if (signedIn) {
@@ -516,9 +516,13 @@ export class UI extends PureComponent {
     this.node = c;
   };
 
-  handleHotkeyNew = e => {
+  handleHotkeyToggleCompose = e => {
     e.preventDefault();
+    this.props.dispatch(minimizeComposerToggle());
+  };
 
+  handleHotkeyStartNewPost = e => {
+    e.preventDefault();
     this.props.dispatch(openNewComposer());
   };
 
@@ -538,10 +542,6 @@ export class UI extends PureComponent {
     } else {
       this.props.history.push('/search', { focusTarget: FOCUS_TARGET.SEARCH });
     }
-  };
-
-  handleHotkeyForceNew = e => {
-    this.props.dispatch(openNewComposer({ force: true }));
   };
 
   handleHotkeyFocusColumn = e => {
@@ -662,9 +662,9 @@ export class UI extends PureComponent {
 
     const handlers = {
       help: this.handleHotkeyToggleHelp,
-      new: this.handleHotkeyNew,
+      new: this.handleHotkeyToggleCompose,
       search: this.handleHotkeySearch,
-      forceNew: this.handleHotkeyForceNew,
+      forceNew: this.handleHotkeyStartNewPost,
       newMessage: this.handleHotkeyNewMessage,
       focusColumn: this.handleHotkeyFocusColumn,
       focusLoadMore: this.handleHotkeyLoadMore,

@@ -99,6 +99,10 @@ export const MultiColumnContent: React.FC<{
     },
     [dispatch],
   );
+  const isBaseRoute = !!useRouteMatch({
+    path: '/deck',
+    exact: true,
+  });
   const isHomeRoute = !!useRouteMatch({
     path: ['/deck/home', '/deck'],
     exact: true,
@@ -106,6 +110,8 @@ export const MultiColumnContent: React.FC<{
   const isHomepagePinned = visibleColumns.some(
     (column) => column.get('id') === 'HOME',
   );
+  const shouldShowPlaceholder =
+    isBaseRoute || (isHomepagePinned && isHomeRoute);
 
   return (
     <>
@@ -157,7 +163,7 @@ export const MultiColumnContent: React.FC<{
       >
         <ColumnIndexContext.Provider value={visibleColumns.size}>
           {Children.map(children, (child) => {
-            if (isHomeRoute && isHomepagePinned) {
+            if (shouldShowPlaceholder) {
               return <MultiColumnPlaceholderColumn />;
             }
             if (isValidElement<{ multiColumn?: boolean }>(child)) {

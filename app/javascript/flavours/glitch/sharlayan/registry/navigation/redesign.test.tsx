@@ -56,21 +56,28 @@ let state: {
   antennas: ImmutableMap<string, unknown>;
   navigation: { isMobileMenuOpen: boolean };
   server: { server: { item: null } };
+  user_lists: ImmutableMap<string, unknown>;
 } = {
   local_settings: fromJS({}),
   boardAnnouncements: { unreadCount: 3 },
   antennas: fromJS({}),
   navigation: { isMobileMenuOpen: false },
   server: { server: { item: null } },
+  user_lists: fromJS({}),
 };
 
 vi.mock('@/flavours/glitch/initial_state', () => context.flags);
 vi.mock('@/flavours/glitch/sharlayan/roleplay', () => context.roleplay);
-vi.mock('@/flavours/glitch/store', () => ({
-  useAppDispatch: () => context.dispatch,
-  useAppSelector: (selector: (value: typeof state) => unknown) =>
-    selector(state),
-}));
+vi.mock('@/flavours/glitch/store', async () => {
+  const { createSelector } = await import('@reduxjs/toolkit');
+
+  return {
+    createAppSelector: createSelector,
+    useAppDispatch: () => context.dispatch,
+    useAppSelector: (selector: (value: typeof state) => unknown) =>
+      selector(state),
+  };
+});
 vi.mock('@/flavours/glitch/identity_context', () => ({
   useIdentity: () => ({
     signedIn: context.signedIn,
@@ -158,9 +165,6 @@ vi.mock('@/flavours/glitch/features/navigation_panel/mini_nav', () => ({
 vi.mock('@/flavours/glitch/features/compose/trigger', () => ({
   ComposeButton: () => null,
 }));
-vi.mock('@/flavours/glitch/hooks/useCloseOnHistoryBack', () => ({
-  useCloseOnHistoryBack: () => undefined,
-}));
 vi.mock('@/flavours/glitch/selectors/notifications', () => ({
   selectUnreadNotificationGroupsCount: () => 0,
 }));
@@ -206,6 +210,7 @@ describe('Sharlayan redesign navigation', () => {
       antennas: fromJS({}),
       navigation: { isMobileMenuOpen: false },
       server: { server: { item: null } },
+      user_lists: fromJS({}),
     };
   });
 

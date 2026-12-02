@@ -6,10 +6,9 @@ class ManifestSerializer < ActiveModel::Serializer
   include ActionView::Helpers::TextHelper
 
   THEME_COLOR = '#191b22'
-  BACKGROUND_COLOR = '#191b22'
 
   attributes :id, :name, :short_name,
-             :icons, :theme_color, :background_color,
+             :icons,
              :display, :start_url, :scope,
              :share_target, :shortcuts,
              :prefer_related_applications, :related_applications
@@ -41,14 +40,6 @@ class ManifestSerializer < ActiveModel::Serializer
         purpose: 'any maskable',
       }
     end
-  end
-
-  def theme_color
-    THEME_COLOR
-  end
-
-  def background_color
-    BACKGROUND_COLOR
   end
 
   def display

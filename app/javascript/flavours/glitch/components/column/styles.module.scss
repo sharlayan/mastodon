@@ -26,6 +26,7 @@
       400px
     );
     background: var(--color-bg-primary);
+    border-inline: var(--border-column);
 
     &[data-custom-width] {
       width: var(--column-width);

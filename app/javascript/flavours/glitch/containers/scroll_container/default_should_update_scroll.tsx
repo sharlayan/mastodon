@@ -1,5 +1,7 @@
 import type { ShouldUpdateScroll } from 'scroll-behavior';
 
+import { getShouldLockBodyScroll } from '@/flavours/glitch/hooks/useBodyScrollLock';
+import { store } from '@/flavours/glitch/store';
 import type { MastodonLocation } from 'flavours/glitch/components/router';
 
 export type ShouldUpdateScrollFn = ShouldUpdateScroll<MastodonLocation>;
@@ -20,11 +22,7 @@ export const defaultShouldUpdateScroll: ShouldUpdateScrollFn = (
   prevLocation,
   location,
 ) => {
-  // If the change is caused by opening a modal, do not scroll to top
-  const shouldUpdateScroll = !(
-    location.state?.mastodonModalKey &&
-    location.state.mastodonModalKey !== prevLocation?.state?.mastodonModalKey
-  );
+  const shouldUpdateScroll = !getShouldLockBodyScroll(store.getState());
 
   if (
     prevLocation &&
