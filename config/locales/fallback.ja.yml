@@ -1,0 +1,416 @@
+---
+ja:
+  about:
+    default_thumbnail_description: ゾウに似たアニメ調のマストドンが2頭、笑顔で紙飛行機を投げ合っています。周りには明るい青空と、木々やほかのマストドンを乗せて浮かぶ惑星があります。
+  admin:
+    account_actions:
+      notification_title: ユーザーへの通知とメッセージ
+      text_box_title: このアクションの結果
+      title: "@%{acct}さんにモデレーションアクションを実行:"
+    accounts:
+      deletion_reversible_hint_html: このアカウントは削除待ちで、データは%{date}に完全に削除されます。
+      enable_unconfirmed: 確認メールを許可
+      registration_app: 登録に使用したアプリ
+    action_logs:
+      deleted_suggestion: 削除されたモデレーション購読
+      suggested_by_html: "%{subscription}が提案したアクション"
+    collections:
+      back_to_account: アカウントページに戻る
+      back_to_report: 通報ページに戻る
+      batch:
+        add_to_report: '通報 #%{id} に追加'
+        remove_from_report: 通報から外す
+        report: 通報
+      contents: 内容
+      no_collection_selected: 何も選択されていないため、変更されたコレクションはありません
+      number_of_accounts:
+        other: "%{count}アカウント"
+      open: 開く
+      title: アカウントのコレクション - @%{name}
+      view_publicly: 公開ページを見る
+    dashboard:
+      pending_server_checks_html:
+        other: サーバーに対応が必要な問題が<strong>%{count}</strong>件あります。詳しくは<a href="%{url}">サーバーの健全性ページ</a>をご覧ください。
+    domain_blocks:
+      confirm_downgrade:
+        cancel: キャンセル
+        confirm: 緩和する
+        preamble_html: "<strong>%{domain}</strong>とそのサブドメインに対する既存のブロックを緩和しようとしています。"
+        title: "%{domain}のドメインブロック緩和の確認"
+    email_domain_blocks:
+      reset: リセット
+    email_subscriptions:
+      accounts:
+        empty:
+          hint: 購読者のいるアカウントはまだありません。
+          no_lists_yet: リストはまだありません
+        last_email: 最後のメール
+        lead: この機能を有効にしていて購読者のいるアカウントが以下に表示されます。
+        show:
+          confirm_disable_feature: "%{name}さんのメールニュースレターを無効にしますか？このアカウントの更新はメールで送信されなくなります。ユーザーはアカウント設定からこの機能を再び有効にできます。この機能へのアクセスを恒久的に取り消すには、ロールでアカウントの権限を編集してください。"
+          confirm_remove_subscriber: "%{email}には%{name}さんからのメールが届かなくなります。この操作は元に戻せません。"
+          consent: 購読者は投稿をメールで受け取ることにのみ同意しています。このリストをほかの目的に使用しないでください。
+          date: 登録日
+          disable_feature: 機能を無効にする
+          disabled: 機能が無効になっており、このリストにはメールが送信されなくなっています。
+          email: メールアドレス
+          empty:
+            hint: このアカウントを購読している人はまだいません。
+            no_subscribers_yet: 購読者はまだいません
+          enable_feature: 機能を有効にする
+          no_access_html: このアカウントには、この機能を有効にするために必要な権限がなくなっています。<a href="%{roles_path}">ロール</a>で変更してください。
+          title: "%{name}さんのメールニュースレター"
+          view_account: アカウントを見る
+        status: 状態
+        subscribers: 購読者
+        title: メーリングリスト
+      additional_footer_texts:
+        show:
+          title: フッターの追加テキスト
+      compliance_settings:
+        additional_footer_text:
+          action: 管理
+          hint: ニュースレターのメールのフッターにのみ表示される任意のテキスト
+          title: フッターの追加テキスト
+        lead: 運営する地域の法令によっては、メールニュースレターがマーケティングメールとみなされる場合があります。
+        privacy_policy:
+          action: 管理
+          hint: このポリシーはすべてのメールのフッターにリンクされます
+        title: コンプライアンス設定
+      danger_zone:
+        disable_feature:
+          action: 無効にする
+          hint: すべてのアカウントでこの機能をオフにします
+          title: 機能を無効にする
+        erase_all_data:
+          action: データを消去
+          hint: すべてのメーリングリストのメールアドレスを完全に削除します
+          title: すべてのデータを消去
+        title: 危険な操作
+      disabled_msg: メール購読を無効にしました。
+      index:
+        disabled:
+          cannot_be_enabled: 技術プロバイダーがこのサーバーでこの機能を有効にしていません。
+          description: この機能を使うと、指定したアカウントがプロフィールにウィジェットを追加でき、Mastodonアカウントを持たない訪問者も投稿をメールで受け取れるようになります。
+          get_started: はじめる
+        lead: 訪問者が、このサーバーの特定のアカウントの投稿をメールで受け取れるようにします。
+        title: メールニュースレター
+      purged_msg: すべてのメール購読データを消去しています。
+      roles:
+        accounts: アカウント
+        edit_role: ロールを編集
+        empty:
+          hint: この機能を使う権限を持つ人はいません。
+          no_roles_added: 追加されたロールはありません
+        lead: 以下のロールを持つアカウントは、プロフィールでこの機能を有効にできます。
+        manage_roles: ロールを管理
+        role_name: ロール名
+        title: ロール
+      setups:
+        show:
+          enable_feature: 機能を有効にする
+          important_information: 重要な情報
+          list:
+            1_permission_explanation: この機能を有効にすると、指定された権限を持つアカウントがプロフィールにメールアドレスの登録フォームを追加できるようになります。
+            2_feature_explanation: 訪問者がアカウントのプロフィールページで登録して購読を確認すると、そのアカウントが新しい公開投稿を作成するたびにメールで更新が届くようになります。
+            3_privacy_policy_warning: サーバー管理者は、収集された個人情報（メールアドレス）にアクセスできます。そのため、この機能を使う前にサーバーのプライバシーポリシーと利用規約を更新する必要があります。
+            4_cost_warning: ホスティング環境によってはメール送信に料金がかかる場合があります。この機能によりサーバーから送信されるメールの量が大幅に増える可能性があるため、有効にする前にホスティング事業者に相談してください。
+    fasp:
+      providers:
+        save: 保存
+        select_capabilities: 機能を選択
+    instances:
+      advisories:
+        title: モデレーション購読からの勧告
+      content_policies:
+        moderation_subscription: モデレーション購読
+      moderation_notes:
+        created_msg: サーバーのモデレーションメモを書き込みました！
+        placeholder: このサーバーに関する情報、実施した対応など、今後このサーバーをモデレーションするうえで役立つ内容を記入します。
+    ip_blocks:
+      format_error: 完全なIPアドレスまたはCIDRブロックを入力してください。
+      reset: リセット
+    moderation_subscriptions:
+      add_new: 購読を追加
+      advisory_action: 'アクション: %{action}'
+      apply_automatically: 勧告を自動的に適用
+      apply_conditions:
+        always: 常に
+        never: しない
+      delete: 削除
+      destroyed_msg: モデレーション購読を削除しました
+      empty: 購読しているモデレーションリストはまだありません。
+      last_synced_at: 最終同期日時
+      list_action: 購読の種類
+      name: 名前
+      new:
+        create: 購読する
+        title: 新しいモデレーション購読
+      override_unattributed: 手動のブロックを上書き
+      override_unattributed_hint: 勧告を自動的に適用するとき、この購読が既存の手動ブロックを自動的に強化したり引き継いだりすることを許可します。
+      priority: 優先度
+      priority_hint: モデレーション購読は優先度の順に評価され、数値の小さい購読が数値の大きい購読を上書きします。
+      retract_automatically: 勧告を自動的に取り下げ
+      retract_automatically_hint: 購読先が該当する項目を削除したときに、ポリシーの変更を取り下げたり緩和したりすることを許可するかどうかを指定します。自動取り下げが有効で、優先度の低いリストに同等の勧告がある場合は、そちらが採用されます。自動取り下げが無効の場合は、代わりに提案が作成されます。
+      show:
+        delete_confirm: 本当にこのモデレーション購読を削除しますか？
+        edit: 購読を編集
+        empty: この購読にはまだ勧告がありません。
+        title: 'モデレーション購読: %{name}'
+      tabs:
+        logs: ログ
+        subscriptions: 購読
+        suggestions: 提案
+      title: モデレーション購読
+      type: 種類
+      url: URL
+    moderation_subscriptions_logs:
+      title: モデレーション購読のログ
+    moderation_suggestions:
+      applied_msg: "%{target_key}への提案を適用しました"
+      description: モデレーション購読からの提案を優先度順に表示しています。
+      destroyed_msg: "%{target_key}への提案を却下しました"
+      dismiss: 提案を却下
+      empty: 現在、モデレーションの提案はありません。
+      retracted_msg: "%{target_key}へのポリシーを取り下げました"
+      suggested_from_html: "%{link}による提案"
+      title: モデレーションの提案
+      unable_to_apply_msg: "%{target_key}への提案を適用できませんでした"
+    relays:
+      bidirectional: 双方向
+      broadcast: ブロードキャスト
+      opt_in: オプトイン
+      opt_out: オプトアウト
+    reports:
+      actions:
+        disable_description_html: ユーザーがアカウントを使えないようにしますが、コンテンツの削除や非表示は行いません。この操作は元に戻せます。このアカウントに対するすべての通報が解決済みになります。
+        force_sensitive_descption_html: このユーザーのすべてのメディア添付を強制的に閲覧注意にします。この操作は元に戻せます。このアカウントに対するすべての通報が解決済みになります。
+        silence_description_html: このアカウントは、すでにフォローしている人や手動で検索した人にしか見えなくなり、リーチが大きく制限されます。いつでも元に戻せます。このアカウントに対するすべての通報が解決済みになります。
+        suspend_description_html: このアカウントとそのすべてのコンテンツにアクセスできなくなり、最終的に削除されます。このアカウントとのやり取りもできなくなります。30日以内であれば元に戻せます。このアカウントに対するすべての通報が解決済みになります。
+        warn_description_html: ほかのアクションを伴わずに、ユーザーへ警告だけを送信します。
+      delete_and_resolve: コンテンツを削除
+      statuses: 投稿 (%{count})
+      summary:
+        account_action_preamble_html:
+          other: 通報 <a href="%{report_path}">#%{report}</a>、選択した投稿 %{count}件
+    roles:
+      requires_2fa: 二要素認証を必須にする
+    server_checks:
+      ignore:
+        label: 無視
+      lead: サーバーを安全で、居心地よく、効率的に保つための推奨事項です。
+      recommendations:
+        title: 推奨事項
+      restore:
+        label: 元に戻す
+      setup:
+        label: 設定する
+      title: サーバーの健全性
+    settings:
+      crawlers:
+        preamble: 検索エンジンのクローラーなど（行儀のよい）botがMastodonサーバーとどのようにやり取りできるかを制御します。悪意のあるbotはこの設定を無視できるため、ネットワークレベルでブロックする必要があります。
+        title: クローラーの制御
+      discovery:
+        wrapstodon: Wrapstodon
+      security:
+        authorized_fetch_hint: 連合先のサーバーに認証を求めると、ユーザー単位・サーバー単位のブロックをより厳格に適用できます。ただし、パフォーマンスが低下し、返信の届く範囲が狭まり、一部の連合サービスとの互換性に問題が生じる可能性があります。また、意図的に公開投稿やアカウントを取得しようとする相手を防ぐことはできません。
+    skip_to_content: コンテンツへスキップ
+    software_updates:
+      nearing_eol: 現在使用しているブランチのサポートは%{date}に終了します。アップデートをご検討ください。
+      supported_until: 'サポート終了日: %{date}'
+      unsupported_branch: 現在使用しているブランチはサポートされていません。できるだけ早くアップデートしてください。
+      unsupported_since: "%{date}からサポート対象外"
+    trends:
+      links:
+        usage_comparison:
+          other: 今日は%{count}回、昨日は%{yesterday}回共有されました
+      tags:
+        usage_comparison:
+          other: 今日は%{count}回、昨日は%{yesterday}回使用されました
+    update_available: アップデートがあります
+    warning_presets:
+      dropdown:
+        all_actions: すべてのアクション
+      edit_preset: 定型文を編集
+      empty: 定型文はまだ登録されていません。
+      navigation_title: 定型文
+      title: モデレーション用の定型文
+  admin_mailer:
+    end_of_support_out_of_support_warning:
+      body: サーバーで現在使用しているMastodonのバージョンは、すでにサポートが終了しています。できるだけ早くアップデートすることをおすすめします！
+      subject: "%{instance}で使用しているMastodon %{branch}のサポートが終了しました！"
+    end_of_support_three_months_warning:
+      body: サーバーで現在使用しているMastodonのバージョンは、3か月後にサポートが終了します。早めに新しいブランチへアップデートすることをご検討ください。
+      subject: "%{instance}で使用しているMastodon %{branch}のサポートは3か月後に終了します。"
+    end_of_support_two_weeks_warning:
+      body: サーバーで現在使用しているMastodonのバージョンは、2週間後にサポートが終了します。早めに新しいブランチへアップデートすることをおすすめします。
+      subject: "%{instance}で使用しているMastodon %{branch}のサポートは2週間後に終了します。"
+    new_moderation_suggestions:
+      body: サーバーが購読しているモデレーションリストに新しい提案が公開されました。
+      subject: "%{instance}に新しいモデレーションの提案があります！"
+    new_pending_accounts:
+      body: "%{instance}に新しいアカウントが作成されました。このサーバーは確認メールをモデレーターの承認後に送る設定になっているため、これらのアカウントはまだメールアドレスの確認を行えていません。新しいアカウントの詳細は以下のとおりです。申請を承認または却下できます。"
+      subject: "%{instance}に審査待ちの新しいアカウントがあります"
+  auth:
+    rules:
+      read_more: もっと読む
+    setup:
+      correct_email: アドレスを修正
+      email_settings_hint_wait_html: 申請を審査しています。まもなく%{email}にメールが届きます。届いたらリンクをクリックしてMastodonを使い始めましょう。このページでお待ちしています。
+      title_wait: 受信トレイを確認してください
+      wrong_email: メールアドレスが間違っていますか？
+      wrong_email_below_hint_html: ご心配なく！メールアドレスは以下で修正できます。
+  deletes:
+    confirm_username: 手続きを確定するにはユーザー名を入力してください
+  disputes:
+    strikes:
+      appeal_handled_by: 異議申立の対応者
+  edit_profile:
+    privacy_redesign_body: フォローとフォロワーを表示するかどうかは、プロフィールから直接選べるようになりました。
+    redesign_body: プロフィールの編集は、プロフィールページから直接行えるようになりました。
+    redesign_button: 移動する
+    redesign_title: プロフィールの編集画面が新しくなりました
+  email_subscription_mailer:
+    confirmation:
+      action: メールアドレスを確認
+      instructions_to_confirm: "%{name} (@%{acct}) さんが新しい投稿を公開したときにメールを受け取ることを確認してください。"
+      instructions_to_ignore: このメールに心当たりがない場合は削除してかまいません。上のリンクをクリックしなければ購読は開始されません。
+      subject: メールアドレスを確認してください
+      title: "%{name}さんの更新をメールで受け取りますか？"
+    notification:
+      create_account: Mastodonアカウントを作成
+      footer:
+        privacy_html: このメールは、Mastodonで動作しているサーバー %{domain} から送信されています。このサーバーが個人データをどのように扱うかについては、<a href="%{privacy_policy_path}">プライバシーポリシー</a>をご覧ください。
+        reason_for_email_html: このメールは、%{name}さんの更新をメールで受け取るよう登録したため送信されています。受け取りたくない場合は<a href="%{unsubscribe_path}">購読を解除</a>してください。
+      interact_with_this_post:
+        other: これらの投稿に反応して、ほかの投稿も見つけましょう。
+  email_subscriptions:
+    active: 有効
+    confirmations:
+      show:
+        changed_your_mind: 気が変わりましたか？
+        success_html: "%{name}さんが新しい投稿を公開するとメールが届くようになります。投稿が迷惑メールフォルダに振り分けられないよう、%{sender}を連絡先に追加してください。"
+        title: 登録が完了しました
+        unsubscribe: 購読を解除
+    disabled: 無効
+    inactive: 停止中
+    no_access: 権限なし
+    status: 状態
+    subscribers: 購読者
+  exports:
+    custom_filters: フィルター
+  imports:
+    errors:
+      invalid_json_file: '無効なJSONファイルです。エラー: %{error}'
+  link_preview:
+    author_html: "作成者: %{name}"
+    potentially_sensitive_content:
+      action: クリックして表示
+      confirm_visit: 本当にこのリンクを開きますか？
+      label: 閲覧注意の可能性があるコンテンツ
+  migrations:
+    on_cooldown:
+      other: 最近アカウントを引っ越しました。この機能は%{count}日後に再び利用できるようになります。
+    warning:
+      other_data: その他のデータ（投稿やフォロー中のアカウントのリストなど）は自動的には移行されません
+  notification_fallbacks:
+    added_to_collection:
+      title_html: "%{name}さんがあなたをコレクションに追加しました"
+    admin_report:
+      title_html: "%{name}さんが%{target}を通報しました"
+    admin_sign_up:
+      title_and_others_html:
+        other: "%{name}さんとほか%{count}人が登録しました"
+      title_html: "%{name}さんが登録しました"
+    collection_update:
+      title_html: "%{name}さんがあなたの入っているコレクションを更新しました"
+    generic:
+      sign_in: MastodonのWebアプリにログイン
+      summary_html: お使いのアプリは最新バージョンのMastodonに対応していません。すべての機能を使うには%{link}してください。
+    moderation_warning:
+      summary_html: お使いのアプリは最新バージョンのMastodonに対応していません。%{link}してください。
+      title: モデレーション警告を受け取りました。
+    severed_relationships:
+      summary_html: "%{from}の管理者が%{target}を停止したため、今後は相手からの更新を受け取ることも、やり取りすることもできません。失われた関係のリストを取得するには%{link}してください。"
+      title: "%{name}とのつながりが失われました"
+  notification_mailer:
+    quote:
+      body: "%{name}さんがあなたの投稿を引用しました:"
+      subject: "%{name}さんがあなたの投稿を引用しました"
+      title: 新しい引用
+  notifications:
+    moderation_emails: モデレーションに関するメール通知
+  otp_authentication:
+    delete: 削除
+    delete_confirmation: 本当に認証アプリを二要素認証の方法から削除しますか？
+  privacy:
+    email_subscriptions: 投稿をメールで配信する
+    email_subscriptions_hint_html: ログインしていない人に表示されるメール登録フォームをプロフィールに追加します。訪問者がメールアドレスを入力して登録すると、あなたの公開投稿の更新がMastodonからメールで送信されます。
+    relays_hint_html: さらに、あらかじめ設定されたリレーに参加すると、公開投稿をFediverseのより広い範囲に届けられます。
+    view_relays: リレーを管理
+  relay_preferences:
+    explanation_html: "%{domain}が接続できるリレーの一覧です。<strong>Fediverseのリレーを使うと、公開投稿をより多くの人に届けられます。</strong>リレーに参加すると、あなたの<strong>公開</strong>投稿がリレーに共有され、リレーからさらに広く共有されます。それ以外の種類の投稿がリレーに送信されることはありません。"
+    opt_in: 共有に参加する
+    relay: リレー
+    title: リレーの設定
+  scheduled_statuses:
+    over_daily_limit:
+      other: 今日の予約投稿の上限（%{count}件）を超えています
+    over_total_limit:
+      other: 予約投稿の上限（%{count}件）を超えています
+  settings:
+    delete: アカウントの削除
+  simple_form:
+    hints:
+      admin_account_action:
+        text: 省略可能。投稿と同じ書式が使えます。定型文の下に表示されます
+        warning_preset: 省略可能。定型文の末尾に独自のテキストを追加することもできます
+        warning_preset_explanation: 保存された定型文はまだありません。定型文は、保存しておいて通報への対応で繰り返し使えるメッセージです。
+      form_admin_settings:
+        custom_robots_html: <a href="%{path}">構文</a>
+      user:
+        date_of_birth:
+          other: "%{domain}を利用するには%{count}歳以上であることを確認する必要があります。この情報は保存されません。"
+    labels:
+      admin_account_action:
+        canned_response_back_link: 定型文を管理
+        warning_preset_id: 定型文
+      defaults:
+        setting_color_scheme: モード
+        setting_show_stats_in_feed: フィードに反応の統計を表示する
+        setting_split_default_privacy_discoverable: 投稿を公開フィードと検索結果で見つけられるようにする
+        setting_theme_color: テーマカラー
+      notification_emails:
+        end_of_support: 現在のMastodonバージョンのサポート終了が近づいたとき
+        moderation_suggestions: 自動モデレーションの提案があるとき
+  statuses:
+    content_warnings:
+      show: もっと見る
+    errors:
+      quoted_status_not_found: 引用しようとしている投稿は存在しないようです。
+      quoted_user_not_mentioned: 非公開の返信では、宛先に含まれていないユーザーの投稿を引用できません。
+    quote_error:
+      not_available: 投稿は利用できません
+      pending_approval: 承認待ちの投稿
+      revoked: 投稿者により削除されました
+    quote_post_author: "%{acct}さんの投稿を引用しました"
+  unsubscriptions:
+    create:
+      action: サーバーのホームページへ
+      email_subscription:
+        confirmation_html: "%{name}さんからのメールは今後届きません。"
+      title: 購読を解除しました
+      user:
+        confirmation_html: "%{domain}のMastodonからの%{type}は今後届きません。"
+    show:
+      action: 購読を解除
+      email_subscription:
+        confirmation_html: このアカウントが新しい投稿を公開しても、メールが届かなくなります。
+        title: "%{name}さんの購読を解除しますか？"
+      user:
+        confirmation_html: "%{domain}のMastodonからの%{type}が届かなくなります。"
+        title: "%{type}の購読を解除しますか？"
+  webauthn_credentials:
+    nickname: ニックネーム
+  wrapstodon:
+    title: "%{name}さんのWrapstodon %{year}"
