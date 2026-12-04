@@ -119,6 +119,7 @@
   "compose.poll.duration": "期間:",
   "compose.poll.multiple": "複数選択を許可",
   "compose.post.to_private_reply": "代わりに非公開で返信する",
+  "compose.privacy.direct.hint": "返信先を含むメンション先が閲覧できます。暗号化されません。",
   "compose.quote.audio": "音声ファイル {duration}",
   "compose.quote.poll": "アンケート {sep} {isOpen, select, open {回答受付中} other {終了}}",
   "compose.quote_modal.add": "引用を今の下書きに追加",

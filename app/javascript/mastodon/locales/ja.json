@@ -433,7 +433,6 @@
   "compose.post.title.edit": "投稿の編集",
   "compose.post.title.new": "新規投稿",
   "compose.post.to_message": "非公開メッセージに切り替える",
-  "compose.privacy.direct.hint": "返信先と引用元を含むメンション先が閲覧できます。暗号化されません。",
   "compose.privacy.editing": "投稿後に公開範囲を変更することはできません。",
   "compose.privacy.followers": "フォロワー（＋メンションされた人）",
   "compose.privacy.unlisted": "公開、検索には表示しない",
