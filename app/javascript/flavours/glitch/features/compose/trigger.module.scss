@@ -5,14 +5,14 @@
   position: fixed;
   z-index: 199;
   inset: 0;
-  background-color: var(--color-bg-overlay);
+  background-color: var(--color-modal-overlay, var(--color-bg-overlay));
   opacity: 1;
   transition: opacity 200ms ease-in-out;
 
   &.isMobile {
     // Add a backdrop for the mobile composer to cover up the page
     // behind the composer that can be visible on Safari iOS
-    background-color: var(--color-bg-primary);
+    background-color: var(--color-modal-overlay, var(--color-bg-primary));
   }
 
   &.minimized {
@@ -48,6 +48,8 @@
   }
 
   &[data-fullscreen='true'] {
+    inset: 0;
+
     .composeForm {
       // Set from the visualViewport API.
       height: var(--viewport-height, 100vh);

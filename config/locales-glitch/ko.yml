@@ -52,7 +52,7 @@ ko:
   flavours:
     glitch-classic:
       description: 기존 glitch 기능을 유지하며, 서버와 브라우저의 새 인터페이스 설정과 관계없이 구 인터페이스를 사용합니다.
-      name: Glitch Legacy
+      name: Glitch 4.x 테마
   generic:
     edit: 편집
     use_this: 사용하기

@@ -1,3 +1,5 @@
+import { closeModal, openModal } from '@/flavours/glitch/actions/modal';
+import { store } from '@/flavours/glitch/store';
 import type { MastodonLocation } from 'flavours/glitch/components/router';
 
 import { defaultShouldUpdateScroll } from '../default_should_update_scroll';
@@ -17,6 +19,15 @@ const update = (prev: MastodonLocation | null, next: MastodonLocation) =>
     prev as never,
     next as never,
   ) as unknown;
+
+const withOpenModal = (callback: () => void) => {
+  store.dispatch(openModal({ modalType: 'VIDEO', modalProps: {} }));
+  try {
+    callback();
+  } finally {
+    store.dispatch(closeModal({ modalType: 'VIDEO', ignoreFocus: false }));
+  }
+};
 
 describe('defaultShouldUpdateScroll', () => {
   describe('when a chat screen is loaded', () => {
@@ -45,9 +56,14 @@ describe('defaultShouldUpdateScroll', () => {
     });
 
     it('stays where it is when a modal opens on the list', () => {
-      expect(
-        update(at('/chat'), at('/chat', { state: { mastodonModalKey: 'a' } })),
-      ).toBe(false);
+      withOpenModal(() => {
+        expect(
+          update(
+            at('/chat'),
+            at('/chat', { state: { mastodonModalKey: 'a' } }),
+          ),
+        ).toBe(false);
+      });
     });
 
     it('goes back to where it was when that modal closes', () => {
@@ -114,12 +130,14 @@ describe('defaultShouldUpdateScroll', () => {
     });
 
     it('still does not scroll when a modal opens', () => {
-      expect(
-        update(
-          at('/home'),
-          at('/home', { state: { mastodonModalKey: 'modal' } }),
-        ),
-      ).toBe(false);
+      withOpenModal(() => {
+        expect(
+          update(
+            at('/home'),
+            at('/home', { state: { mastodonModalKey: 'modal' } }),
+          ),
+        ).toBe(false);
+      });
     });
   });
 });

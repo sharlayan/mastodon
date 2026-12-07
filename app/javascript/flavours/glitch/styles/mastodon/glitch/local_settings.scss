@@ -109,8 +109,8 @@
   appearance: none;
 
   &:hover {
-    background: var(--color-bg-brand-soft);
-    color: var(--color-text-on-brand-base);
+    background: color-mix(in srgb, var(--color-bg-brand-base) 20%, transparent);
+    color: var(--color-text-primary);
   }
 }
 
@@ -147,8 +147,8 @@
   }
 
   &:hover {
-    background: var(--color-bg-brand-soft);
-    color: var(--color-text-on-brand-base);
+    background: color-mix(in srgb, var(--color-bg-brand-base) 20%, transparent);
+    color: var(--color-text-primary);
   }
 
   &.active {

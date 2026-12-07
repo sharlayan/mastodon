@@ -43,8 +43,8 @@ import {
 } from '@/sharlayan/emoji_picker/favorites';
 import {
   computeEmojiPickerStyle,
-  EmojiPickerSizeObserver,
   loadEmojiPickerSize,
+  observeEmojiPickerSize,
 } from '@/sharlayan/emoji_picker/picker_size';
 
 import { PER_LINE, selectFrequentlyUsedEmoji } from './selectors';
@@ -157,20 +157,12 @@ const ComposeEmojiDropdown: React.FC<
     (state) =>
       state.favorite_emojis as ImmutableList<ImmutableMap<string, unknown>>,
   );
-  const [pickerSize, setPickerSize] = useState(
-    () => loadEmojiPickerSize() as { width: number; height: number } | null,
-  );
+  const [pickerSize] = useState(loadEmojiPickerSize);
   const [pickerElement, setPickerElement] = useState<HTMLDivElement | null>(
     null,
   );
   const pickerRef = useMergedRefs<HTMLDivElement>(props.ref, setPickerElement);
-  useEffect(() => {
-    const observer = new EmojiPickerSizeObserver(setPickerSize);
-    observer.observe(pickerElement);
-    return () => {
-      observer.dispose();
-    };
-  }, [pickerElement]);
+  useEffect(() => observeEmojiPickerSize(pickerElement), [pickerElement]);
   const i18n = useMemo(
     () => ({
       search: intl.formatMessage(messages.emoji_search),

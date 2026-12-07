@@ -4,10 +4,26 @@
   FFXIV_Lodestone_SSF from Final Fantasy XIV® Official Homepage
 */
 
-html,
-html > body {
-  font-family:
+html {
+  --sharlayan-font-family:
     'FFXIV_Lodestone_SSF', 'Line Seed KR', 'Line Seed JP',
     mastodon-font-sans-serif, sans-serif;
+}
+
+html:is(
+    [data-user-flavour='glitch'],
+    [data-user-flavour='glitch-classic']
+  ):where(:not(.system-font)) {
+  --font-body: var(--sharlayan-font-family);
+  --font-heading: var(--sharlayan-font-family);
+}
+
+html:where([data-user-flavour='glitch'].system-font) {
+  --sharlayan-font-family: var(--font-body);
+}
+
+html,
+html > body {
+  font-family: var(--sharlayan-font-family);
   font-weight: 500;
 }

@@ -1,10 +1,27 @@
-// Mastodon Bird UI - Auto bundle
-//
-// Respects Mastodon's data-color-scheme attribute (set by user's color scheme
-// preference radio: auto / light / dark) and falls back to prefers-color-scheme
-// when no attribute is present (e.g. logged-out browsing). High contrast is
-// already handled by _variables-high-contrast.scss based on data-contrast.
-@use 'index';
+@use 'variables/tokens';
+@use 'variables/icons-phosphor';
+@use 'variables/variables-base';
+@use 'variables/variables-high-contrast';
+@use 'components/text-colors';
+@use 'components/dark-panels';
+@use 'components/accented-items';
+@use 'components/transparent-panels';
+@use 'components/avatars';
+@use 'components/account-avatar';
+@use 'components/follow-recommendations';
+@use 'components/follow-button';
+@use 'components/column-header';
+@use 'components/announcements';
+@use 'components/dropdown-menus';
+@use 'components/form-select';
+@use 'components/button';
+@use 'components/focus-colors';
+@use 'components/destructive-colors';
+@use 'components/icon-replacements';
+@use 'micro-interactions/heart';
+@use 'components/glitch-icons';
+@use 'components/glitch-feature-icons';
+@use 'components/chat-icons';
 @use 'variables/light-mixin';
 
 :root[data-color-scheme='light'] {

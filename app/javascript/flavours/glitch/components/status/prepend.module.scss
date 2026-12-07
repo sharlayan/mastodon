@@ -51,10 +51,19 @@
   overflow: hidden; // Forces the display name to not push contents out of view.
 }
 
-// Add a tag to override .root a
-a.account {
+.avatar {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.description {
   @include mixins.text-ellipsis;
 
+  min-width: 0;
+}
+
+// Add a tag to override .root a
+a.account {
   font-weight: bold;
 }
 

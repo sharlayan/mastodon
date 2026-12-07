@@ -79,28 +79,8 @@ html:not([data-color-scheme]) {
   --line-height: 22px;
   --line-height-mid: 20px;
 
-  // Grids and gaps
-  --gap-default: 12px;
-  --gap-column-link: 10px;
-
-  // Element sizes
-  --size-avatar: 48px;
-  --size-avatar-small: 32px;
-
-  // Comes from Mastodon core
-  // stylelint-disable-next-line
-  --width-main-panel: 600px;
-
-  // Comes from Mastodon core
-  // stylelint-disable-next-line
-  --width-side-panel: 260px;
-
-  // Comes from Mastodon core
-  // stylelint-disable-next-line
-  --width-compose-panel: 350px;
   --border-radius: 16px;
   --border-radius-badges: 4px;
-  --badges-distance-from-edge: 12px;
 
   // Misc
   --active-header-radial-gradient: radial-gradient(

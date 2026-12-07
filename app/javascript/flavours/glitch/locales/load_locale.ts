@@ -17,6 +17,9 @@ const localeFiles = import.meta.glob<{ default: LocaleData['messages'] }>([
 const sharlayanLocaleFiles = import.meta.glob<{
   default: LocaleData['messages'];
 }>(['./sharlayan/*.json']);
+const fallbackLocaleFiles = import.meta.glob<{
+  default: LocaleData['messages'];
+}>(['./fallback/*.json']);
 
 export async function loadLocale() {
   // eslint-disable-next-line @typescript-eslint/prefer-nullish-coalescing -- we want to match empty strings
@@ -77,8 +80,14 @@ export async function loadLocale() {
 
     const { default: sharlayanLocaleData } = await sharlayanLocaleFile();
 
+    const fallbackLocaleFile = fallbackLocaleFiles[`./fallback/${locale}.json`];
+    const fallbackLocaleData = fallbackLocaleFile
+      ? (await fallbackLocaleFile()).default
+      : {};
+
     setLocale({
       messages: {
+        ...fallbackLocaleData,
         ...upstreamLocaleData,
         ...commonSharlayanLocaleData,
         ...localeData,

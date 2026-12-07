@@ -66,6 +66,16 @@
   }
 }
 
+:global(.skin-birdsiteui) .variantFeed:not(.isQuote) {
+  --col-gap: var(--space-3);
+
+  row-gap: var(--space-1);
+
+  > .mainWrapper {
+    padding-inline-start: var(--first-col-width);
+  }
+}
+
 .spoiler {
   cursor: auto;
 }

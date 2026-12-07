@@ -138,13 +138,10 @@ const EmojiFieldWrapper: FC<
 
   const handlePickEmoji: OnEmojiPick = useCallback(
     (emoji) => {
-      if (!value) {
-        onChange?.('');
-        return;
-      }
-      const position = inputRef.current?.selectionStart ?? value.length;
+      const currentValue = value ?? '';
+      const position = inputRef.current?.selectionStart ?? currentValue.length;
       const newValue = insertEmojiAtPosition(
-        value,
+        currentValue,
         emojiToString(emoji),
         position,
       );

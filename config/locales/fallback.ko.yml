@@ -1,0 +1,244 @@
+---
+ko:
+  about:
+    default_thumbnail_description: 코끼리를 닮은 만화풍 마스토돈 두 마리가 웃으며 종이비행기를 주고받고 있습니다. 주변에는 밝고 푸른 하늘과, 나무와 다른 마스토돈들이 있는 떠다니는 행성들이 있습니다.
+  admin:
+    account_actions:
+      notification_title: 사용자 알림 및 메시지
+      text_box_title: 이 조치의 결과
+      title: "@%{acct}에 대한 중재 조치 수행:"
+    accounts:
+      enable_unconfirmed: 확인 이메일 허용
+    action_logs:
+      deleted_suggestion: 삭제된 중재 구독
+      suggested_by_html: "%{subscription}에서 제안한 조치"
+    dashboard:
+      pending_server_checks_html:
+        other: 서버에 확인이 필요한 문제가 <strong>%{count}</strong>건 있습니다. 자세한 내용은 <a href="%{url}">서버 상태 페이지</a>에서 확인하세요.
+    domain_blocks:
+      confirm_downgrade:
+        cancel: 취소
+        confirm: 완화
+        preamble_html: "<strong>%{domain}</strong> 및 그 하위 도메인에 대한 기존 차단을 완화하려고 합니다."
+        title: "%{domain} 도메인 차단 완화 확인"
+    email_subscriptions:
+      accounts:
+        show:
+          confirm_disable_feature: "%{name}의 이메일 뉴스레터를 비활성화할까요? 이 계정의 이메일 업데이트가 더 이상 발송되지 않습니다. 사용자는 계정 설정에서 이 기능을 다시 켤 수 있습니다. 이 기능에 대한 접근을 영구적으로 없애려면 역할에서 계정의 권한을 수정하세요."
+          confirm_remove_subscriber: "%{email}은(는) 더 이상 %{name}의 이메일을 받지 않습니다. 이 작업은 되돌릴 수 없습니다."
+          consent: 구독자는 게시물을 이메일로 받는 것에만 동의했습니다. 이 목록을 다른 목적으로 사용하지 마세요.
+          disabled: 기능이 비활성화되어 이 목록으로 더 이상 이메일이 발송되지 않습니다.
+          no_access_html: 이 계정에는 더 이상 이 기능을 켜는 데 필요한 권한이 없습니다. <a href="%{roles_path}">역할</a>에서 변경하세요.
+      disabled_msg: 이메일 구독을 비활성화했습니다.
+      purged_msg: 모든 이메일 구독 데이터를 삭제하는 중입니다.
+      roles:
+        lead: 다음 역할을 가진 계정은 프로필에서 이 기능을 켤 수 있습니다.
+      setups:
+        show:
+          list:
+            2_feature_explanation: 방문자가 계정의 프로필 페이지에서 신청하고 구독을 확인하면, 해당 계정이 새 공개 게시물을 올릴 때 이메일 업데이트를 받기 시작합니다.
+            3_privacy_policy_warning: 서버 관리자는 수집된 개인 식별 정보(이메일 주소)에 접근할 수 있습니다. 따라서 이 기능을 사용하기 전에 서버의 개인정보처리방침과 이용 약관을 갱신해야 합니다.
+            4_cost_warning: 호스팅 구성에 따라 이메일 발송에 비용이 발생할 수 있습니다. 이 기능은 서버에서 발송하는 이메일 양을 크게 늘릴 수 있으므로 켜기 전에 호스팅 제공자와 상의하세요.
+    fasp:
+      providers:
+        save: 저장
+        select_capabilities: 기능 선택
+    instances:
+      advisories:
+        title: 중재 구독의 권고
+      content_policies:
+        moderation_subscription: 중재 구독
+    ip_blocks:
+      format_error: 전체 IP 주소 또는 CIDR 블록을 사용하세요.
+    moderation_subscriptions:
+      add_new: 구독 추가
+      advisory_action: '조치: %{action}'
+      apply_automatically: 권고 자동 적용
+      apply_conditions:
+        always: 항상
+        never: 안 함
+      delete: 삭제
+      destroyed_msg: 중재 구독을 삭제했습니다
+      empty: 아직 구독한 중재 목록이 없습니다.
+      last_synced_at: 마지막 동기화
+      list_action: 구독 유형
+      name: 이름
+      new:
+        create: 구독
+        title: 새 중재 구독
+      override_unattributed: 수동 차단 덮어쓰기
+      override_unattributed_hint: 권고를 자동 적용할 때 이 구독이 기존 수동 차단을 자동으로 강화하거나 넘겨받을 수 있게 합니다.
+      priority: 우선순위
+      priority_hint: 중재 구독은 우선순위 순서로 평가되며, 숫자가 낮은 구독이 숫자가 높은 구독보다 우선합니다.
+      retract_automatically: 권고 자동 철회
+      retract_automatically_hint: 구독에서 해당 항목이 제거되었을 때 정책 변경을 철회하거나 완화하도록 허용할지 정합니다. 자동 철회가 켜져 있고 우선순위가 더 낮은 목록에 동등한 권고가 있으면 그 권고를 따릅니다. 자동 철회가 꺼져 있으면 대신 제안이 만들어집니다.
+      show:
+        delete_confirm: 정말로 이 중재 구독을 삭제할까요?
+        edit: 구독 수정
+        empty: 이 구독에는 아직 권고가 없습니다.
+        title: '중재 구독: %{name}'
+      tabs:
+        logs: 기록
+        subscriptions: 구독
+        suggestions: 제안
+      title: 중재 구독
+      type: 종류
+      url: URL
+    moderation_subscriptions_logs:
+      title: 중재 구독 기록
+    moderation_suggestions:
+      applied_msg: "%{target_key}에 대한 제안을 적용했습니다"
+      description: 아래는 중재 구독에서 온 제안이며 우선순위 순으로 정렬되어 있습니다.
+      destroyed_msg: "%{target_key}에 대한 제안을 무시했습니다"
+      dismiss: 제안 무시
+      empty: 지금은 중재 제안이 없습니다.
+      retracted_msg: "%{target_key}에 대한 정책을 철회했습니다"
+      suggested_from_html: "%{link}에서 제안함"
+      title: 중재 제안
+      unable_to_apply_msg: "%{target_key}에 대한 제안을 적용할 수 없습니다"
+    relays:
+      bidirectional: 양방향
+      broadcast: 송신
+      opt_in: 선택 참여
+      opt_out: 선택 제외
+    reports:
+      actions:
+        disable_description_html: 사용자가 계정을 사용하지 못하게 하지만 콘텐츠를 삭제하거나 숨기지는 않습니다. 이 조치는 되돌릴 수 있습니다. 이 계정에 대한 모든 신고를 종결합니다.
+        force_sensitive_descption_html: 이 사용자의 모든 미디어 첨부를 민감함으로 강제 표시합니다. 되돌릴 수 있습니다. 이 계정에 대한 모든 신고를 종결합니다.
+        silence_description_html: 이미 팔로우하고 있거나 직접 찾아보는 사람에게만 계정이 보이게 되어 도달 범위가 크게 제한됩니다. 언제든지 되돌릴 수 있습니다. 이 계정에 대한 모든 신고를 종결합니다.
+        suspend_description_html: 계정과 모든 콘텐츠에 접근할 수 없게 되고 결국 삭제되며, 상호작용도 할 수 없게 됩니다. 30일 이내에는 되돌릴 수 있습니다. 이 계정에 대한 모든 신고를 종결합니다.
+        warn_description_html: 다른 조치 없이 사용자에게 경고만 보낼 때 사용하세요.
+      summary:
+        account_action_preamble_html:
+          other: 신고 <a href="%{report_path}">#%{report}</a>, 선택한 게시물 %{count}개
+          zero: 신고 <a href="%{report_path}">#%{report}</a>, 선택한 게시물 없음
+    server_checks:
+      ignore:
+        label: 무시
+      lead: 서버를 안전하고 친근하며 효율적으로 유지하기 위한 권장 사항입니다.
+      recommendations:
+        title: 권장 사항
+      restore:
+        label: 복원
+      setup:
+        label: 설정하기
+      title: 서버 상태
+    settings:
+      crawlers:
+        preamble: 검색 엔진 크롤러 같은 (규칙을 지키는) 봇이 마스토돈 서버와 상호작용하는 방식을 제어합니다. 악의적인 봇은 이 설정을 무시할 수 있으므로 네트워크 수준에서 차단해야 합니다.
+        title: 크롤러 제어
+      security:
+        authorized_fetch_hint: 연합 서버에 인증을 요구하면 사용자 수준과 서버 수준의 차단을 더 엄격하게 적용할 수 있습니다. 하지만 성능이 저하되고, 답글의 도달 범위가 줄어들며, 일부 연합 서비스와 호환성 문제가 생길 수 있습니다. 또한 작정한 상대가 공개 게시물과 계정을 가져가는 것까지 막지는 못합니다.
+    software_updates:
+      nearing_eol: 현재 사용 중인 브랜치의 지원이 %{date}에 종료됩니다. 업데이트를 고려해 주세요.
+      unsupported_branch: 현재 사용 중인 브랜치는 지원되지 않습니다. 가능한 한 빨리 업데이트하세요.
+    trends:
+      links:
+        usage_comparison:
+          other: 오늘 %{count}회 공유됨, 어제는 %{yesterday}회
+      tags:
+        usage_comparison:
+          other: 오늘 %{count}회 사용됨, 어제는 %{yesterday}회
+    warning_presets:
+      dropdown:
+        all_actions: 모든 조치
+      edit_preset: 상용구 수정
+      empty: 아직 정의한 상용구가 없습니다.
+      navigation_title: 상용구
+      title: 중재 상용구
+  admin_mailer:
+    end_of_support_out_of_support_warning:
+      body: 서버에서 사용 중인 마스토돈 버전은 더 이상 지원되지 않습니다. 가능한 한 빨리 업데이트하시기를 권장합니다!
+      subject: "%{instance}에서 사용 중인 마스토돈 %{branch}의 지원이 종료되었습니다!"
+    end_of_support_three_months_warning:
+      body: 서버에서 사용 중인 마스토돈 버전의 지원이 3개월 뒤 종료됩니다. 미리 새 브랜치로 업데이트하는 것을 고려해 보세요.
+      subject: "%{instance}에서 사용 중인 마스토돈 %{branch}의 지원이 3개월 뒤 종료됩니다."
+    end_of_support_two_weeks_warning:
+      body: 서버에서 사용 중인 마스토돈 버전의 지원이 2주 뒤 종료됩니다. 미리 새 브랜치로 업데이트하시기를 권장합니다.
+      subject: "%{instance}에서 사용 중인 마스토돈 %{branch}의 지원이 2주 뒤 종료됩니다."
+    new_moderation_suggestions:
+      body: 서버가 구독 중인 중재 목록에 새 제안이 게시되었습니다.
+      subject: "%{instance}에 새 중재 제안이 있습니다!"
+    new_pending_accounts:
+      body: "%{instance}에 새 계정이 만들어졌습니다. 서버가 중재 승인 이후에 확인 이메일을 보내도록 설정되어 있어 이 계정들은 아직 이메일 주소를 인증하지 못했습니다. 새 계정의 상세 정보는 아래와 같습니다. 가입 신청을 승인하거나 거부할 수 있습니다."
+      subject: "%{instance}에 심사할 새 계정이 있습니다"
+  auth:
+    setup:
+      correct_email: 주소 수정
+      email_settings_hint_wait_html: 가입 신청을 검토하고 있습니다. 곧 %{email}로 메일이 도착할 것입니다. 메일을 받으면 링크를 눌러 마스토돈을 시작하세요. 여기서 기다리고 있겠습니다.
+      title_wait: 받은 편지함을 확인해 주세요
+      wrong_email: 이메일 주소가 잘못되었나요?
+      wrong_email_below_hint_html: 걱정하지 마세요! 아래에서 이메일 주소를 고칠 수 있습니다.
+  deletes:
+    confirm_username: 절차를 확인하기 위해 사용자명을 입력하세요
+  disputes:
+    strikes:
+      appeal_handled_by: 이의 제기 처리자
+  edit_profile:
+    privacy_redesign_body: 팔로우와 팔로워를 표시할지는 이제 프로필에서 바로 선택합니다.
+  email_subscription_mailer:
+    confirmation:
+      instructions_to_confirm: "%{name} (@%{acct}) 님이 새 게시물을 올릴 때 이메일을 받으려면 확인해 주세요."
+      instructions_to_ignore: 이 이메일을 받은 이유를 모르겠다면 삭제하셔도 됩니다. 위의 링크를 누르지 않으면 구독되지 않습니다.
+    notification:
+      footer:
+        privacy_html: 이메일은 마스토돈으로 구동되는 서버 %{domain}에서 발송됩니다. 이 서버가 개인정보를 처리하는 방식은 <a href="%{privacy_policy_path}">개인정보처리방침</a>을 참고하세요.
+        reason_for_email_html: '%{name}의 이메일 업데이트를 신청하셨기 때문에 이 이메일을 받으셨습니다. 더 이상 받고 싶지 않으신가요? <a href="%{unsubscribe_path}">구독 해지</a>'
+      interact_with_this_post:
+        other: 이 게시물에 반응하고 비슷한 게시물을 더 찾아보세요.
+  email_subscriptions:
+    confirmations:
+      show:
+        success_html: 이제 %{name} 님이 새 게시물을 올리면 이메일을 받게 됩니다. 게시물이 스팸함으로 가지 않도록 %{sender}를 연락처에 추가하세요.
+  migrations:
+    on_cooldown:
+      other: 최근에 계정을 이전했습니다. 이 기능은 %{count}일 뒤에 다시 사용할 수 있습니다.
+  notifications:
+    moderation_emails: 중재 이메일 알림
+  otp_authentication:
+    delete: 삭제
+    delete_confirmation: 정말로 2단계 인증 수단에서 인증 앱을 삭제할까요?
+  privacy:
+    email_subscriptions_hint_html: 로그아웃한 사용자에게 표시되는 이메일 신청 양식을 프로필에 추가합니다. 방문자가 이메일 주소를 입력하고 동의하면 마스토돈이 공개 게시물에 대한 이메일 업데이트를 보냅니다.
+    relays_hint_html: 추가로, 미리 구성된 릴레이에 참여하여 공개 게시물을 연합우주의 더 많은 사람에게 전달할 수 있습니다.
+    view_relays: 릴레이 관리
+  relay_preferences:
+    explanation_html: "%{domain}이 연결할 수 있는 릴레이입니다. <strong>연합우주 릴레이는 공개 게시물이 더 많은 사람에게 닿도록 도와줍니다.</strong> 릴레이에 참여하면 <strong>공개</strong> 게시물이 릴레이와 공유되며, 릴레이는 이를 다시 다른 곳에 공유할 수 있습니다. 그 밖의 게시물은 릴레이로 전송되지 않습니다."
+    opt_in: 공유에 참여
+    relay: 릴레이
+    title: 릴레이 설정
+  scheduled_statuses:
+    over_daily_limit:
+      other: 오늘 예약할 수 있는 게시물 %{count}개를 초과했습니다
+    over_total_limit:
+      other: 예약할 수 있는 게시물 %{count}개를 초과했습니다
+  settings:
+    delete: 계정 삭제
+  simple_form:
+    hints:
+      admin_account_action:
+        text: 선택 사항입니다. 게시물 문법을 사용할 수 있습니다. 상용구 아래에 표시됩니다
+        warning_preset: 선택 사항입니다. 상용구 뒤에 사용자 지정 문구를 덧붙일 수 있습니다
+        warning_preset_explanation: 아직 저장한 상용구가 없습니다. 상용구는 저장해 두고 신고 처리에 다시 쓸 수 있는 메시지입니다.
+      form_admin_settings:
+        custom_robots_html: <a href="%{path}">문법</a>
+    labels:
+      admin_account_action:
+        canned_response_back_link: 상용구 관리
+        warning_preset_id: 상용구
+      defaults:
+        setting_color_scheme: 모드
+        setting_show_stats_in_feed: 피드에 상호작용 통계 표시
+        setting_split_default_privacy_discoverable: 내 게시물을 공개 피드와 검색 결과에서 발견할 수 있게 하기
+        setting_theme_color: 테마 색상
+      notification_emails:
+        moderation_suggestions: 자동 중재 제안이 있을 때
+  unsubscriptions:
+    create:
+      user:
+        confirmation_html: 더 이상 %{domain}의 마스토돈에서 %{type}을(를) 받지 않습니다.
+    show:
+      email_subscription:
+        confirmation_html: 이 계정이 새 게시물을 올려도 더 이상 이메일을 받지 않게 됩니다.
+      user:
+        confirmation_html: "%{domain}의 마스토돈에서 %{type} 수신을 중단합니다."

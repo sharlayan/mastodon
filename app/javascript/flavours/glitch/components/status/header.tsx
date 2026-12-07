@@ -110,10 +110,17 @@ export const StatusHeader: React.FC<StatusHeaderProps> = ({
       </Link>
 
       <div className={classes.accountWrapper}>
-        <StatusHeaderAuthors
-          status={status}
-          handleId={hideHandle ? undefined : handleId}
-        />
+        <div className={classes.nameRow}>
+          <StatusHeaderAuthors
+            status={status}
+            handleId={hideHandle ? undefined : handleId}
+          />
+          <StatusHeaderIndicators
+            status={status}
+            collapsed={collapsed}
+            onCollapsedChange={onCollapsedChange}
+          />
+        </div>
 
         {!hideHandle && (
           <p className={classes.handle}>
@@ -128,11 +135,6 @@ export const StatusHeader: React.FC<StatusHeaderProps> = ({
             </Link>
           </p>
         )}
-        <StatusHeaderIndicators
-          status={status}
-          collapsed={collapsed}
-          onCollapsedChange={onCollapsedChange}
-        />
         {!collapsed &&
           showInstance &&
           status.instance_metadata &&
@@ -296,8 +298,7 @@ export const StatusHeaderAuthors: React.FC<
                 <DisplayName account={firstMentionAccount} variant='simple' />
               </Link>
             ),
-            // Minus two, as we're removing the current user as well.
-            count: Math.max(status.mentions.length - 2, 0),
+            count: Math.max(status.mentions.length - 1, 0),
           }}
         />
       );

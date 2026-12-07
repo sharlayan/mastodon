@@ -42,6 +42,7 @@ vi.mock('@/flavours/glitch/initial_state', async (importOriginal) => ({
 }));
 vi.mock('@/flavours/glitch/hooks/useStatus', () => ({
   useAccountStatus: () => ({ id: '1', visibility: 'public', repliable: false }),
+  useStatus: () => ({ id: '1', quote_approval: undefined }),
 }));
 vi.mock('@/flavours/glitch/hooks/useAccountId', () => ({
   useCurrentAccountId: () => 'self',

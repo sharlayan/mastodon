@@ -6,12 +6,18 @@ import {
   InfoIcon,
   GavelIcon,
   ShieldStarIcon,
+  MagnifyingGlassIcon,
+  UserPlusIcon,
 } from '@phosphor-icons/react';
 
 import { Callout } from '@/flavours/glitch/components/callout/redesign';
+import { FOCUS_TARGET } from '@/flavours/glitch/components/navigation_focus_target';
 import { useScrollSensor } from '@/flavours/glitch/hooks/useScrollSensor';
 import { useIdentity } from '@/flavours/glitch/identity_context';
-import { disabledAccountId } from '@/flavours/glitch/initial_state';
+import {
+  disabledAccountId,
+  trendsEnabled,
+} from '@/flavours/glitch/initial_state';
 import { transientSingleColumn } from '@/flavours/glitch/is_mobile';
 import {
   canManageReports,
@@ -31,6 +37,7 @@ import { NavigationHeader } from './header';
 import {
   useCustomFeeds,
   useFollowedHashtags,
+  useFollowRequestsCount,
   useNotificationsCount,
 } from './hooks';
 import { ListSection } from './list_section';
@@ -59,16 +66,24 @@ interface NavigationPanelProps {
   multiColumn?: boolean;
   collapsed?: boolean;
   onToggleCollapsed?: () => void;
+  shouldFocusToggleButtonRef?: React.RefObject<boolean>;
 }
 
 export const NavigationPanel: React.FC<NavigationPanelProps> = (props) => {
-  const { mode = 'static', multiColumn, collapsed, onToggleCollapsed } = props;
+  const {
+    mode = 'static',
+    multiColumn,
+    collapsed,
+    onToggleCollapsed,
+    shouldFocusToggleButtonRef,
+  } = props;
 
   if (mode === 'static' && collapsed) {
     return (
       <CollapsedNavigationPanel
         multiColumn={multiColumn}
         onToggleCollapsed={onToggleCollapsed}
+        shouldFocusToggleButtonRef={shouldFocusToggleButtonRef}
       />
     );
   } else {
@@ -81,12 +96,14 @@ const ExpandedNavigationPanel: React.FC<NavigationPanelProps> = ({
   mode = 'static',
   multiColumn,
   onToggleCollapsed,
+  shouldFocusToggleButtonRef,
 }) => {
   const intl = useIntl();
   const { signedIn, permissions } = useIdentity();
 
   const isManager = canManageReports(permissions);
   const isAdmin = canViewAdminDashboard(permissions);
+  const followRequestsCount = useFollowRequestsCount({ fetch: signedIn });
 
   const { customFeeds } = useCustomFeeds();
   const { followedHashtags } = useFollowedHashtags();
@@ -113,6 +130,7 @@ const ExpandedNavigationPanel: React.FC<NavigationPanelProps> = ({
         siteName={siteName}
         isStuck={!isScrolledToTop}
         onToggleCollapsed={onToggleCollapsed}
+        shouldFocusToggleButtonRef={shouldFocusToggleButtonRef}
         mode={mode}
       />
       {signedIn && (
@@ -127,6 +145,18 @@ const ExpandedNavigationPanel: React.FC<NavigationPanelProps> = ({
               />
             )}
             <SharlayanRedesignExtensions />
+            {followRequestsCount > 0 && (
+              <NavigationLink
+                to='/follow_requests'
+                icon={UserPlusIcon}
+                badgeCount={followRequestsCount}
+              >
+                <FormattedMessage
+                  id='navigation_bar.follow_requests'
+                  defaultMessage='Follow Requests'
+                />
+              </NavigationLink>
+            )}
 
             <ListSection
               id='custom-feeds'
@@ -228,6 +258,21 @@ const ExpandedNavigationPanel: React.FC<NavigationPanelProps> = ({
             <SharlayanRedesignPrimaryNavigation
               showHidden={mode === 'slide-out'}
             />
+            {!trendsEnabled && (
+              <NavigationLink
+                to={{
+                  pathname: '/search',
+                  state: { focusTarget: FOCUS_TARGET.SEARCH },
+                }}
+                icon={MagnifyingGlassIcon}
+                onClick={handleSearchLinkClick}
+              >
+                <FormattedMessage
+                  id='tabs_bar.search'
+                  defaultMessage='Search'
+                />
+              </NavigationLink>
+            )}
           </ul>
           <div className={classes.loggedOutContent}>
             {disabledAccountId ? <DisabledAccountBanner /> : <LoggedOutInfo />}

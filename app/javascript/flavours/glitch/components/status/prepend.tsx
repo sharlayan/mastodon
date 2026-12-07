@@ -73,20 +73,27 @@ const StatusPrependReblog: React.FC<{ reblogId: string }> = ({ reblogId }) => {
       <Icon icon={StatusBoostIcon} className={classes.reblogIcon} />
 
       <span className={classes.contents}>
-        <Link {...accountLinkProps} role='presentation' tabIndex={-1}>
+        <Link
+          {...accountLinkProps}
+          role='presentation'
+          tabIndex={-1}
+          className={classes.avatar}
+        >
           <Avatar account={account} />
         </Link>
-        <FormattedMessage
-          id='status.reblogged_by'
-          defaultMessage='{name} boosted'
-          values={{
-            name: (
-              <Link {...accountLinkProps} className={classes.account}>
-                <DisplayName variant='simple' account={account} />
-              </Link>
-            ),
-          }}
-        />
+        <span className={classes.description}>
+          <FormattedMessage
+            id='status.reblogged_by'
+            defaultMessage='{name} boosted'
+            values={{
+              name: (
+                <Link {...accountLinkProps} className={classes.account}>
+                  <DisplayName variant='simple' account={account} />
+                </Link>
+              ),
+            }}
+          />
+        </span>
         <RelativeTimestamp
           className={classes.time}
           timestamp={status.created_at}

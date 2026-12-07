@@ -37,7 +37,7 @@ import { collectionsEnabled } from 'flavours/glitch/sharlayan/roleplay';
 import { renderSharlayanRoutes } from 'flavours/glitch/sharlayan/registry/routes/render';
 import { SharlayanUiExtensions, shouldIgnoreSharlayanDropTarget } from 'flavours/glitch/sharlayan/registry/ui';
 
-import { openNewComposer } from '@/flavours/glitch/reducers/slices/composer';
+import { minimizeComposerToggle, openNewComposer } from '@/flavours/glitch/reducers/slices/composer';
 
 import { BundleColumnError } from './components/bundle_column_error';
 import { UploadArea } from './components/upload_area';
@@ -98,6 +98,7 @@ import { CustomHomepage } from 'flavours/glitch/features/custom_homepage';
 import '../../components/status';
 import { getNavigationSkipLinkId, SkipLinks } from './components/skip_links';
 import { FOCUS_TARGET } from '@/flavours/glitch/components/navigation_focus_target';
+import { openInlineSearch } from '@/flavours/glitch/reducers/slices/navigation';
 
 const messages = defineMessages({
   beforeUnload: { id: 'ui.beforeunload', defaultMessage: 'Your draft will be lost if you leave Mastodon.' },
@@ -156,8 +157,9 @@ class SwitchingColumnsArea extends PureComponent {
       const isRtlLayout = document.getElementsByTagName('body')[0]
         ?.classList.contains('rtl');
   	  const modifier = isRtlLayout ? -1 : 1;
+      const scroller = this.node.querySelector('main');
 
-  	  scrollRight(this.node, (this.node.scrollWidth - this.node.clientWidth) * modifier);
+  	  scrollRight(scroller, (scroller.scrollWidth - scroller.clientWidth) * modifier);
   	}
   }
 
@@ -172,7 +174,7 @@ class SwitchingColumnsArea extends PureComponent {
     const { signedIn } = this.props.identity;
     const pathName = this.props.location.pathname;
 
-    const defaultHomepage = '/home';
+    const defaultHomepage = singleColumn ? '/home' : '/';
 
     let rootRedirect;
     if (signedIn) {
@@ -517,9 +519,13 @@ export class UI extends PureComponent {
     this.node = c;
   };
 
-  handleHotkeyNew = e => {
+  handleHotkeyToggleCompose = e => {
     e.preventDefault();
+    this.props.dispatch(minimizeComposerToggle());
+  };
 
+  handleHotkeyStartNewPost = e => {
+    e.preventDefault();
     this.props.dispatch(openNewComposer());
   };
 
@@ -533,16 +539,15 @@ export class UI extends PureComponent {
     e.preventDefault();
 
     const searchField = this.node.querySelector('[data-main-search="true"]');
+    const isMiniNavVisible = this.node.querySelector('[data-mini-nav]')?.checkVisibility();
 
     if (searchField?.checkVisibility()) {
       searchField.focus();
+    } else if (isMiniNavVisible) {
+      this.props.dispatch(openInlineSearch());
     } else {
       this.props.history.push('/search', { focusTarget: FOCUS_TARGET.SEARCH });
     }
-  };
-
-  handleHotkeyForceNew = e => {
-    this.props.dispatch(openNewComposer({ force: true }));
   };
 
   handleHotkeyFocusColumn = e => {
@@ -663,9 +668,9 @@ export class UI extends PureComponent {
 
     const handlers = {
       help: this.handleHotkeyToggleHelp,
-      new: this.handleHotkeyNew,
+      new: this.handleHotkeyToggleCompose,
       search: this.handleHotkeySearch,
-      forceNew: this.handleHotkeyForceNew,
+      forceNew: this.handleHotkeyStartNewPost,
       newMessage: this.handleHotkeyNewMessage,
       focusColumn: this.handleHotkeyFocusColumn,
       focusLoadMore: this.handleHotkeyLoadMore,

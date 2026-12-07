@@ -687,7 +687,7 @@
   "settings.media_no_autoplay_gifv": "첨부된 GIF 자동재생 안함",
   "settings.media_no_autoplay_gifv_hint": "GIF 자동재생이 켜져 있어도, 첨부된 GIF 미디어는 자동으로 재생되지 않고 마우스를 올리거나 클릭할 때 재생됩니다",
   "settings.mention_reblogger": "부스트 된 게시물에 답글을 달 때 부스트한 사람을 언급(멘션)합니다.",
-  "settings.mfm": "MFM (Markup language For Misskey)",
+  "settings.mfm": "MFM (Misskey용 마크업 언어)",
   "settings.mfm_animations": "MFM 애니메이션 활성화",
   "settings.mfm_animations_hint": "MFM 콘텐츠의 애니메이션을 재생합니다 (회전, 바운스, 흔들기 등). 비활성화하면 정적 대체 표시로 보입니다.",
   "settings.mfm_enabled": "MFM 렌더링 활성화",

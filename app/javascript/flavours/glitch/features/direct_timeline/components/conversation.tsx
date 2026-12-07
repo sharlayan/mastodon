@@ -29,6 +29,7 @@ import {
 } from '@/flavours/glitch/components/menu';
 import { StatusContent } from '@/flavours/glitch/components/status/content';
 import { StatusHeaderAuthors } from '@/flavours/glitch/components/status/header';
+import { useStatusHandlers } from '@/flavours/glitch/components/status/hooks';
 import { StatusReplyIcon } from '@/flavours/glitch/components/status/icons';
 import { useAccountStatus } from '@/flavours/glitch/hooks/useStatus';
 import type { AccountShapeFull } from '@/flavours/glitch/models/account';
@@ -139,6 +140,11 @@ export const Conversation: React.FC<{
     dispatch(markConversationRead(id));
   }, [dispatch, id]);
 
+  const { onOpenCallback } = useStatusHandlers({
+    status: lastStatus,
+    contextType: 'detailed',
+  });
+
   const menu = useMemo(() => {
     const menu = [
       { text: intl.formatMessage(messages.open), action: handleClick },
@@ -221,7 +227,7 @@ export const Conversation: React.FC<{
           <StatusContent
             status={displayStatus}
             onClick={handleClick}
-            onReadMore={handleShowMore}
+            onReadMore={onOpenCallback}
             collapsible
           />
 
