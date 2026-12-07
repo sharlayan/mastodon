@@ -73,7 +73,7 @@ services:
         hard: -1
 
   libretranslate:
-    image: libretranslate/libretranslate:v1.9.6
+    image: libretranslate/libretranslate:v1.10.0
     restart: unless-stopped
     volumes:
       - lt-data:/home/libretranslate/.local
