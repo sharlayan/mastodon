@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1.29
-ARG es_version=8.19.25
+ARG es_version=8.19.26
 FROM docker.elastic.co/elasticsearch/elasticsearch:${es_version}
 ARG es_version
 
