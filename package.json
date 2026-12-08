@@ -65,7 +65,7 @@
     "@dnd-kit/utilities": "3.2.2",
     "@floating-ui/react-dom": "2.1.9",
     "@formatjs/intl-durationformat": "^0.13.1",
-    "@formatjs/intl-pluralrules": "7.2.0",
+    "@formatjs/intl-pluralrules": "7.2.1",
     "@formatjs/unplugin": "1.2.20",
     "@fortawesome/fontawesome-free": "7.3.1",
     "@gamestdio/websocket": "0.3.2",
