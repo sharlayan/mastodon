@@ -14,7 +14,7 @@ import { Domain } from 'flavours/glitch-classic/components/domain';
 import ScrollableList from 'flavours/glitch-classic/components/scrollable_list';
 
 const messages = defineMessages({
-  heading: { id: 'column.domain_blocks', defaultMessage: 'Blocked domains' },
+  heading: { id: 'column.domain_blocks', defaultMessage: 'Blocked Domains' },
 });
 
 const Blocks: React.FC<{ multiColumn: boolean }> = ({ multiColumn }) => {
@@ -65,7 +65,7 @@ const Blocks: React.FC<{ multiColumn: boolean }> = ({ multiColumn }) => {
   const emptyMessage = (
     <FormattedMessage
       id='empty_column.domain_blocks'
-      defaultMessage='There are no blocked domains yet.'
+      defaultMessage="You haven't blocked any domains yet."
     />
   );
 

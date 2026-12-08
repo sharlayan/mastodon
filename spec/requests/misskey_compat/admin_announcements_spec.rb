@@ -16,7 +16,7 @@ RSpec.describe 'Misskey-compat admin announcements' do
   end
 
   def create_with_image
-    stub_request(:get, 'https://images.example/banner.png').to_return(status: 200, body: Rails.root.join('spec', 'fixtures', 'files', 'attachment.jpg').read, headers: { 'Content-Type' => 'image/jpeg' })
+    stub_request(:get, 'https://images.example/banner.png').to_return(status: 200, body: file_fixture('attachment.jpg').read, headers: { 'Content-Type' => 'image/jpeg' })
     api('create', title: 'Hello', text: 'Body', imageUrl: 'https://images.example/banner.png', icon: 'warning', display: 'banner', silence: true)
   end
 

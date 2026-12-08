@@ -8,11 +8,13 @@ RSpec.describe DriveFileFromURLWorker do
   let(:account) { Fabricate(:user).account }
   let(:folder) { account.drive_folders.create!(name: 'Imports') }
   let(:worker_class) do
+    fixture = file_fixture('avatar.gif')
+
     Class.new(described_class) do
       private
 
-      def download_to(candidate, _url)
-        assign_downloaded_file(candidate, Rails.root.join('spec', 'fixtures', 'files', 'avatar.gif').open)
+      define_method(:download_to) do |candidate, _url|
+        assign_downloaded_file(candidate, fixture.open)
       end
     end
   end
@@ -44,7 +46,7 @@ RSpec.describe DriveFileFromURLWorker do
   end
 
   it 'promotes a deduplicated upload so Aria can find its marker with limit one' do
-    digest = Digest::SHA256.file(Rails.root.join('spec', 'fixtures', 'files', 'avatar.gif')).hexdigest
+    digest = Digest::SHA256.file(file_fixture('avatar.gif')).hexdigest
     existing = DriveFile.create!(account: account, file: attachment_fixture('avatar.gif'), sha256: digest, created_at: 2.days.ago)
     newer = DriveFile.create!(account: account, file: attachment_fixture('600x400.jpeg'), created_at: 1.day.ago)
 
@@ -74,7 +76,7 @@ RSpec.describe DriveFileFromURLWorker do
   end
 
   it 'preserves sensitive and description metadata for a matching existing file unless sensitive is explicitly false' do
-    digest = Digest::SHA256.file(Rails.root.join('spec', 'fixtures', 'files', 'avatar.gif')).hexdigest
+    digest = Digest::SHA256.file(file_fixture('avatar.gif')).hexdigest
     existing = DriveFile.create!(account: account, file: attachment_fixture('avatar.gif'), sha256: digest, sensitive: true, description: 'kept')
 
     expect do
@@ -93,7 +95,7 @@ RSpec.describe DriveFileFromURLWorker do
   end
 
   context 'when the downloaded image is processed', :attachment_processing do
-    let(:image_path) { Rails.root.join('spec', 'fixtures', 'files', '600x400.png') }
+    let(:image_path) { file_fixture('600x400.png') }
     let(:worker_class) { described_class }
 
     before do

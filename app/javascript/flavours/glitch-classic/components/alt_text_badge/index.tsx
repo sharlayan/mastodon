@@ -89,7 +89,7 @@ export const AltTextBadge: React.FC<{
               <h4 id={titleId}>
                 <FormattedMessage
                   id='alt_text_badge.title'
-                  defaultMessage='Alt text'
+                  defaultMessage='Image description'
                 />
               </h4>
 

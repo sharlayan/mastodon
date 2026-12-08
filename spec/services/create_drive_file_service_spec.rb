@@ -9,7 +9,7 @@ RSpec.describe CreateDriveFileService do
 
   let(:account) { Fabricate(:user).account }
   let(:folder) { account.drive_folders.create!(name: 'Uploads') }
-  let(:upload) { Rack::Test::UploadedFile.new(Rails.root.join('spec', 'fixtures', 'files', 'attachment.jpg'), 'image/jpeg') }
+  let(:upload) { Rack::Test::UploadedFile.new(file_fixture('attachment.jpg'), 'image/jpeg') }
   let(:options) { {} }
   let!(:existing) do
     described_class.new.call(

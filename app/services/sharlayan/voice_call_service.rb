@@ -335,9 +335,9 @@ class Sharlayan::VoiceCallService
     nil
   end
 
-  def with_room_lock(lock_name, raise_on_failure: true, &)
+  def with_room_lock(lock_name, raise_on_failure: true, &block)
     with_redis_lock(lock_name, autorelease: LOCK_AUTORELEASE, raise_on_failure:) do
-      Sharlayan::VoiceRelay::Client.with_deadline(RELAY_BUDGET, &)
+      Sharlayan::VoiceRelay::Client.with_deadline(RELAY_BUDGET, &block)
     end
   end
 

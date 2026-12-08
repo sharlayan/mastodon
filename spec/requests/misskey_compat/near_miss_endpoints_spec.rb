@@ -15,15 +15,15 @@ RSpec.describe 'Misskey-compat near-miss endpoints' do
       BoardAnnouncement.create!(title: 'Notice', text: 'Details', published: true, published_at: Time.now.utc)
     end
 
-    it 'returns a visible published announcement but not an unpublished one' do
+    it 'returns a visible published announcement but not an unpublished draft' do
       post '/api/announcements/show', params: { i: read_token, announcementId: MisskeyCompat::MiId.encode(announcement.id) }, as: :json
 
       expect(response).to have_http_status(200)
       expect(response.parsed_body).to include('id' => MisskeyCompat::MiId.encode(announcement.id), 'title' => 'Notice', 'text' => 'Details', 'isRead' => false)
 
-      announcement.update!(published: false)
+      draft = BoardAnnouncement.create!(title: 'Draft', text: 'Private')
 
-      post '/api/announcements/show', params: { i: read_token, announcementId: MisskeyCompat::MiId.encode(announcement.id) }, as: :json
+      post '/api/announcements/show', params: { i: read_token, announcementId: MisskeyCompat::MiId.encode(draft.id) }, as: :json
 
       expect(response).to have_http_status(404)
       expect(response.parsed_body.dig('error', 'code')).to eq('NO_SUCH_ANNOUNCEMENT')

@@ -21,7 +21,7 @@ RSpec.describe 'Chat federation custom emoji reactions' do
     Setting.chat_federation_enabled = true
     message.update!(uri: Sharlayan::ChatFederation::Payload.message_uri(message))
     stub_request(:get, image_url)
-      .to_return(status: 200, body: Rails.root.join('spec', 'fixtures', 'files', 'emojo.png').read, headers: { 'Content-Type' => 'image/png' })
+      .to_return(status: 200, body: file_fixture('emojo.png').read, headers: { 'Content-Type' => 'image/png' })
   end
 
   after do

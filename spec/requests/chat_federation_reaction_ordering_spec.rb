@@ -330,7 +330,7 @@ RSpec.describe 'Chat federation reaction ordering' do
 
   it 'stops new reactions at the per-message limit before importing a custom emoji' do
     image_url = 'https://remote.test/emoji/wave.png'
-    stub_request(:get, image_url).to_return(status: 200, body: Rails.root.join('spec', 'fixtures', 'files', 'emojo.png').read, headers: { 'Content-Type' => 'image/png' })
+    stub_request(:get, image_url).to_return(status: 200, body: file_fixture('emojo.png').read, headers: { 'Content-Type' => 'image/png' })
     fill_reactions(message, 100)
 
     perform(react('full', content: ':wave:', tag: [{ type: 'Emoji', name: ':wave:', icon: { type: 'Image', url: image_url } }]))

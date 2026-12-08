@@ -459,7 +459,7 @@ class Sharlayan::ChatService
 
       ensure_group_capacity!(conversation)
       received = conversation.invitations.pending.find_by(invitee_account: invitee) ||
-                 conversation.invitations.create!(inviter_account: actor, invitee_account: invitee)
+        conversation.invitations.create!(inviter_account: actor, invitee_account: invitee)
       received.update!(invite_published_at: published) if published
       received
     end
@@ -1036,7 +1036,7 @@ class Sharlayan::ChatService
 
   def acknowledge_repeated_invite(conversation, actor, invitee, published)
     invitation = conversation.invitations.where(invitee_account: invitee).order(:id).last ||
-                 conversation.invitations.create!(inviter_account: actor, invitee_account: invitee, state: :accepted)
+      conversation.invitations.create!(inviter_account: actor, invitee_account: invitee, state: :accepted)
     invitation.update!(invite_published_at: published) if published
     deliver_to_account(invitee, Sharlayan::ChatFederation::Payload.accept(invitation), actor)
     invitation

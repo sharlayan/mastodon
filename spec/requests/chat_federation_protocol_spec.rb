@@ -27,8 +27,8 @@ RSpec.describe 'Chat federation protocol' do
     Setting.chat_max_attachments = 1
   end
 
-  def perform(json, actor, **options)
-    ActivityPub::Activity.factory(json, actor, **options).perform
+  def perform(json, actor, **)
+    ActivityPub::Activity.factory(json, actor, **).perform
   end
 
   def enqueued_activities(type)

@@ -135,7 +135,7 @@ RSpec.describe 'Invitations a group owner has sent' do
       service.receive_accept(nari, room_uri: room.uri)
 
       expect(told_owner).to contain_exactly(include('conversation_id' => room.id.to_s))
-      update = published.reverse.find { |channel, event| channel == "timeline:#{user.account.id}" && event['event'] == 'chat.conversation_update' }
+      update = published.rfind { |channel, event| channel == "timeline:#{user.account.id}" && event['event'] == 'chat.conversation_update' }
       expect(JSON.parse(update.last['payload'])['accounts'].pluck('acct')).to include('nari@cherry.test')
     end
 

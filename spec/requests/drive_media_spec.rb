@@ -169,13 +169,13 @@ RSpec.describe 'Drive media', :attachment_processing do
     expect(response.body.b).to eq(File.binread(pointer.file.path(:original)))
   end
 
-  def stub_drive_attachment(method_name, *arguments, result)
+  def stub_drive_attachment(method_name, *, result)
     allow(Paperclip::Attachment).to receive(:new).and_wrap_original do |original, *constructor_arguments|
       original.call(*constructor_arguments).tap do |attachment|
         next unless constructor_arguments.first == :file
 
         if attachment.respond_to?(method_name)
-          allow(attachment).to receive(method_name).with(*arguments).and_return(result)
+          allow(attachment).to receive(method_name).with(*).and_return(result)
         else
           attachment.define_singleton_method(method_name) { |*| result }
         end

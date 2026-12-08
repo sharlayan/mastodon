@@ -49,7 +49,7 @@ const messages = defineMessages({
   clearSearch: { id: 'search.clear', defaultMessage: 'Clear search' },
   placeholderSignedIn: {
     id: 'search.search_or_paste',
-    defaultMessage: 'Search or paste URL',
+    defaultMessage: 'Search or paste link…',
   },
 });
 

@@ -13,7 +13,7 @@ class AddMfmToAccounts < ActiveRecord::Migration[7.2]
     Account.unscoped.in_batches do |batch|
       batch.each do |account|
         mfm = MfmDetector.contains_mfm?(account[:note]) ||
-              field_values(account).any? { |value| MfmDetector.contains_mfm?(value) }
+          field_values(account).any? { |value| MfmDetector.contains_mfm?(value) }
         account.update_column(:mfm, mfm) if mfm
       end
     end

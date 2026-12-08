@@ -9,7 +9,7 @@ RSpec.describe 'Misskey-compat admin avatar decorations' do
 
   before do
     Setting.misskey_compat_enabled = true
-    stub_request(:get, 'https://images.example/ring.png').to_return(status: 200, body: Rails.root.join('spec', 'fixtures', 'files', 'emojo.png').binread, headers: { 'Content-Type' => 'image/png' })
+    stub_request(:get, 'https://images.example/ring.png').to_return(status: 200, body: file_fixture('emojo.png').binread, headers: { 'Content-Type' => 'image/png' })
   end
 
   after { Setting.misskey_compat_enabled = false }

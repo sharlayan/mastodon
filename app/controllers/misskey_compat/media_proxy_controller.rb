@@ -32,9 +32,9 @@ module MisskeyCompat
       return false if Rails.cache.read(cache_key)
 
       known = PreviewCard.exists?(url: url) ||
-              MediaAttachment.exists?(["(remote_url <> '' AND remote_url = :url) OR thumbnail_remote_url = :url", { url: url }]) ||
-              known_custom_emoji?(uri) ||
-              known_instance_favicon?(uri)
+        MediaAttachment.exists?(["(remote_url <> '' AND remote_url = :url) OR thumbnail_remote_url = :url", { url: url }]) ||
+        known_custom_emoji?(uri) ||
+        known_instance_favicon?(uri)
 
       Rails.cache.write(cache_key, true, expires_in: NEGATIVE_CACHE_TTL) unless known
       known

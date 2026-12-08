@@ -50,7 +50,7 @@ class MediaProxyController < ApplicationController
     if params[:chat_token].present?
       viewer = Sharlayan::ChatMediaToken.viewer(params[:chat_token], @media_attachment)
       allowed = Setting.chat_enabled && viewer.present? && @media_attachment.chat_attachment? &&
-                MediaAttachmentPolicy.new(viewer, @media_attachment).download?
+        MediaAttachmentPolicy.new(viewer, @media_attachment).download?
       @viewer_holds_chat_token = allowed
       return if allowed
       return head(404) unless user_signed_in?

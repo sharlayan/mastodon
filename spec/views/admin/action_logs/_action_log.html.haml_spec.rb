@@ -25,9 +25,9 @@ RSpec.describe 'admin/action_logs/_action_log.html.haml' do
 
       it 'renders translated decoration, domain block, announcement, drive file and account logs with their targets' do
         logs = crud_actions.map { |action| [render_log(action, decoration), 'sparkle_ring'] } +
-               block_actions.map { |action| [render_log(action, domain_block), 'blocked.example'] } +
-               crud_actions.map { |action| [render_log(action, announcement), 'Maintenance window'] } +
-               [[render_log(:destroy, drive_file), 'attachment.jpg'], [render_log(:update, target_account), 'decorated']]
+          block_actions.map { |action| [render_log(action, domain_block), 'blocked.example'] } +
+          crud_actions.map { |action| [render_log(action, announcement), 'Maintenance window'] } +
+          [[render_log(:destroy, drive_file), 'attachment.jpg'], [render_log(:update, target_account), 'decorated']]
 
         logs.each do |html, label|
           expect(html).to_not include('translation_missing')

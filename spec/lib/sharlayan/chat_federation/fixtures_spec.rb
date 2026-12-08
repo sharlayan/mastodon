@@ -22,15 +22,15 @@ RSpec.describe 'Chat federation fixtures', type: :model do
   end
 
   def fixture(name, room: 'https://remote.test/chat/rooms/g2')
-    path = Rails.root.join('spec', 'fixtures', 'activitypub', 'chat', "#{name}.json")
+    path = file_fixture("../activitypub/chat/#{name}.json")
     JSON.parse(path.read
       .gsub('__LOCAL__', local_uri)
       .gsub('__CAROL__', carol.uri)
       .gsub('__ROOM__', room))
   end
 
-  def perform(json, account = bob, **options)
-    ActivityPub::Activity.factory(json, account, **options).perform
+  def perform(json, account = bob, **)
+    ActivityPub::Activity.factory(json, account, **).perform
   end
 
   it 'accepts the direct Create, Update, reaction, Undo, and Delete fixtures' do

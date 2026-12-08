@@ -14,8 +14,8 @@ module Sharlayan
 
         media_id = path[CHAT_MEDIA_PATH_REGEX, 1]
         @holds_chat_media_token = media_id.present? &&
-                                  (Sharlayan::ChatMediaToken.signed_for?(params['chat_token'], media_id) ||
-                                   Sharlayan::ChatFederation::MediaToken.signed_for?(params['token'], media_id))
+          (Sharlayan::ChatMediaToken.signed_for?(params['chat_token'], media_id) ||
+           Sharlayan::ChatFederation::MediaToken.signed_for?(params['token'], media_id))
       end
 
       def bypasses_rate_limit?
