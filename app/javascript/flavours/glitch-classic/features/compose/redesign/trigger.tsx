@@ -89,7 +89,10 @@ export const ComposeRedesignButton: React.FC<{
         hidden={false} // never hide minimized composer button
         color='neutral'
       >
-        <FormattedMessage id='compose.expand' defaultMessage='Show composer' />
+        <FormattedMessage
+          id='compose.expand'
+          defaultMessage='Expand composer'
+        />
       </FloatingActionButton>
     ) : (
       <MenuCard className={classes.composerMinimized} elevation={2}>

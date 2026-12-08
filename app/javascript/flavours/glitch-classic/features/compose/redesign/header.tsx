@@ -97,7 +97,7 @@ export const ComposeFormHeader: React.FC<{
           {isMinimized ? (
             <FormattedMessage
               id='compose.expand'
-              defaultMessage='Show composer'
+              defaultMessage='Expand composer'
             />
           ) : (
             <FormattedMessage

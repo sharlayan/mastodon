@@ -146,7 +146,7 @@ export const StatusRedesignHeader: React.FC<StatusRedesignHeaderProps> = ({
       displayName = (
         <FormattedMessage
           id='status.header.message_from_me'
-          defaultMessage='{author} to {name} {count, plural, =0 {} one {+ # other} other {+ # others}}'
+          defaultMessage='You to {name} {count, plural, =0 {} one {+ # other} other {+ # others}}'
           description='DisplayName is the author, count is # of other people mentioned in the post'
           tagName='span'
           values={{

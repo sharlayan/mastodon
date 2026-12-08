@@ -30,7 +30,7 @@ const HashtagSettingsModal: React.FC<{ columnId: string; tagId: string }> = ({
       <ModalTitle onClose={handleCloseModal}>
         <FormattedMessage
           id='hashtags.add_more_tags_to_column'
-          defaultMessage='Add more tags to #{tag}'
+          defaultMessage='Add more tags to column'
           values={{ tag: tagId }}
         />
       </ModalTitle>

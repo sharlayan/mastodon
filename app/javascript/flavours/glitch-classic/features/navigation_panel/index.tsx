@@ -81,7 +81,7 @@ const messages = defineMessages({
   },
   followRequests: {
     id: 'navigation_bar.follow_requests',
-    defaultMessage: 'Follow requests',
+    defaultMessage: 'Follow Requests',
   },
   logout: { id: 'navigation_bar.logout', defaultMessage: 'Logout' },
   app_settings: {

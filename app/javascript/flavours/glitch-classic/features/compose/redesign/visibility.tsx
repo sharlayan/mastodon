@@ -44,7 +44,7 @@ export const ComposeVisibility: React.FC<{ className?: string }> = ({
         <Icon icon={EyeIcon} />
         <FormattedMessage
           id='compose.privacy.direct.hint'
-          defaultMessage='Visible to everyone mentioned. Not encrypted.'
+          defaultMessage='Visible to mentions, including people you reply to. Not encrypted.'
         />
       </div>
     );
