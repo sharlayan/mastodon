@@ -15,6 +15,6 @@ module Sharlayan::Account::Mfm
 
   def recompute_mfm
     self.mfm = MfmDetector.contains_mfm?(note) ||
-               fields.any? { |field| MfmDetector.contains_mfm?(field.value) }
+      fields.any? { |field| MfmDetector.contains_mfm?(field.value) }
   end
 end

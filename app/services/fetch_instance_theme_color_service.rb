@@ -241,7 +241,7 @@ class FetchInstanceThemeColorService < BaseService
   def last_icon_href(selector)
     return nil unless parsed_homepage
 
-    link = parsed_homepage.css(selector).to_a.reverse.find { |node| node['href'].present? }
+    link = parsed_homepage.css(selector).to_a.rfind { |node| node['href'].present? }
     return nil if link.nil?
 
     resolved = resolve_url(link['href'])
@@ -306,7 +306,7 @@ class FetchInstanceThemeColorService < BaseService
   end
 
   def manifest_urls
-    manifest_link = parsed_homepage&.css('link[rel~="manifest"]')&.to_a&.reverse&.find { |node| node['href'].present? }
+    manifest_link = parsed_homepage&.css('link[rel~="manifest"]')&.to_a&.rfind { |node| node['href'].present? }
     resolved = resolve_url(manifest_link['href']) if manifest_link
 
     [resolved, "https://#{@domain}/manifest.json"].compact.uniq

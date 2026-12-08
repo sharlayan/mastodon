@@ -5,7 +5,7 @@ require 'rails_helper'
 RSpec.describe RedownloadAvatarDecorationWorker do
   subject(:worker) { described_class.new }
 
-  let(:image) { Rails.root.join('spec', 'fixtures', 'files', 'emojo.png').read }
+  let(:image) { file_fixture('emojo.png').read }
   let(:account) { Fabricate(:account, domain: 'remote.example') }
 
   before do

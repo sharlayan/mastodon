@@ -5,11 +5,11 @@ require 'rails_helper'
 RSpec.describe AvatarDecoration do
   before do
     stub_request(:get, %r{\Ahttps://(example\.com|remote\.example)/})
-      .to_return(status: 200, body: Rails.root.join('spec', 'fixtures', 'files', 'emojo.png').read, headers: { 'Content-Type' => 'image/png' })
+      .to_return(status: 200, body: file_fixture('emojo.png').read, headers: { 'Content-Type' => 'image/png' })
   end
 
   describe 'validations' do
-    let(:image) { Rails.root.join('spec', 'fixtures', 'files', 'emojo.png').open }
+    let(:image) { file_fixture('emojo.png').open }
 
     it 'requires a name and limits name and description lengths' do
       blank_name = described_class.new(name: '', image: image)

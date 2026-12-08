@@ -225,10 +225,10 @@ class Api::MisskeyCompat::PagesController < Api::MisskeyCompat::BaseController
     accumulator
   end
 
-  def transform_blocks(blocks, &)
+  def transform_blocks(blocks, &block)
     blocks.each do |item|
       yield item
-      transform_blocks(item['children'], &) if item['children'].is_a?(Array)
+      transform_blocks(item['children'], &block) if item['children'].is_a?(Array)
     end
     blocks
   end

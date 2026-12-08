@@ -61,7 +61,7 @@ RSpec.describe ActivityPub::Activity::EmojiReact do
 
   before do
     stub_request(:get, custom_emoji_icon_url)
-      .to_return(status: 200, body: Rails.root.join('spec', 'fixtures', 'files', 'emojo.png').read, headers: { 'Content-Type' => 'image/png' })
+      .to_return(status: 200, body: file_fixture('emojo.png').read, headers: { 'Content-Type' => 'image/png' })
   end
 
   describe '#perform' do

@@ -89,7 +89,7 @@ RSpec.describe 'Misskey-compat admin emoji' do
     zip_path = Rails.root.join('tmp', "misskey_emoji_#{SecureRandom.hex(4)}.zip")
     Zip::File.open(zip_path, create: true) do |zip|
       zip.get_output_stream('meta.json') { |io| io.write({ emojis: [{ downloaded: true, fileName: 'neko.png', emoji: { name: 'neko', category: 'Cats', aliases: %w(cat) } }] }.to_json) }
-      zip.get_output_stream('neko.png') { |io| io.write(Rails.root.join('spec', 'fixtures', 'files', 'emojo.png').binread) }
+      zip.get_output_stream('neko.png') { |io| io.write(file_fixture('emojo.png').binread) }
     end
     existing = Fabricate(:custom_emoji, shortcode: 'neko')
     Setting.drive_allowed_extensions = 'zip'

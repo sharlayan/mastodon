@@ -16,9 +16,9 @@ RSpec.describe Sharlayan::PageBackupService do
     end
   end
 
-  def zip_archive(&)
+  def zip_archive(&block)
     Tempfile.create(['pages-backup', '.zip']) do |file|
-      Zip::File.open(file.path, create: true, &)
+      Zip::File.open(file.path, create: true, &block)
       File.binread(file.path)
     end
   end

@@ -9,7 +9,7 @@ RSpec.describe 'Avatar Decorations' do
     Setting.avatar_decorations_enabled = true
 
     stub_request(:get, %r{\Ahttps://(example\.com|remote\.example)/})
-      .to_return(status: 200, body: Rails.root.join('spec', 'fixtures', 'files', 'emojo.png').read, headers: { 'Content-Type' => 'image/png' })
+      .to_return(status: 200, body: file_fixture('emojo.png').read, headers: { 'Content-Type' => 'image/png' })
   end
 
   describe 'GET /api/v1/avatar_decorations' do
