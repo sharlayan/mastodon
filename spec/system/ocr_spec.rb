@@ -25,6 +25,7 @@ RSpec.describe 'OCR', :attachment_processing, :inline_jobs, :js, :streaming do
     within('form[role="dialog"]') do
       attach_file(file_fixture('text.png')) do
         click_on(frontend_translations('upload_button.label'))
+        page.document.find('[role="menuitem"]', text: frontend_translations('upload_button.label')).click
       end
 
       click_on(frontend_translations('alt_text_badge.label'))
