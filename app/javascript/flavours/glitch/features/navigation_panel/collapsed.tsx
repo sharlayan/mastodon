@@ -15,6 +15,8 @@ import {
   CaretLineLeftIcon,
   PuzzlePieceIcon,
   UserPlusIcon,
+  GavelIcon,
+  ShieldStarIcon,
 } from '@phosphor-icons/react';
 
 import { IconButton } from '@/flavours/glitch/components/button';
@@ -28,6 +30,10 @@ import {
 } from '@/flavours/glitch/components/menu';
 import { FOCUS_TARGET } from '@/flavours/glitch/components/navigation_focus_target';
 import { useIdentity } from '@/flavours/glitch/identity_context';
+import {
+  canManageReports,
+  canViewAdminDashboard,
+} from '@/flavours/glitch/permissions';
 import { openNewComposer } from '@/flavours/glitch/reducers/slices/composer';
 import {
   SHARLAYAN_MINI_NAVIGATION_KEYS,
@@ -72,7 +78,7 @@ export const CollapsedNavigationPanel: React.FC<{
   shouldFocusToggleButtonRef?: React.RefObject<boolean>;
 }> = ({ multiColumn, onToggleCollapsed, shouldFocusToggleButtonRef }) => {
   const intl = useIntl();
-  const { signedIn } = useIdentity();
+  const { signedIn, permissions } = useIdentity();
   const dispatch = useAppDispatch();
   const { customFeeds } = useCustomFeeds();
   const { followedHashtags } = useFollowedHashtags();
@@ -82,6 +88,8 @@ export const CollapsedNavigationPanel: React.FC<{
   });
   const extensionLinks = useSharlayanExtensionLinks();
   const antennaLinks = useSharlayanAntennaLinks();
+  const isManager = canManageReports(permissions);
+  const isAdmin = canViewAdminDashboard(permissions);
   const followRequestsCount = useFollowRequestsCount({ fetch: signedIn });
   const hasFollowRequests = followRequestsCount > 0;
 
@@ -230,7 +238,15 @@ export const CollapsedNavigationPanel: React.FC<{
           </li>
         )}
 
-        <li>
+        <li
+          className={
+            (isManager || isAdmin) &&
+            followedHashtags.length <= 0 &&
+            antennaLinks.length <= 0
+              ? classes.itemWithBottomBorder
+              : ''
+          }
+        >
           <MenuSection
             icon={RssSimpleIcon}
             title={
@@ -269,7 +285,13 @@ export const CollapsedNavigationPanel: React.FC<{
         </li>
 
         {antennaLinks.length > 0 && (
-          <li>
+          <li
+            className={
+              (isManager || isAdmin) && followedHashtags.length <= 0
+                ? classes.itemWithBottomBorder
+                : ''
+            }
+          >
             <MenuSection
               icon={RssSimpleIcon}
               title={
@@ -299,7 +321,9 @@ export const CollapsedNavigationPanel: React.FC<{
         )}
 
         {followedHashtags.length > 0 && (
-          <li>
+          <li
+            className={isManager || isAdmin ? classes.itemWithBottomBorder : ''}
+          >
             <MenuSection
               icon={HashIcon}
               title={
@@ -318,7 +342,7 @@ export const CollapsedNavigationPanel: React.FC<{
               {followedHashtags.length > MAX_MENU_ITEM_COUNT && (
                 <MenuItemLink
                   key='view-all'
-                  to='/lists'
+                  to='/followed_tags'
                   icon={ArrowUpRightIcon}
                 >
                   <FormattedMessage
@@ -328,6 +352,38 @@ export const CollapsedNavigationPanel: React.FC<{
                 </MenuItemLink>
               )}
             </MenuSection>
+          </li>
+        )}
+
+        {isManager && (
+          <li>
+            <MiniNavigationLink
+              as='a'
+              href='/admin/reports'
+              icon={ShieldStarIcon}
+              tooltipPlacement={tooltipPlacement}
+            >
+              <FormattedMessage
+                id='navigation_bar.moderation'
+                defaultMessage='Moderation'
+              />
+            </MiniNavigationLink>
+          </li>
+        )}
+
+        {isAdmin && (
+          <li>
+            <MiniNavigationLink
+              as='a'
+              href='/admin/dashboard'
+              icon={GavelIcon}
+              tooltipPlacement={tooltipPlacement}
+            >
+              <FormattedMessage
+                id='navigation_bar.administration'
+                defaultMessage='Administration'
+              />
+            </MiniNavigationLink>
           </li>
         )}
       </ul>

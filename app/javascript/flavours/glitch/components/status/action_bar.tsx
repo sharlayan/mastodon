@@ -6,13 +6,8 @@ import classNames from 'classnames';
 
 import type { Map as ImmutableMap } from 'immutable';
 
-import {
-  DotsThreeIcon,
-  PaperclipIcon,
-  ShareNetworkIcon,
-} from '@phosphor-icons/react';
+import { DotsThreeIcon, PaperclipIcon } from '@phosphor-icons/react';
 
-import { statusInteraction } from '@/flavours/glitch/actions/interactions';
 import { openModal } from '@/flavours/glitch/actions/modal';
 import { fetchStatus } from '@/flavours/glitch/actions/statuses';
 import { selectStatusActionBarOrder } from '@/flavours/glitch/features/status_action_bar/items';
@@ -41,6 +36,7 @@ import {
   LegacyDropdownMenuItems,
 } from '../menu';
 import { Popover } from '../popover';
+import { ShareIconButton } from '../share_button';
 
 import {
   useStatusContext,
@@ -77,30 +73,12 @@ export const StatusActionBar: React.FC<StatusActionBarProps> = ({
         | ImmutableMap<string, boolean>
         | undefined,
   );
-  const { contextType } = useStatusContext();
-  const statusUrl = status?.url ?? status?.uri;
 
   // Actions
   const dispatch = useAppDispatch();
   const handleClip = useCallback(() => {
     dispatch(openModal({ modalType: 'CLIP_ADD', modalProps: { statusId } }));
   }, [dispatch, statusId]);
-  const handleShareClick = useCallback(() => {
-    if (!statusUrl) {
-      return;
-    }
-
-    // We need to make this partial as by default share always is set, despite not being supported in FF.
-    const nav = navigator as Partial<Pick<Navigator, 'share'>> &
-      Pick<Navigator, 'clipboard'>;
-    if (nav.share) {
-      void nav.share({
-        url: statusUrl,
-      });
-    } else {
-      dispatch(statusInteraction({ statusId, intent: 'copy', contextType }));
-    }
-  }, [contextType, dispatch, statusId, statusUrl]);
 
   const { reply, like, bookmark, quote } = useStatusIcons(statusId);
   const quoteExposed = hiddenActions?.get('quote') !== true;
@@ -219,14 +197,11 @@ export const StatusActionBar: React.FC<StatusActionBarProps> = ({
       <span className={classes.actionsButtonGap} />
 
       {isPublic && (
-        <IconButton
+        <ShareIconButton
           size='sm'
           variant='ghost'
-          icon={ShareNetworkIcon}
-          onClick={handleShareClick}
-        >
-          <FormattedMessage id='status.share' defaultMessage='Share' />
-        </IconButton>
+          value={status.url ?? status.uri}
+        />
       )}
 
       <StatusActionMenu

@@ -134,7 +134,7 @@ it('preserves custom order and hidden actions', () => {
     'React',
     'Favorite',
     'Quote',
-    'Share',
+    'Copy URL',
     'More',
   ]);
   fireEvent.click(screen.getByText('Add to clip'));
