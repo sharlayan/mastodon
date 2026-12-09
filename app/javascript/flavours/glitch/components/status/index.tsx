@@ -1,19 +1,16 @@
-import { useCallback, useId, useMemo, useState } from 'react';
+import { useId, useMemo } from 'react';
 
 import classNames from 'classnames';
 
 import type { Merge } from 'type-fest';
 
-import { showStatsInFeed } from '@/flavours/glitch/initial_state';
+import { useToggle } from '@/flavours/glitch/hooks/useToggle';
+import { displayMedia, showStatsInFeed } from '@/flavours/glitch/initial_state';
 import type { ExpandedStatusShape } from '@/flavours/glitch/models/status';
+import { selectMediaFilters } from '@/flavours/glitch/selectors/filters';
 import { selectStatusLoadingState } from '@/flavours/glitch/selectors/statuses';
 import { createAppSelector, useAppSelector } from '@/flavours/glitch/store';
 
-import type {
-  HotkeyHandlerFunction,
-  HotkeyHandlerMap,
-  HotkeyName,
-} from '../hotkeys';
 import { Hotkeys } from '../hotkeys';
 import { Poll } from '../poll';
 
@@ -24,6 +21,7 @@ import { StatusContent } from './content';
 import { StatusHashtagBar } from './hashtag_bar';
 import { computeHashtagBarForStatus } from './hashtag_utils';
 import { StatusHeader } from './header';
+import type { StatusHandlers } from './hooks';
 import {
   StatusContext,
   useStatusContext,
@@ -131,27 +129,27 @@ export const Status: React.FC<StatusProps> = ({
     (state) => state.statuses.getIn([nextId, 'in_reply_to_id']) === statusId,
   );
 
+  // Context
+  const [filterDisabled, { onToggle: onFilterToggle }] = useToggle();
+  const mediaFilters = useAppSelector((state) =>
+    selectMediaFilters(state, { statusId, contextType }),
+  );
+  const [filterMediaDisabled, { onToggle: onFilterMediaToggle }] = useToggle(
+    () =>
+      mediaFilters.length === 0 &&
+      ((displayMedia !== 'hide_all' && !status?.sensitive) ||
+        displayMedia === 'show_all'),
+  );
+
   // Handlers
-  const {
-    isFiltered,
-    showDespiteFilter,
-    onFilterToggle,
-    onTranslate,
-    onOpenCallback,
-    onOpenClick,
-  } = useStatusHandlers({
+  const handlers = useStatusHandlers({
     status,
     contextType,
     onOpen,
+    filterDisabled,
+    onFilterToggle,
   });
-
-  const [hotkeyHandlers, setHotkeyHandlers] = useState<HotkeyHandlerMap>({});
-  const registerHotkey = useCallback(
-    (hotkey: HotkeyName, handler: HotkeyHandlerFunction) => {
-      setHotkeyHandlers((prev) => ({ ...prev, [hotkey]: handler }));
-    },
-    [],
-  );
+  const { isFiltered, onTranslate, onOpenCallback, onOpenClick } = handlers;
 
   if (!status) {
     return null; // loading state
@@ -164,12 +162,12 @@ export const Status: React.FC<StatusProps> = ({
     unfocusable,
     'data-id': id,
     'data-variant': variant,
-    handlers: { ...hotkeyHandlers, toggleCollapse: postCollapse.onToggle },
+    handlers,
+    onToggleCollapse: postCollapse.onToggle,
   };
 
   const isHidden =
-    (!showDespiteFilter && isFiltered) ||
-    (!!status.spoiler_text && status.hidden);
+    (!filterDisabled && isFiltered) || (!!status.spoiler_text && status.hidden);
 
   if (hidden) {
     return (
@@ -190,7 +188,10 @@ export const Status: React.FC<StatusProps> = ({
         id,
         contextType,
         variant,
-        registerHotkeyCallback: registerHotkey,
+        filterDisabled,
+        onFilterToggle,
+        filterMediaDisabled,
+        onFilterMediaToggle,
       }}
     >
       <StatusHotkeys
@@ -241,19 +242,14 @@ export const Status: React.FC<StatusProps> = ({
         >
           <TranslateButton status={status} onTranslate={onTranslate} />
 
-          <StatusWarning
-            statusId={status.id}
-            dismissedFilter={showDespiteFilter}
-            onFilterToggle={onFilterToggle}
-            wrapperId={contentWrapperId}
-          />
+          <StatusWarning statusId={status.id} wrapperId={contentWrapperId} />
 
           <div
             className={classNames(
               classes.contentWrapper,
               classes.contentWarningBlur,
               isHidden && classes.contentWarningBlurActive,
-              !showDespiteFilter && isFiltered && classes.isFiltered,
+              !filterDisabled && isFiltered && classes.isFiltered,
             )}
             id={contentWrapperId}
             inert={isHidden}
@@ -325,8 +321,21 @@ export const Status: React.FC<StatusProps> = ({
 interface StatusHotkeysProps {
   children: React.ReactNode;
   status: ExpandedStatusShape;
-  handlers: HotkeyHandlerMap;
+  handlers: Pick<
+    StatusHandlers,
+    | 'onReply'
+    | 'onFavourite'
+    | 'onBoost'
+    | 'onQuote'
+    | 'onMention'
+    | 'onOpenCallback'
+    | 'onOpenProfile'
+    | 'onOpenMedia'
+    | 'onToggleHidden'
+    | 'onTranslate'
+  >;
   onOpen?: () => void;
+  onToggleCollapse?: () => void;
   muted?: boolean;
   unfocusable?: boolean;
 }
@@ -335,17 +344,13 @@ const StatusHotkeys = ({
   children,
   status,
   onOpen,
+  onToggleCollapse,
   muted,
   unfocusable,
-  handlers: registeredHandlers,
+  handlers,
   ...props
 }: StatusHotkeysProps & React.ComponentPropsWithoutRef<'article'>) => {
-  const { contextType } = useStatusContext();
-  const handlers = useStatusHandlers({
-    status,
-    contextType,
-    onOpen,
-  });
+  const { onFilterMediaToggle } = useStatusContext();
 
   if (muted) {
     return <article {...props}>{children}</article>;
@@ -366,7 +371,8 @@ const StatusHotkeys = ({
         toggleHidden: handlers.onToggleHidden,
         openMedia: handlers.onOpenMedia,
         onTranslate: handlers.onTranslate,
-        ...registeredHandlers,
+        toggleSensitive: onFilterMediaToggle,
+        toggleCollapse: onToggleCollapse,
       }}
       focusable={!unfocusable}
     >
