@@ -77,7 +77,7 @@ class Sharlayan::ChatDice
     private
 
     def strip(text)
-      text.gsub(/\A[[:space:]]+|[[:space:]]+\z/, '')
+      text.sub(/\A[[:space:]]+/, '').sub(/(?<![[:space:]])[[:space:]]+\z/, '')
     end
 
     def valid_text?(value, max_bytes)
