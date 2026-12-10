@@ -5,6 +5,12 @@ class DeleteMuteWorker
 
   def perform(mute_id)
     mute = Mute.find_by(id: mute_id)
-    UnmuteService.new.call(mute.account, mute.target_account) if mute&.expired?
+    return if mute.nil? || !mute.expires?
+
+    if mute.expired?
+      UnmuteService.new.call(mute.account, mute.target_account)
+    else
+      self.class.perform_at(mute.expires_at, mute.id)
+    end
   end
 end
