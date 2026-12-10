@@ -13,10 +13,10 @@ import {
   statusFactoryImmutable,
 } from '@/testing/factories';
 
-import type { StatusVariant } from './status';
 import { StatusRedesign } from './status';
-import type { AttachmentArgs } from './testing';
+import type { StatusVariant } from './status';
 import { attachmentArgTypes, attachmentFactory } from './testing';
+import type { AttachmentArgs } from './testing';
 import type { StatusContextType } from './types';
 
 interface StatusStoryProps extends AttachmentArgs {

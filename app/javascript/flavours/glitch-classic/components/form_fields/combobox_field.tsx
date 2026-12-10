@@ -23,8 +23,8 @@ import SearchIcon from '@/material-icons/400-24px/search.svg?react';
 import { IconButton } from 'flavours/glitch-classic/components/icon_button';
 
 import { LoadingIndicator } from '../loading_indicator';
-import type { PopoverProps } from '../popover';
 import { Popover } from '../popover';
+import type { PopoverProps } from '../popover';
 
 import classes from './combobox.module.scss';
 import { FormFieldWrapper } from './form_field_wrapper';

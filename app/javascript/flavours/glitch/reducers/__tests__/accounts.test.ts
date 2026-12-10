@@ -4,8 +4,8 @@ import {
   followAccountSuccess,
   unfollowAccountSuccess,
 } from '../../actions/accounts_typed';
-import type { Account } from '../../models/account';
 import { accountDefaultValues } from '../../models/account';
+import type { Account } from '../../models/account';
 import { createRelationship } from '../../models/relationship';
 import { accountsReducer } from '../accounts';
 

@@ -3,8 +3,8 @@ import type { ChangeEventHandler, FC } from 'react';
 
 import { FormattedMessage, useIntl } from 'react-intl';
 
-import type { Area } from 'react-easy-crop';
 import Cropper from 'react-easy-crop';
+import type { Area } from 'react-easy-crop';
 
 import { Button } from 'flavours/glitch-classic/components/button';
 import { RangeInputField } from 'flavours/glitch-classic/components/form_fields/range_input_field';

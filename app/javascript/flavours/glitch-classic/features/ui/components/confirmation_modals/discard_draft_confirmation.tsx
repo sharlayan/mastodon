@@ -6,8 +6,8 @@ import { replyComposeById } from '@/flavours/glitch-classic/actions/compose_type
 import { editStatus } from 'flavours/glitch-classic/actions/statuses';
 import { useAppDispatch, useAppSelector } from 'flavours/glitch-classic/store';
 
-import type { BaseConfirmationModalProps } from './confirmation_modal';
 import { ConfirmationModal } from './confirmation_modal';
+import type { BaseConfirmationModalProps } from './confirmation_modal';
 
 const editMessages = defineMessages({
   title: {

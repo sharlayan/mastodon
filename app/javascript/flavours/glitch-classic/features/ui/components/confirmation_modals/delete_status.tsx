@@ -5,8 +5,8 @@ import { defineMessages, useIntl } from 'react-intl';
 import { deleteStatus } from 'flavours/glitch-classic/actions/statuses';
 import { useAppDispatch } from 'flavours/glitch-classic/store';
 
-import type { BaseConfirmationModalProps } from './confirmation_modal';
 import { ConfirmationModal } from './confirmation_modal';
+import type { BaseConfirmationModalProps } from './confirmation_modal';
 
 const messages = defineMessages({
   deleteAndRedraftTitle: {

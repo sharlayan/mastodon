@@ -11,12 +11,12 @@ import {
   useAppSelector,
 } from '@/flavours/glitch-classic/store';
 
+import { Hotkeys } from '../hotkeys';
 import type {
   HotkeyHandlerFunction,
   HotkeyHandlerMap,
   HotkeyName,
 } from '../hotkeys';
-import { Hotkeys } from '../hotkeys';
 import { Poll } from '../poll';
 
 import { StatusActionBar } from './action_bar';

@@ -3,8 +3,8 @@ import type {
   ApiPageJSON,
 } from 'flavours/glitch/api_types/pages';
 
-import type { PageMediaOpenHandler } from './index';
 import { PageBlockList } from './index';
+import type { PageMediaOpenHandler } from './index';
 
 export const SectionBlock: React.FC<{
   block: ApiPageSectionBlock;

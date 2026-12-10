@@ -2,8 +2,8 @@ import { EmojiHTML } from '@/flavours/glitch-classic/components/emoji/html';
 import { useStatus } from '@/flavours/glitch-classic/hooks/useStatus';
 
 import { StatusBanner, BannerVariant } from './banner';
-import type { IconName } from './media_icon';
 import { MediaIcon } from './media_icon';
+import type { IconName } from './media_icon';
 
 export const ContentWarning: React.FC<{
   statusId: string;

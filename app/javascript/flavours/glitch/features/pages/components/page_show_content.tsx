@@ -19,8 +19,8 @@ import type { ApiPageJSON } from 'flavours/glitch/api_types/pages';
 import { Avatar } from 'flavours/glitch/components/avatar';
 import { Icon } from 'flavours/glitch/components/icon';
 
-import type { PageMediaOpenHandler } from './blocks';
 import { PageBlockList } from './blocks';
+import type { PageMediaOpenHandler } from './blocks';
 import { PageNoteFetchProvider } from './blocks/note_fetch_context';
 import { PageSeries } from './page_series';
 import { PageShowFooter } from './page_show_footer';

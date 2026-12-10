@@ -7,8 +7,8 @@ import { useHistory } from 'react-router';
 import { deleteCircle } from 'flavours/glitch/actions/circles';
 import { useAppDispatch } from 'flavours/glitch/store';
 
-import type { BaseConfirmationModalProps } from './confirmation_modal';
 import { ConfirmationModal } from './confirmation_modal';
+import type { BaseConfirmationModalProps } from './confirmation_modal';
 
 const messages = defineMessages({
   deleteCircleTitle: {

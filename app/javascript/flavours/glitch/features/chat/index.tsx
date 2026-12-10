@@ -78,13 +78,13 @@ import { me, roleplayMode } from 'flavours/glitch/initial_state';
 import type { MenuItem } from 'flavours/glitch/models/dropdown_menu';
 import { useAppDispatch } from 'flavours/glitch/store';
 
-import type { ChatAccount } from './account';
 import {
   ChatAccountRow,
   ChatAvatar,
   ChatDisplayName,
   ChatLinkedDisplayName,
 } from './account';
+import type { ChatAccount } from './account';
 import { leaveChatRoute, trackChatHistory } from './history_parent';
 import { createRetries } from './retry';
 import type { PageCheckpoint } from './retry';
@@ -1103,12 +1103,9 @@ const isTooLong = (text: string) =>
 
 const pastePlainText = (event: ClipboardEvent<HTMLDivElement>) => {
   const target = event.target;
-  if (
-    !(
-      target instanceof HTMLTextAreaElement ||
-      target instanceof HTMLInputElement
-    )
-  )
+  if (!(
+    target instanceof HTMLTextAreaElement || target instanceof HTMLInputElement
+  ))
     return;
   if (
     target instanceof HTMLInputElement &&

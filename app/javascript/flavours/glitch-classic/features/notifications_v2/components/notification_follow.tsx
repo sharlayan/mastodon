@@ -11,8 +11,8 @@ import { me } from 'flavours/glitch-classic/initial_state';
 import type { NotificationGroupFollow } from 'flavours/glitch-classic/models/notification_group';
 import { useAppSelector } from 'flavours/glitch-classic/store';
 
-import type { LabelRenderer } from './notification_group_with_status';
 import { NotificationGroupWithStatus } from './notification_group_with_status';
+import type { LabelRenderer } from './notification_group_with_status';
 
 const labelRenderer: LabelRenderer = (displayedName, total, seeMoreHref) => {
   if (total === 1)
