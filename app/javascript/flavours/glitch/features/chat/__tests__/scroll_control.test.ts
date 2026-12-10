@@ -1,11 +1,3 @@
-import type {
-  Box,
-  Command,
-  LayoutReading,
-  ScrollEvent,
-  ScrollState,
-  Snapshot,
-} from '../scroll_control';
 import {
   distanceFromNewest,
   initialScrollState,
@@ -18,6 +10,14 @@ import {
   step,
   viewportRestsOnKeyboard,
   visibleArea,
+} from '../scroll_control';
+import type {
+  Box,
+  Command,
+  LayoutReading,
+  ScrollEvent,
+  ScrollState,
+  Snapshot,
 } from '../scroll_control';
 
 const device = {

@@ -14,12 +14,12 @@ import { useBreakpoint } from '@/flavours/glitch-classic/features/ui/hooks/useBr
 import { useAppDispatch } from '@/flavours/glitch-classic/store';
 import { hasReactChildren } from '@/flavours/glitch-classic/utils/has_react_children';
 
-import type { IconButtonProps } from '../button/redesign';
 import { Button, IconButton } from '../button/redesign';
+import type { IconButtonProps } from '../button/redesign';
 import { useColumn, useColumnIndexContext } from '../column/context';
 import { NavigationFocusTarget } from '../navigation_focus_target';
-import type { LocationState } from '../router';
 import { useAppHistory } from '../router';
+import type { LocationState } from '../router';
 
 import classes from './styles.module.scss';
 

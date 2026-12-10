@@ -40,8 +40,8 @@ import {
   useAppSelector,
 } from '@/flavours/glitch-classic/store';
 
-import type { OnEmojiPick } from './emoji';
 import { ComposeEmojiButton } from './emoji';
+import type { OnEmojiPick } from './emoji';
 import {
   selectComposeAttachments,
   selectComposeCharsCount,

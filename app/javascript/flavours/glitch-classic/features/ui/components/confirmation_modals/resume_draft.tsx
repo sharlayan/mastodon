@@ -6,8 +6,8 @@ import { discardCompose } from 'flavours/glitch-classic/actions/compose';
 import { openModal } from 'flavours/glitch-classic/actions/modal';
 import { useAppDispatch } from 'flavours/glitch-classic/store';
 
-import type { BaseConfirmationModalProps } from './confirmation_modal';
 import { ConfirmationModal } from './confirmation_modal';
+import type { BaseConfirmationModalProps } from './confirmation_modal';
 
 const messages = defineMessages({
   title: {

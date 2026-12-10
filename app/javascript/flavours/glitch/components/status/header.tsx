@@ -32,8 +32,8 @@ import { Tooltip } from '../tooltip';
 import { VisibilityIcon } from '../visibility_icon';
 
 import classes from './header.module.scss';
-import type { IconName } from './media_icon';
 import { MediaIcon } from './media_icon';
+import type { IconName } from './media_icon';
 import { accountStatusLinkProps, statusLink } from './utils';
 
 const messages = defineMessages({

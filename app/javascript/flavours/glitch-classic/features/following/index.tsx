@@ -19,8 +19,8 @@ import {
   useAppSelector,
 } from '@/flavours/glitch-classic/store';
 
-import type { EmptyMessageProps } from '../followers/components/empty';
 import { BaseEmptyMessage } from '../followers/components/empty';
+import type { EmptyMessageProps } from '../followers/components/empty';
 import { AccountListHeader } from '../followers/components/header';
 import { AccountList } from '../followers/components/list';
 

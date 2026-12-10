@@ -10,8 +10,8 @@ import { me } from 'flavours/glitch/initial_state';
 import type { NotificationGroupFollowAccepted } from 'flavours/glitch/models/notification_group';
 import { useAppSelector } from 'flavours/glitch/store';
 
-import type { LabelRenderer } from './notification_group_with_status';
 import { NotificationGroupWithStatus } from './notification_group_with_status';
+import type { LabelRenderer } from './notification_group_with_status';
 
 const labelRenderer: LabelRenderer = (displayedName, total, seeMoreHref) => {
   if (total === 1)

@@ -27,8 +27,8 @@ import {
 } from '@/flavours/glitch-classic/store';
 
 import classes from './attachments.module.scss';
-import type { ComposeAttachment } from './selectors';
 import { selectComposeAttachment } from './selectors';
+import type { ComposeAttachment } from './selectors';
 
 export const ComposeUpload: React.FC<{
   id?: string;

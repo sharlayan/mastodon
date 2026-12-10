@@ -6,15 +6,6 @@ import {
   useSyncExternalStore,
 } from 'react';
 
-import type {
-  Box,
-  Command,
-  LayoutReading,
-  ScrollEvent,
-  Snapshot,
-  TimerName,
-  ViewportReading,
-} from './scroll_control';
 import {
   distanceFromNewest,
   initialScrollState,
@@ -23,6 +14,15 @@ import {
   revealAmount,
   step,
   visibleArea,
+} from './scroll_control';
+import type {
+  Box,
+  Command,
+  LayoutReading,
+  ScrollEvent,
+  Snapshot,
+  TimerName,
+  ViewportReading,
 } from './scroll_control';
 
 export const usesTouchKeyboard = () =>

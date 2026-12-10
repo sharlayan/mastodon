@@ -37,8 +37,8 @@ import { IconButton } from 'flavours/glitch-classic/components/icon_button';
 import { me } from 'flavours/glitch-classic/initial_state';
 import { useAppDispatch } from 'flavours/glitch-classic/store';
 
-import type { ChatAccount } from '../account';
 import { ChatAvatar, ChatDisplayName } from '../account';
+import type { ChatAccount } from '../account';
 
 import { moderateVoiceParticipant, voiceErrorCode } from './api';
 import type { VoiceParticipant, VoiceState } from './api';

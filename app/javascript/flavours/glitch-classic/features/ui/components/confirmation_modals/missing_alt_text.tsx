@@ -9,8 +9,8 @@ import { openModal } from 'flavours/glitch-classic/actions/modal';
 import type { MediaAttachment } from 'flavours/glitch-classic/models/media_attachment';
 import { useAppDispatch, useAppSelector } from 'flavours/glitch-classic/store';
 
-import type { BaseConfirmationModalProps } from './confirmation_modal';
 import { ConfirmationModal } from './confirmation_modal';
+import type { BaseConfirmationModalProps } from './confirmation_modal';
 
 const messages = defineMessages({
   title: {

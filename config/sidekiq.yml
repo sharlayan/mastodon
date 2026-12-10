@@ -16,6 +16,10 @@
       every: '5m'
       class: Scheduler::ScheduledStatusesScheduler
       queue: scheduler
+    mute_expiration_scheduler:
+      every: '5m'
+      class: Scheduler::MuteExpirationScheduler
+      queue: scheduler
     trends_refresh_scheduler:
       every: ['5m', first_in: '4m']
       class: Scheduler::Trends::RefreshScheduler

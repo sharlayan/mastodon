@@ -746,7 +746,7 @@ class Sharlayan::ChatService
     ending = redis.get(self.class.room_ending_key(account.id, conversation_id))
     return ending unless ending == LEFT_ROOM_OWNED_HERE
 
-    ChatConversation.exists?(conversation_id) ? 'removed' : 'deleted'
+    ChatConversation.exists?(id: conversation_id.to_s) ? 'removed' : 'deleted'
   end
 
   def room_deleted_at(uri)

@@ -9,8 +9,8 @@ import type { LinkProps } from 'react-router-dom';
 import { CaretDownIcon } from '@phosphor-icons/react';
 
 import { CircularProgress } from '../circular_progress';
-import type { IconProp } from '../icon';
 import { Icon } from '../icon';
+import type { IconProp } from '../icon';
 import type { PopoverProps } from '../popover';
 import { Tooltip } from '../tooltip';
 

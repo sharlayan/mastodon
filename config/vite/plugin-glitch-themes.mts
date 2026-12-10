@@ -6,8 +6,8 @@ import path from 'node:path';
 
 import glob from 'fast-glob';
 import * as yaml from 'js-yaml';
-import type { Plugin } from 'vite';
 import { loadEnv } from 'vite';
+import type { Plugin } from 'vite';
 
 interface Flavour {
   pack_directory: string;

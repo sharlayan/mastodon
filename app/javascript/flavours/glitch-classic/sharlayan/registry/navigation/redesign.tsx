@@ -61,8 +61,8 @@ import {
   useAppSelector,
 } from '@/flavours/glitch-classic/store';
 
-import type { NavigationPanelItem } from './items';
 import { navigationPanelItemMessages } from './items';
+import type { NavigationPanelItem } from './items';
 import { extendSharlayanMoreMenuItems } from './more_menu';
 import { getRedesignNavigationKeys } from './redesign_items';
 

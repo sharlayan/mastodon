@@ -62,8 +62,8 @@ import {
 } from '@/flavours/glitch/sharlayan/roleplay';
 import { useAppDispatch, useAppSelector } from '@/flavours/glitch/store';
 
-import type { NavigationPanelItem } from './items';
 import { navigationPanelItemMessages } from './items';
+import type { NavigationPanelItem } from './items';
 import { extendSharlayanMoreMenuItems } from './more_menu';
 import { getRedesignNavigationKeys } from './redesign_items';
 

@@ -34,8 +34,8 @@ import { LoadingIndicator } from '../../loading_indicator';
 import { TypedStatusContainer } from '../types';
 import type { StatusContainerProps, StatusContextType } from '../types';
 
-import type { StatusHeaderRenderFn } from './header';
 import { StatusHeader } from './header';
+import type { StatusHeaderRenderFn } from './header';
 
 const MAX_QUOTE_POSTS_NESTING_LEVEL = 1;
 

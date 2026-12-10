@@ -9,8 +9,8 @@ import {
   useAppSelector,
 } from '@/flavours/glitch-classic/store';
 
-import type { DialogModalProps } from '../../ui/components/dialog_modal';
 import { DialogModal } from '../../ui/components/dialog_modal';
+import type { DialogModalProps } from '../../ui/components/dialog_modal';
 
 import classes from './styles.module.scss';
 

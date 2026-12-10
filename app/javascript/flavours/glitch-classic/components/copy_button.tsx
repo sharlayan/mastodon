@@ -13,8 +13,8 @@ import { IconButton as LegacyIconButton } from 'flavours/glitch-classic/componen
 import { useAppDispatch } from 'flavours/glitch-classic/store';
 
 import { Button } from './button';
-import type { IconButtonProps } from './button/redesign';
 import { IconButton } from './button/redesign';
+import type { IconButtonProps } from './button/redesign';
 
 const messages = defineMessages({
   copied: {

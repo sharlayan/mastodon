@@ -13,8 +13,8 @@ import { expandConversations } from 'flavours/glitch/actions/conversations';
 import ScrollableList from 'flavours/glitch/components/scrollable_list';
 import { SharlayanConversationsListPrepend } from 'flavours/glitch/sharlayan/conversations/list_prepend';
 
-import type { TConversation } from './conversation';
 import { Conversation } from './conversation';
+import type { TConversation } from './conversation';
 
 const selectConversations = createAppSelector(
   [(state) => state.conversations],

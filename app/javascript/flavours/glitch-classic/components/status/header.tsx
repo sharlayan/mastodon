@@ -28,8 +28,8 @@ import { Skeleton } from '../skeleton';
 import { VisibilityIcon } from '../visibility_icon';
 
 import classes from './header.module.scss';
-import type { IconName } from './legacy/media_icon';
 import { MediaIcon } from './legacy/media_icon';
+import type { IconName } from './legacy/media_icon';
 import { statusLink } from './utils';
 
 const messages = defineMessages({

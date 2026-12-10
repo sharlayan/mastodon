@@ -20,8 +20,8 @@ import {
   useAppSelector,
 } from '@/flavours/glitch-classic/store';
 
-import type { EmptyMessageProps } from './components/empty';
 import { BaseEmptyMessage } from './components/empty';
+import type { EmptyMessageProps } from './components/empty';
 import { AccountListHeader } from './components/header';
 import { AccountList } from './components/list';
 

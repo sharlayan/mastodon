@@ -6,8 +6,8 @@ import { unblockAccount } from 'flavours/glitch-classic/actions/accounts';
 import type { Account } from 'flavours/glitch-classic/models/account';
 import { useAppDispatch } from 'flavours/glitch-classic/store';
 
-import type { BaseConfirmationModalProps } from './confirmation_modal';
 import { ConfirmationModal } from './confirmation_modal';
+import type { BaseConfirmationModalProps } from './confirmation_modal';
 
 const messages = defineMessages({
   unblockConfirm: {
