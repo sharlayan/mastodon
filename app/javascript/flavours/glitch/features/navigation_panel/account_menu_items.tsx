@@ -37,6 +37,8 @@ import { collectionsEnabled, domain } from '@/flavours/glitch/initial_state';
 import { SharlayanRedesignAccountMenuItems } from '@/flavours/glitch/sharlayan/registry/navigation/redesign';
 import { useAppDispatch } from '@/flavours/glitch/store';
 
+import { AnnualReportMenuItem } from '../annual_report/nav_item';
+
 import classes from './account_menu_items.module.scss';
 
 export const AccountMenuItems: React.FC<{
@@ -84,6 +86,8 @@ export const AccountMenuItems: React.FC<{
       </MenuItem>
 
       <MenuItemDivider />
+
+      <AnnualReportMenuItem />
 
       {collectionsEnabled && (
         <MenuItemLink

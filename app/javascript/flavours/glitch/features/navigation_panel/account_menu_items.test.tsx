@@ -36,6 +36,9 @@ vi.mock('@/flavours/glitch/components/display_name/default', () => ({
 vi.mock('@/flavours/glitch/sharlayan/registry/navigation/redesign', () => ({
   SharlayanRedesignAccountMenuItems: () => null,
 }));
+vi.mock('@/flavours/glitch/features/annual_report/nav_item', () => ({
+  AnnualReportMenuItem: () => null,
+}));
 
 describe('account settings menu', () => {
   afterEach(cleanup);
