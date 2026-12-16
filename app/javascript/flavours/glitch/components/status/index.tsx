@@ -11,6 +11,7 @@ import { selectMediaFilters } from '@/flavours/glitch/selectors/filters';
 import { selectStatusLoadingState } from '@/flavours/glitch/selectors/statuses';
 import { createAppSelector, useAppSelector } from '@/flavours/glitch/store';
 
+import { Conceal } from '../conceal';
 import { Hotkeys } from '../hotkeys';
 import { Poll } from '../poll';
 
@@ -244,11 +245,10 @@ export const Status: React.FC<StatusProps> = ({
 
           <StatusWarning statusId={status.id} wrapperId={contentWrapperId} />
 
-          <div
+          <Conceal
+            active={isHidden}
             className={classNames(
               classes.contentWrapper,
-              classes.contentWarningBlur,
-              isHidden && classes.contentWarningBlurActive,
               !filterDisabled && isFiltered && classes.isFiltered,
             )}
             id={contentWrapperId}
@@ -294,7 +294,7 @@ export const Status: React.FC<StatusProps> = ({
             {!isQuotedPost && !postCollapse.isCollapsed && (
               <StatusRedesignReactions statusId={status.id} />
             )}
-          </div>
+          </Conceal>
 
           {(variant === 'page' || (showActions && !isQuotedPost)) &&
             (!postCollapse.isCollapsed || postCollapse.showActionBar) && (

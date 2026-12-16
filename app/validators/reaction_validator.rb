@@ -23,7 +23,7 @@ class ReactionValidator < ActiveModel::Validator
   end
 
   def limit_reached?(reaction)
-    sibling_reactions(reaction).where.not(name: reaction.name).count('distinct name') >= LIMIT
+    sibling_reactions(reaction).where.not(name: reaction.name).distinct.count(:name) >= LIMIT
   end
 
   def sibling_reactions(reaction)
