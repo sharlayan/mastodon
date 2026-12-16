@@ -180,6 +180,11 @@ namespace :admin do
   resources :report_notes, only: [:create, :destroy]
 
   resources :accounts, only: [:index, :show, :destroy], concerns: :batch do
+    scope module: :accounts do
+      resource :header, only: :destroy
+      resource :avatar, only: :destroy
+    end
+
     member do
       post :enable
       post :unsensitive
@@ -187,8 +192,6 @@ namespace :admin do
       post :unsuspend
       post :redownload
       post :refresh_avatar_decorations
-      post :remove_avatar
-      post :remove_header
       post :memorialize
       post :block_avatar_decorations
       post :unblock_avatar_decorations
