@@ -39,7 +39,7 @@ import { customEmojiOnlyCount, plainStatusWithoutLeadingHandles, withoutLeadingH
 
 const messages = defineMessages({
   more: { id: 'status.more', defaultMessage: 'More' },
-  open: { id: 'status.open', defaultMessage: 'Expand this status' },
+  open: { id: 'status.open', defaultMessage: 'Expand this post' },
   copy: { id: 'status.copy', defaultMessage: 'Copy link to post' },
   edit: { id: 'status.edit', defaultMessage: 'Edit' },
   delete: { id: 'status.delete', defaultMessage: 'Delete' },
