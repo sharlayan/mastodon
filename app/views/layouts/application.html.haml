@@ -20,7 +20,6 @@
     %link{ rel: 'mask-icon', href: frontend_asset_path('images/logo-symbol-icon.svg'), color: '#007046' }/
     %link{ rel: 'manifest', href: manifest_path(format: :json) }/
     = javascript_inline_tag 'theme-selection.js'
-    = theme_color_tags current_theme
 
     %meta{ name: 'theme-color', content: Setting.branding_theme_color }/
     %meta{ name: 'theme-color-orig', content: Setting.branding_theme_color }/

@@ -3,10 +3,6 @@
 class Themes
   include Singleton
 
-  THEME_COLORS = {
-    dark: '#181820',
-    light: '#ffffff',
-  }.freeze
   COLOR_SCHEMES = %w(auto light dark).freeze
   MANDATORY_SKINS = %w(system default mastodon-light).freeze
 

@@ -10,6 +10,7 @@ import {
   PenNibIcon,
   PlusIcon,
   RssSimpleIcon,
+  StackIcon,
   ArrowUpRightIcon,
   HashIcon,
   CaretLineLeftIcon,
@@ -248,7 +249,7 @@ export const CollapsedNavigationPanel: React.FC<{
           }
         >
           <MenuSection
-            icon={RssSimpleIcon}
+            icon={StackIcon}
             title={
               <FormattedMessage
                 id='tabs_bar.custom_feeds'
@@ -267,7 +268,7 @@ export const CollapsedNavigationPanel: React.FC<{
               <MenuItemLink
                 key={feed.id}
                 to={`/lists/${feed.id}`}
-                icon={RssSimpleIcon}
+                icon={StackIcon}
               >
                 {feed.title}
               </MenuItemLink>
