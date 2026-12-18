@@ -299,6 +299,7 @@ export const SearchResults: React.FC<{ multiColumn: boolean }> = ({
   return (
     <Column bindToDocument={!multiColumn} label={pageTitle}>
       <ColumnHeader
+        withBackButton='auto'
         title={pageTitle}
         extraStickyContent={extraStickyHeaderContent}
       />
