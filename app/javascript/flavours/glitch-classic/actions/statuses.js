@@ -2,6 +2,7 @@ import { defineMessages } from 'react-intl';
 
 import { fromJS } from 'immutable';
 
+import { FOCUS_TARGET } from 'flavours/glitch-classic/components/navigation_focus_target';
 import { browserHistory } from 'flavours/glitch-classic/components/router';
 
 import api from '../api';
@@ -377,7 +378,7 @@ export const navigateToStatus = (statusId) => {
     const acct = state.accounts.getIn([accountId, 'acct']);
 
     if (acct) {
-      browserHistory.push(`/@${acct}/${statusId}`);
+      browserHistory.push(`/@${acct}/${statusId}`, { focusTarget: FOCUS_TARGET.POST });
     }
   };
 };
