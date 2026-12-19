@@ -2028,6 +2028,16 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@emnapi/core@npm:2.0.0-beta.6":
+  version: 2.0.0-beta.6
+  resolution: "@emnapi/core@npm:2.0.0-beta.6"
+  dependencies:
+    "@emnapi/wasi-threads": "npm:2.3.0"
+    tslib: "npm:^2.4.0"
+  checksum: 10c0/37936ef956454bb157e6818113e41b53845aa00390dda6da9c77101c1e906c1d869d6b4306e574ae632d47e2804cd8b3d15c0b8c2cd7013cec484a56d4a0d558
+  languageName: node
+  linkType: hard
+
 "@emnapi/runtime@npm:1.11.0":
   version: 1.11.0
   resolution: "@emnapi/runtime@npm:1.11.0"
@@ -2046,6 +2056,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@emnapi/runtime@npm:2.0.0-beta.6":
+  version: 2.0.0-beta.6
+  resolution: "@emnapi/runtime@npm:2.0.0-beta.6"
+  dependencies:
+    tslib: "npm:^2.4.0"
+  checksum: 10c0/65cdb74ffb0c12e6648f21221a166213e710b09f01cc9ce069f39b31a818e8ad261514ea1714f7deb6eff151fe1a7850ab9c125b5b6646dc50703daef331508f
+  languageName: node
+  linkType: hard
+
 "@emnapi/wasi-threads@npm:1.2.1":
   version: 1.2.1
   resolution: "@emnapi/wasi-threads@npm:1.2.1"
@@ -2061,6 +2080,15 @@ __metadata:
   dependencies:
     tslib: "npm:^2.4.0"
   checksum: 10c0/f0dc8269d6b20ae5a7c7b36e7a6a333452009d461038ef4febb29da2f3f78c1e2b1576d7e8970a5c5789ed3caedc1f80f5b0c2a5373bdaf8d03b20432bb55747
+  languageName: node
+  linkType: hard
+
+"@emnapi/wasi-threads@npm:2.3.0":
+  version: 2.3.0
+  resolution: "@emnapi/wasi-threads@npm:2.3.0"
+  dependencies:
+    tslib: "npm:^2.4.0"
+  checksum: 10c0/af0e5b8119f4b4c3cfa30f23467e0656a01734a4c501647447a6f7df8386da5092932d30ab91f22dd1fa1dba43b13fdb94599273cdc48f84922de384c4fcc783
   languageName: node
   linkType: hard
 
@@ -2572,20 +2600,23 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@formatjs/cli-lib@npm:10.3.0":
-  version: 10.3.0
-  resolution: "@formatjs/cli-lib@npm:10.3.0"
+"@formatjs/cli-lib@npm:10.6.8":
+  version: 10.6.8
+  resolution: "@formatjs/cli-lib@npm:10.6.8"
   dependencies:
     "@babel/types": "npm:8"
     "@bazel/runfiles": "npm:6"
-    "@formatjs/cli-native-darwin-arm64": "npm:1.1.35"
-    "@formatjs/cli-native-darwin-x64": "npm:1.1.3"
-    "@formatjs/cli-native-linux-arm64": "npm:1.2.35"
-    "@formatjs/cli-native-linux-arm64-musl": "npm:1.0.33"
-    "@formatjs/cli-native-linux-x64": "npm:1.1.35"
-    "@formatjs/cli-native-linux-x64-musl": "npm:1.0.33"
-    "@formatjs/cli-native-win32-arm64": "npm:1.1.3"
-    "@formatjs/cli-native-win32-x64": "npm:1.1.36"
+    "@emnapi/core": "npm:2.0.0-beta.6"
+    "@emnapi/runtime": "npm:2.0.0-beta.6"
+    "@formatjs/cli-native-darwin-arm64": "npm:1.1.46"
+    "@formatjs/cli-native-darwin-x64": "npm:1.1.14"
+    "@formatjs/cli-native-freebsd-x64": "npm:1.1.7"
+    "@formatjs/cli-native-linux-arm64": "npm:1.2.46"
+    "@formatjs/cli-native-linux-arm64-musl": "npm:1.0.44"
+    "@formatjs/cli-native-linux-x64": "npm:1.1.46"
+    "@formatjs/cli-native-linux-x64-musl": "npm:1.0.44"
+    "@formatjs/cli-native-win32-arm64": "npm:1.1.14"
+    "@formatjs/cli-native-win32-x64": "npm:1.1.47"
     "@formatjs/icu-messageformat-parser": "npm:3.5.23"
     "@types/fs-extra": "npm:11"
     "@types/node": "npm:22 || 24 || 26"
@@ -2604,6 +2635,8 @@ __metadata:
     "@formatjs/cli-native-darwin-arm64":
       optional: true
     "@formatjs/cli-native-darwin-x64":
+      optional: true
+    "@formatjs/cli-native-freebsd-x64":
       optional: true
     "@formatjs/cli-native-linux-arm64":
       optional: true
@@ -2634,7 +2667,7 @@ __metadata:
       optional: true
     vue:
       optional: true
-  checksum: 10c0/0bbfecafd7abad3cebbd564f0c3f750a894eae9fc3e6a1d9342a347472276ac839397748e86407dfa0903d2180f78709f48e3a8fbe362a5b8627630e24ae9a17
+  checksum: 10c0/dc17a2c61f1ada7048e73f1031aa8bc8e3041ad499222f598bbb7c9f6cc24eae74e1aead620b641386229175965c2dafa6ce0562e7ca5ee3daf9813167c0486c
   languageName: node
   linkType: hard
 
@@ -2645,6 +2678,20 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@formatjs/cli-native-darwin-arm64@npm:1.1.46":
+  version: 1.1.46
+  resolution: "@formatjs/cli-native-darwin-arm64@npm:1.1.46"
+  conditions: os=darwin & cpu=arm64
+  languageName: node
+  linkType: hard
+
+"@formatjs/cli-native-darwin-x64@npm:1.1.14":
+  version: 1.1.14
+  resolution: "@formatjs/cli-native-darwin-x64@npm:1.1.14"
+  conditions: os=darwin & cpu=x64
+  languageName: node
+  linkType: hard
+
 "@formatjs/cli-native-darwin-x64@npm:1.1.3":
   version: 1.1.3
   resolution: "@formatjs/cli-native-darwin-x64@npm:1.1.3"
@@ -2652,9 +2699,23 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@formatjs/cli-native-freebsd-x64@npm:1.1.7":
+  version: 1.1.7
+  resolution: "@formatjs/cli-native-freebsd-x64@npm:1.1.7"
+  conditions: os=freebsd & cpu=x64
+  languageName: node
+  linkType: hard
+
 "@formatjs/cli-native-linux-arm64-musl@npm:1.0.33":
   version: 1.0.33
   resolution: "@formatjs/cli-native-linux-arm64-musl@npm:1.0.33"
+  conditions: os=linux & cpu=arm64 & libc=musl
+  languageName: node
+  linkType: hard
+
+"@formatjs/cli-native-linux-arm64-musl@npm:1.0.44":
+  version: 1.0.44
+  resolution: "@formatjs/cli-native-linux-arm64-musl@npm:1.0.44"
   conditions: os=linux & cpu=arm64 & libc=musl
   languageName: node
   linkType: hard
@@ -2666,9 +2727,23 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@formatjs/cli-native-linux-arm64@npm:1.2.46":
+  version: 1.2.46
+  resolution: "@formatjs/cli-native-linux-arm64@npm:1.2.46"
+  conditions: os=linux & cpu=arm64 & libc=glibc
+  languageName: node
+  linkType: hard
+
 "@formatjs/cli-native-linux-x64-musl@npm:1.0.33":
   version: 1.0.33
   resolution: "@formatjs/cli-native-linux-x64-musl@npm:1.0.33"
+  conditions: os=linux & cpu=x64 & libc=musl
+  languageName: node
+  linkType: hard
+
+"@formatjs/cli-native-linux-x64-musl@npm:1.0.44":
+  version: 1.0.44
+  resolution: "@formatjs/cli-native-linux-x64-musl@npm:1.0.44"
   conditions: os=linux & cpu=x64 & libc=musl
   languageName: node
   linkType: hard
@@ -2677,6 +2752,20 @@ __metadata:
   version: 1.1.35
   resolution: "@formatjs/cli-native-linux-x64@npm:1.1.35"
   conditions: os=linux & cpu=x64 & libc=glibc
+  languageName: node
+  linkType: hard
+
+"@formatjs/cli-native-linux-x64@npm:1.1.46":
+  version: 1.1.46
+  resolution: "@formatjs/cli-native-linux-x64@npm:1.1.46"
+  conditions: os=linux & cpu=x64 & libc=glibc
+  languageName: node
+  linkType: hard
+
+"@formatjs/cli-native-win32-arm64@npm:1.1.14":
+  version: 1.1.14
+  resolution: "@formatjs/cli-native-win32-arm64@npm:1.1.14"
+  conditions: os=win32 & cpu=arm64
   languageName: node
   linkType: hard
 
@@ -2690,6 +2779,13 @@ __metadata:
 "@formatjs/cli-native-win32-x64@npm:1.1.36":
   version: 1.1.36
   resolution: "@formatjs/cli-native-win32-x64@npm:1.1.36"
+  conditions: os=win32 & cpu=x64
+  languageName: node
+  linkType: hard
+
+"@formatjs/cli-native-win32-x64@npm:1.1.47":
+  version: 1.1.47
+  resolution: "@formatjs/cli-native-win32-x64@npm:1.1.47"
   conditions: os=win32 & cpu=x64
   languageName: node
   linkType: hard
@@ -2862,12 +2958,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@formatjs/unplugin@npm:1.2.20":
-  version: 1.2.20
-  resolution: "@formatjs/unplugin@npm:1.2.20"
+"@formatjs/unplugin@npm:2.1.4":
+  version: 2.1.4
+  resolution: "@formatjs/unplugin@npm:2.1.4"
   dependencies:
     "@bazel/runfiles": "npm:6"
-    "@formatjs/cli-lib": "npm:10.3.0"
+    "@formatjs/cli-lib": "npm:10.6.8"
     "@formatjs/icu-messageformat-parser": "npm:3.5.23"
     "@formatjs/ts-transformer": "npm:4.5.3"
     "@types/node": "npm:22 || 24 || 26"
@@ -2892,7 +2988,7 @@ __metadata:
       optional: true
     webpack:
       optional: true
-  checksum: 10c0/a8c44024f34cd0dbd23cd30f9fb4d7109fecfd81ece50ccbaccad458093b167f50e880cbba0f5fc07b157b0eaa2830585ef447b68eb527181ceb058560a44601
+  checksum: 10c0/6c4efb7ef089f2fc2c763e148f67fd968a64a98c01d3c172c093cfb725b0d22a0266fdbafae23eef7a2d9b6ba6c8de4c181b2bb997e4b7caa632eb4221a05775
   languageName: node
   linkType: hard
 
@@ -3164,7 +3260,7 @@ __metadata:
     "@formatjs/cli": "npm:6.19.0"
     "@formatjs/intl-durationformat": "npm:^0.13.1"
     "@formatjs/intl-pluralrules": "npm:7.2.1"
-    "@formatjs/unplugin": "npm:1.2.20"
+    "@formatjs/unplugin": "npm:2.1.4"
     "@fortawesome/fontawesome-free": "npm:7.3.1"
     "@gamestdio/websocket": "npm:0.3.2"
     "@github/webauthn-json": "npm:2.1.1"
@@ -5419,19 +5515,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@typescript-eslint/project-service@npm:8.73.0":
-  version: 8.73.0
-  resolution: "@typescript-eslint/project-service@npm:8.73.0"
-  dependencies:
-    "@typescript-eslint/tsconfig-utils": "npm:^8.73.0"
-    "@typescript-eslint/types": "npm:^8.73.0"
-    debug: "npm:^4.4.3"
-  peerDependencies:
-    typescript: ">=4.8.4 <6.1.0"
-  checksum: 10c0/786e3388aeca04a9bc565d91e2f16cf399fcc9118ac6945ad2b13b03f88dcbf81dfd1290fb292a571a8c0265cf4d650ef1d64e0c68b8eb6809aa7909cb9c5914
-  languageName: node
-  linkType: hard
-
 "@typescript-eslint/project-service@npm:8.74.0":
   version: 8.74.0
   resolution: "@typescript-eslint/project-service@npm:8.74.0"
@@ -5445,16 +5528,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@typescript-eslint/scope-manager@npm:8.73.0":
-  version: 8.73.0
-  resolution: "@typescript-eslint/scope-manager@npm:8.73.0"
-  dependencies:
-    "@typescript-eslint/types": "npm:8.73.0"
-    "@typescript-eslint/visitor-keys": "npm:8.73.0"
-  checksum: 10c0/11940c2f77c5315d462e275be11521b506f6d63dcdfa31478f5e24994cfca9453c3a80809cd51f8b01a4a9d537c275af4efe6996b15748a9631bac8d046e9f66
-  languageName: node
-  linkType: hard
-
 "@typescript-eslint/scope-manager@npm:8.74.0":
   version: 8.74.0
   resolution: "@typescript-eslint/scope-manager@npm:8.74.0"
@@ -5462,15 +5535,6 @@ __metadata:
     "@typescript-eslint/types": "npm:8.74.0"
     "@typescript-eslint/visitor-keys": "npm:8.74.0"
   checksum: 10c0/35039784e5f52cf4c76c23a7f975ec24d3ab4ba8a9f446711532a693d9644bda5f14efab5690aaed8a48353fe35519f6fe42823c61a3a4cc66cb62757e8f5270
-  languageName: node
-  linkType: hard
-
-"@typescript-eslint/tsconfig-utils@npm:8.73.0, @typescript-eslint/tsconfig-utils@npm:^8.73.0":
-  version: 8.73.0
-  resolution: "@typescript-eslint/tsconfig-utils@npm:8.73.0"
-  peerDependencies:
-    typescript: ">=4.8.4 <6.1.0"
-  checksum: 10c0/685009953ba52016fedef4f958dfebd237a5641fe726cd2c6b385653de37d281460f512f3c6938590e4e818efea7c4138da4800007ac5b8f1d00576189e7c83b
   languageName: node
   linkType: hard
 
@@ -5499,40 +5563,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@typescript-eslint/types@npm:8.73.0, @typescript-eslint/types@npm:^8.73.0":
-  version: 8.73.0
-  resolution: "@typescript-eslint/types@npm:8.73.0"
-  checksum: 10c0/42cb589388327e878101f4f208cf85ae3a3518435dc6c27a732c7bd88ffa11d64b822af1e6ec677bad9d0b95b90f5ef0b2a85607258c3b63fec7f0b2f041d51e
-  languageName: node
-  linkType: hard
-
 "@typescript-eslint/types@npm:8.74.0, @typescript-eslint/types@npm:^8.60.0, @typescript-eslint/types@npm:^8.72.2, @typescript-eslint/types@npm:^8.74.0":
   version: 8.74.0
   resolution: "@typescript-eslint/types@npm:8.74.0"
   checksum: 10c0/211e96af23e34e61a2d545e9438366ed6c63663fea52d1d6150f293668924df7b76d362e8dcadf47d706fbb4b16159d7f752d1220c8a4ae93706c59f3bc7a123
-  languageName: node
-  linkType: hard
-
-"@typescript-eslint/typescript-estree@npm:8.73.0":
-  version: 8.73.0
-  resolution: "@typescript-eslint/typescript-estree@npm:8.73.0"
-  dependencies:
-    "@typescript-eslint/project-service": "npm:8.73.0"
-    "@typescript-eslint/tsconfig-utils": "npm:8.73.0"
-    "@typescript-eslint/types": "npm:8.73.0"
-    "@typescript-eslint/visitor-keys": "npm:8.73.0"
-    debug: "npm:^4.4.3"
-    minimatch: "npm:^11.0.1"
-    semver: "npm:^7.7.3"
-    tinyglobby: "npm:^0.2.15"
-    ts-api-utils: "npm:^2.5.0"
-  peerDependencies:
-    "@typescript/native": "*"
-    typescript: ">=4.8.4 <6.1.0"
-  peerDependenciesMeta:
-    "@typescript/native":
-      optional: true
-  checksum: 10c0/a4de0943b800d508d31514cbee8cd667222902b58d60deff8fd9790eb9f9b57b55f91dd52d7d523369793b0a4856625dcacb2b305fbd5595efcc50ce8bf71e8c
   languageName: node
   linkType: hard
 
@@ -5559,7 +5593,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@typescript-eslint/utils@npm:8.74.0":
+"@typescript-eslint/utils@npm:8.74.0, @typescript-eslint/utils@npm:^8.60.0, @typescript-eslint/utils@npm:^8.72.2":
   version: 8.74.0
   resolution: "@typescript-eslint/utils@npm:8.74.0"
   dependencies:
@@ -5571,31 +5605,6 @@ __metadata:
     eslint: ^8.57.0 || ^9.0.0 || ^10.0.0
     typescript: ">=4.8.4 <6.1.0"
   checksum: 10c0/d20a9921b7a4579aecf2c3198fd5abab05326db4fe8edbce5305dd1eee92c68a360f7c9f860200b2a19a72da5893e479f070d605d8374440d99aec77aeb33b3a
-  languageName: node
-  linkType: hard
-
-"@typescript-eslint/utils@npm:^8.60.0, @typescript-eslint/utils@npm:^8.72.2":
-  version: 8.73.0
-  resolution: "@typescript-eslint/utils@npm:8.73.0"
-  dependencies:
-    "@eslint-community/eslint-utils": "npm:^4.9.1"
-    "@typescript-eslint/scope-manager": "npm:8.73.0"
-    "@typescript-eslint/types": "npm:8.73.0"
-    "@typescript-eslint/typescript-estree": "npm:8.73.0"
-  peerDependencies:
-    eslint: ^8.57.0 || ^9.0.0 || ^10.0.0
-    typescript: ">=4.8.4 <6.1.0"
-  checksum: 10c0/2366ab901a780e56c47e409b0822a22f13ba81f919b15e9335e43670e30a0500eb3965b992b77b2c922753b81553dee6433cfd65b1bf19ac78088845427f75e9
-  languageName: node
-  linkType: hard
-
-"@typescript-eslint/visitor-keys@npm:8.73.0":
-  version: 8.73.0
-  resolution: "@typescript-eslint/visitor-keys@npm:8.73.0"
-  dependencies:
-    "@typescript-eslint/types": "npm:8.73.0"
-    eslint-visitor-keys: "npm:^5.0.0"
-  checksum: 10c0/9d5c56ed5e7875f12c79e7604e4a40d63c79e3b377596ac789e994a90737c75dd010a660dc6909ac46113fff3a2f265891c68909db24576251c04e63b95202f6
   languageName: node
   linkType: hard
 
@@ -13727,14 +13736,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"tinyexec@npm:^1.3.1":
-  version: 1.3.1
-  resolution: "tinyexec@npm:1.3.1"
-  checksum: 10c0/c590369cb3fa73cc18a3998caec8a00f9712d91309c881be3ac52b160fb2f80c7b1fbf3591858ab6abab47ad55385b0c86ec19982e32441a01f55298dab9ccd2
-  languageName: node
-  linkType: hard
-
-"tinyexec@npm:^1.4.0":
+"tinyexec@npm:^1.3.1, tinyexec@npm:^1.4.0":
   version: 1.5.1
   resolution: "tinyexec@npm:1.5.1"
   checksum: 10c0/829036d0a65f886b24566a4b4cffdf0c2338d3728d185393a9e408b737d66f783367c9d6250de9c532516e6c4f2051fc8f0b560e693ce9d7a5cd934fbca1ef89
