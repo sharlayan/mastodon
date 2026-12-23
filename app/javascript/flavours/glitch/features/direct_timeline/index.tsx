@@ -1,6 +1,6 @@
 import { useCallback, useEffect } from 'react';
 
-import { defineMessages, useIntl, FormattedMessage } from 'react-intl';
+import { useIntl, FormattedMessage } from 'react-intl';
 
 import { PlusIcon } from '@phosphor-icons/react';
 import { Helmet } from '@unhead/react/helmet';
@@ -32,11 +32,6 @@ import StatusListContainer from 'flavours/glitch/features/ui/containers/status_l
 import { roleplayMode } from 'flavours/glitch/sharlayan/roleplay';
 
 import { ConversationsList } from './components/conversations_list';
-
-const messages = defineMessages({
-  title: { id: 'column.direct', defaultMessage: 'Private mentions' },
-  title_redesign: { id: 'tab_bar.messages', defaultMessage: 'Messages' },
-});
 
 interface ColumnBase {
   columnId?: string;
@@ -112,13 +107,15 @@ const DirectTimeline: React.FC<ColumnBase> = ({ columnId, multiColumn }) => {
     };
   }, [dispatch, conversationsMode, preserveGroup]);
 
+  const title = intl.formatMessage({
+    id: 'tab_bar.messages',
+    defaultMessage: 'Messages',
+  });
+
   return (
-    <Column
-      bindToDocument={!multiColumn}
-      label={intl.formatMessage(messages.title)}
-    >
+    <Column bindToDocument={!multiColumn} label={title}>
       <ColumnHeader
-        title={intl.formatMessage(messages.title_redesign)}
+        title={title}
         withBackButton={multiColumn && !pinned && 'auto'}
         withUnreadMarker={hasUnread}
         extraButtons={
@@ -133,7 +130,12 @@ const DirectTimeline: React.FC<ColumnBase> = ({ columnId, multiColumn }) => {
               <FormattedMessage id='messages.new' defaultMessage='New' />
             </ColumnHeaderButton>
             <ColumnSettingsMenu
-              labelPrefix={intl.formatMessage(messages.title_redesign)}
+              label={
+                <FormattedMessage
+                  id='column.settings'
+                  defaultMessage='Column Settings'
+                />
+              }
             >
               <MenuItemCheckbox
                 value='conversations'
@@ -253,7 +255,7 @@ const DirectTimeline: React.FC<ColumnBase> = ({ columnId, multiColumn }) => {
       )}
 
       <Helmet>
-        <title>{intl.formatMessage(messages.title_redesign)}</title>
+        <title>{title}</title>
         <meta name='robots' content='noindex' />
       </Helmet>
     </Column>
