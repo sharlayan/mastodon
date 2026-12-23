@@ -25,7 +25,6 @@ import { FeedColumnSettings } from '../public_timeline/components/feed_column_se
 import { MultiColumnMenuItems } from '@/flavours/glitch/components/column_header/multicolumn_settings';
 
 const messages = defineMessages({
-  title: { id: 'column.community', defaultMessage: 'Local timeline' },
   titleRoleplay: { id: 'navigation_bar.roleplay_public_timeline', defaultMessage: 'Public timeline' },
   title_redesign: { id: 'column.this_server', defaultMessage: 'This Server' },
 });
@@ -142,25 +141,30 @@ class CommunityTimeline extends PureComponent {
 
     return (
       <Column bindToDocument={!multiColumn} label={title}>
-          <ColumnHeader
-            title={title}
-            withUnreadMarker={hasUnread}
-            extraButtons={
-              <ColumnSettingsMenu
-                labelPrefix={title}
-              >
-                <FeedColumnSettings localOnly columnId={columnId} />
-                {multiColumn && (
-                  <MultiColumnMenuItems
-                    withDivider
-                    pinned={pinned}
-                    onPin={this.handlePin}
-                    onMove={this.handleMove}
-                  />
-                )}
-              </ColumnSettingsMenu>
-            }
-          />
+        <ColumnHeader
+          title={title}
+          withUnreadMarker={hasUnread}
+          extraButtons={
+            <ColumnSettingsMenu
+              label={
+                <FormattedMessage
+                  id='column.public_feeds_settings'
+                  defaultMessage='Public Feed Settings'
+                />
+              }
+            >
+              <FeedColumnSettings localOnly columnId={columnId} />
+              {multiColumn && (
+                <MultiColumnMenuItems
+                  withDivider
+                  pinned={pinned}
+                  onPin={this.handlePin}
+                  onMove={this.handleMove}
+                />
+              )}
+            </ColumnSettingsMenu>
+          }
+        />
 
         <StatusListContainer
           prepend={<DismissableBanner id='community_timeline'><FormattedMessage id='dismissable_banner.community_timeline' defaultMessage='These are the most recent public posts from people whose accounts are hosted by {domain}.' values={{ domain }} /></DismissableBanner>}

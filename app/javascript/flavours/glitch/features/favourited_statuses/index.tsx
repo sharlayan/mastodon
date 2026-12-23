@@ -1,6 +1,6 @@
 import { useEffect, useCallback } from 'react';
 
-import { defineMessages, useIntl, FormattedMessage } from 'react-intl';
+import { useIntl, FormattedMessage } from 'react-intl';
 
 import { Helmet } from '@unhead/react/helmet';
 
@@ -23,14 +23,6 @@ import StatusList from 'flavours/glitch/components/status_list';
 import { getStatusList } from 'flavours/glitch/selectors';
 import { MyArchiveTabs } from 'flavours/glitch/sharlayan/my_archive/tabs';
 import { useAppDispatch, useAppSelector } from 'flavours/glitch/store';
-
-const messages = defineMessages({
-  heading: { id: 'column.favourites', defaultMessage: 'Favorites' },
-  heading_redesign: {
-    id: 'navigation_bar.liked_posts',
-    defaultMessage: 'Liked Posts',
-  },
-});
 
 const Favourites: React.FC<{ columnId: string; multiColumn: boolean }> = ({
   columnId,
@@ -81,7 +73,10 @@ const Favourites: React.FC<{ columnId: string; multiColumn: boolean }> = ({
     />
   );
 
-  const title = intl.formatMessage(messages.heading_redesign);
+  const title = intl.formatMessage({
+    id: 'navigation_bar.liked_posts',
+    defaultMessage: 'Liked Posts',
+  });
 
   return (
     <Column bindToDocument={!multiColumn} label={title}>
@@ -90,7 +85,14 @@ const Favourites: React.FC<{ columnId: string; multiColumn: boolean }> = ({
         withBackButton={multiColumn && !pinned && 'auto'}
         extraButtons={
           multiColumn && (
-            <ColumnSettingsMenu labelPrefix={title}>
+            <ColumnSettingsMenu
+              label={
+                <FormattedMessage
+                  id='column.settings'
+                  defaultMessage='Column Settings'
+                />
+              }
+            >
               <MultiColumnMenuItems
                 onPin={handlePin}
                 onMove={handleMove}

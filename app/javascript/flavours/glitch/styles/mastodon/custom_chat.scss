@@ -162,6 +162,15 @@
       min-width: 0;
     }
 
+    .conversation__unread {
+      display: inline-block;
+      background: var(--color-text-brand);
+      border-radius: 50%;
+      width: 0.625rem;
+      height: 0.625rem;
+      margin: -0.1ex 0.15em 0.1ex;
+    }
+
     &.unread .display-name__html {
       font-weight: 700;
     }
