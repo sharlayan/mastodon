@@ -16,6 +16,7 @@ import {
 import { compareId } from '../compare_id';
 import {
   findGroupedConversationIndex,
+  isGroupedConversationMember,
   mergeGroupedConversation,
   mergeGroupedConversationMemberIds,
   sharlayanConversationToMap,
@@ -110,7 +111,7 @@ export default function conversations(state = initialState, action) {
     return state.update('mounted', count => count - 1);
   case CONVERSATIONS_READ:
     return state.update('items', list => list.map(item => {
-      if (item.get('id') === action.id) {
+      if (isGroupedConversationMember(item, action.id)) {
         return item.set('unread', false);
       }
 

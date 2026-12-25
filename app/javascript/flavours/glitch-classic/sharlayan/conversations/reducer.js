@@ -3,6 +3,9 @@ import { List as ImmutableList } from 'immutable';
 export const sharlayanConversationToMap = (conversation, item) =>
   conversation.set('member_ids', ImmutableList(item.member_ids || [item.id]));
 
+export const isGroupedConversationMember = (conversation, id) =>
+  conversation.get('id') === id || conversation.get('member_ids', ImmutableList()).includes(id);
+
 export const findGroupedConversationIndex = (conversations, item) =>
   conversations.findIndex(conversation => {
     const accounts = conversation.get('accounts');
