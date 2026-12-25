@@ -104,6 +104,7 @@ export const updateConversations = conversation => (dispatch, getState) => {
 
     if (expandedGroup) {
       dispatch(expandConversations());
+      updateGroupedConversationTimeline({ dispatch, getState, updateTimeline, conversation });
       return;
     }
   }

@@ -23,8 +23,7 @@ import { Column } from 'flavours/glitch-classic/components/column';
 import { ColumnHeader } from 'flavours/glitch-classic/components/column/header';
 import { DisplayName } from 'flavours/glitch-classic/components/display_name';
 import { IconButton } from 'flavours/glitch-classic/components/icon_button';
-import { me } from 'flavours/glitch-classic/initial_state';
-import { makeGetConversationRecipientAccounts } from 'flavours/glitch-classic/sharlayan/conversations/selectors';
+import { getConversationGroup, makeGetConversationRecipientAccounts, recipientIdsFromStatuses } from 'flavours/glitch-classic/sharlayan/conversations/selectors';
 
 import { ChatMessage } from './components/chat_message';
 import { DirectComposer } from './components/direct_composer';
@@ -46,7 +45,7 @@ const ConversationThread = ({ multiColumn, columnId, params }) => {
   const messagesRef = useRef();
   const timelineId = `conversation:${conversationId}`;
 
-  const conversation = useSelector(state => state.getIn(['conversations', 'items']).find(item => item.get('id') === conversationId));
+  const conversation = useSelector(state => getConversationGroup(state, conversationId));
   const preserveGroup = useSelector(state => state.getIn(['settings', 'direct', 'preserve_group_on_new_mentions'], false));
 
   const items = useSelector(state => state.getIn(['timelines', timelineId, 'items']) || ImmutableList());
@@ -62,34 +61,7 @@ const ConversationThread = ({ multiColumn, columnId, params }) => {
       return conversation.get('accounts').toArray();
     }
 
-    const ids = [];
-    const seen = new Set();
-
-    statusIds.forEach(id => {
-      const status = statuses.get(id);
-
-      if (!status) {
-        return;
-      }
-
-      const authorId = status.get('account');
-
-      if (authorId && authorId !== me && !seen.has(authorId)) {
-        seen.add(authorId);
-        ids.push(authorId);
-      }
-
-      (status.get('mentions') || ImmutableList()).forEach(mention => {
-        const mentionId = mention.get('id');
-
-        if (mentionId && mentionId !== me && !seen.has(mentionId)) {
-          seen.add(mentionId);
-          ids.push(mentionId);
-        }
-      });
-    });
-
-    return ids;
+    return recipientIdsFromStatuses(statuses, statusIds) ?? [];
   }, [conversation, statusIds, statuses]);
 
   const getRecipientAccounts = useMemo(() => makeGetConversationRecipientAccounts(), []);

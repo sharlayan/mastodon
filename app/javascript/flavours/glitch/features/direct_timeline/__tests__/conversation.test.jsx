@@ -13,6 +13,7 @@ import { expandConversationStatuses } from 'flavours/glitch/actions/conversation
 
 import { dismissNotificationsForStatuses } from 'flavours/glitch/actions/notification_groups';
 
+import { DirectComposer } from '../components/direct_composer';
 import ConversationThread from '../conversation';
 
 vi.mock('react-redux', async importOriginal => ({
@@ -43,7 +44,7 @@ vi.mock('flavours/glitch/components/circular_progress', () => ({ CircularProgres
 vi.mock('flavours/glitch/components/display_name', () => ({ DisplayName: () => null }));
 vi.mock('flavours/glitch/components/icon_button', () => ({ IconButton: () => null }));
 vi.mock('../components/chat_message', () => ({ ChatMessage: () => null }));
-vi.mock('../components/direct_composer', () => ({ DirectComposer: () => null }));
+vi.mock('../components/direct_composer', () => ({ DirectComposer: vi.fn(() => null) }));
 
 let state;
 
@@ -87,6 +88,39 @@ describe('opening a DM conversation', () => {
     rerender(conversationView());
 
     expect(dismissNotificationsForStatuses).not.toHaveBeenCalled();
+  });
+});
+
+describe('resolving DM conversation recipients', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    vi.mocked(useDispatch).mockReturnValue(vi.fn(() => vi.fn()));
+    vi.mocked(useSelector).mockImplementation(selector => selector(state));
+    state = fromJS({
+      conversations: { items: [] },
+      accounts: {},
+      statuses: { received: { account: 'sender', visibility: 'direct', mentions: [{ id: 'self' }, { id: 'third' }] } },
+      timelines: { 'conversation:conversation': { items: ['received'] } },
+    });
+    state.notificationGroups = { groups: [] };
+  });
+
+  afterEach(() => {
+    cleanup();
+  });
+
+  it('uses the group that contains the opened member ID before the loaded statuses', () => {
+    const recipientIds = () => vi.mocked(DirectComposer).mock.lastCall[0].recipientIds;
+    const { rerender } = render(conversationView());
+
+    expect(recipientIds()).toEqual(['sender', 'third']);
+
+    state = state.setIn(['conversations', 'items'], fromJS([
+      { id: 'latest', accounts: ['sender'], member_ids: ['conversation', 'latest'] },
+    ]));
+    rerender(conversationView());
+
+    expect(recipientIds()).toEqual(['sender']);
   });
 });
 
