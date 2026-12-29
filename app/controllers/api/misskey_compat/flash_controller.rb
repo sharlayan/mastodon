@@ -26,6 +26,7 @@ class Api::MisskeyCompat::FlashController < Api::MisskeyCompat::BaseController
     script: MisskeyFlash::SCRIPT_LENGTH_LIMIT,
   }.freeze
 
+  prohibits_moved_accounts :create, :like, :unlike, :update
   requires_write_scope :create, :update, :destroy, :like, :unlike
   requires_misskey_permission 'read:account', *OPTIONAL_AUTHENTICATION_ACTIONS
   requires_misskey_permission 'read:flash', :mine

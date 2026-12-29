@@ -73,6 +73,19 @@ RSpec.describe MisskeyCompat::MiAuth do
       expect(declared - described_class::SUPPORTED_PERMISSIONS).to be_empty
     end
 
+    it 'checks queue statistics against the queue permission while keeping admin permissions out of MiAuth' do
+      expect(Api::MisskeyCompat::Admin::QueueController.misskey_admin_endpoints.fetch('stats').kind).to eq('read:admin:queue')
+      expect(described_class::SUPPORTED_PERMISSIONS.grep(/:admin:/)).to be_empty
+    end
+
+    it 'only restricts moved accounts on actions that run the user check' do
+      restricted = compat_controllers.flat_map do |klass|
+        klass.misskey_moved_restricted_actions.map { |action| [klass, action] }
+      end
+
+      expect(restricted - credentialed_actions).to be_empty
+    end
+
     it 'never lets a read permission satisfy a write action' do
       mismatched = compat_controllers.flat_map do |klass|
         klass.misskey_write_actions.filter_map do |action|

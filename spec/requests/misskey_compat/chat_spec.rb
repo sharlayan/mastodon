@@ -426,6 +426,14 @@ RSpec.describe 'Misskey-compat chat endpoints' do
     post '/api/chat/messages/create-to-user', params: { i: grant.token, toUserId: mi_id(other.account), text: 'no' }, as: :json
     expect(response).to have_http_status(403)
 
+    room = group_conversation
+    post '/api/chat/rooms/members', params: { i: grant.token, roomId: mi_id(room) }, as: :json
+    expect(response).to have_http_status(403)
+
+    writer = MisskeyCompat::MiAuth.issue_token(user, permissions: ['write:chat'])
+    post '/api/chat/rooms/members', params: { i: writer.token, roomId: mi_id(room) }, as: :json
+    expect(response).to have_http_status(200)
+
     grant = MisskeyCompat::MiAuth.issue_token(user, name: 'Notes reader', permissions: ['read:notes'])
     post '/api/chat/history', params: { i: grant.token }, as: :json
     expect(response).to have_http_status(403)

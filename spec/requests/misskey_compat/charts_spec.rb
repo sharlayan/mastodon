@@ -173,7 +173,7 @@ RSpec.describe 'Misskey-compat charts' do
       post "/api/charts/user/#{name}", params: { i: token, userId: MisskeyCompat::MiId.encode(other.id), span: 'day', limit: 1 }, as: :json
 
       expect(response).to have_http_status(403), name
-      expect(response.parsed_body.dig('error', 'code')).to eq('PERMISSION_DENIED')
+      expect(response.parsed_body[:error]).to include(code: 'PERMISSION_DENIED', kind: 'permission')
     end
   ensure
     Setting.drive_enabled = false

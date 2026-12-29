@@ -23,8 +23,7 @@ class Api::MisskeyCompat::Admin::QueueController < Api::MisskeyCompat::Admin::Se
   SEARCH_LIMIT = 1_000
   EMPTY_METRICS = { meta: { count: 0, prevTS: 0, prevCount: 0 }, data: [], count: 0 }.freeze
 
-  misskey_admin_endpoint :stats, kind: 'read:admin:emoji', permission: :view_devops
-  misskey_admin_endpoint :queues, :queue_stats, :jobs, :show_job, :show_job_logs, :deliver_delayed, :inbox_delayed, kind: 'read:admin:queue', permission: :view_devops
+  misskey_admin_endpoint :stats, :queues, :queue_stats, :jobs, :show_job, :show_job_logs, :deliver_delayed, :inbox_delayed, kind: 'read:admin:queue', permission: :view_devops
   misskey_admin_endpoint :clear, :promote_jobs, :retry_job, :remove_job, kind: 'write:admin:queue', permission: :view_devops
 
   before_action :set_queue, except: [:stats, :queues, :deliver_delayed, :inbox_delayed]

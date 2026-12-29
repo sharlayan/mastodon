@@ -3,6 +3,7 @@
 class Api::MisskeyCompat::DriveController < Api::MisskeyCompat::BaseController
   include Redisable
 
+  prohibits_moved_accounts :create, :upload_from_url
   requires_write_scope :create, :update, :destroy, :move_bulk, :upload_from_url
   requires_misskey_permission 'read:drive', :overview, :stream, :attached_notes, :attached_chat_messages, :index, :show, :find, :find_by_hash, :check_existence
   requires_misskey_permission 'write:drive', :create, :update, :destroy, :move_bulk, :upload_from_url
@@ -188,7 +189,7 @@ class Api::MisskeyCompat::DriveController < Api::MisskeyCompat::BaseController
   def require_chat_read_permission!
     return if current_misskey_grant.nil? || current_misskey_grant.allows?('read:chat')
 
-    render_error('Insufficient token scope', 'PERMISSION_DENIED', 403)
+    render_app_permission_denied
   end
 
   def valid_attached_chat_params?

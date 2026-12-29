@@ -39,7 +39,7 @@ module Api::MisskeyCompat::AdminModerationAccess
     elsif !current_user.functional?
       render_error('Account is not available', 'AUTHENTICATION_FAILED', 403)
     elsif !misskey_admin_token_allows?(endpoint)
-      render_error('Insufficient token scope', 'PERMISSION_DENIED', 403)
+      render_app_permission_denied
     elsif endpoint.secure && !native_user_token?
       render_error(I18n.t('errors.403'), 'ACCESS_DENIED', 403, id: self.class::ACCESS_DENIED_ID)
     elsif !Admin::BasePolicy.new(current_account, :base).access?

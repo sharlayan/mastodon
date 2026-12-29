@@ -37,12 +37,30 @@ RSpec.describe 'Misskey-compat near-miss endpoints' do
     let(:uri)        { 'https://remote.example/users/alice' }
     let(:object)     { { '@context' => 'https://www.w3.org/ns/activitystreams', 'id' => uri, 'type' => 'Person' } }
 
-    it 'returns the raw ActivityPub object to an administrator' do
+    before do
       dereferencer = instance_double(ActivityPub::Dereferencer, object: object)
       allow(ActivityPub::Dereferencer).to receive(:new).with(uri, signature_actor: admin.account).and_return(dereferencer)
+    end
 
+    it 'returns the raw ActivityPub object to an administrator' do
       post '/api/ap/get', params: { i: admin_token, uri: uri }, as: :json
 
+      expect(response).to have_http_status(200)
+      expect(response.parsed_body).to eq(object)
+    end
+
+    it 'requires the federation permission as well as the administrator role for MiAuth' do
+      reader = MisskeyCompat::MiAuth.issue_token(admin, permissions: ['read:account'])
+      post '/api/ap/get', params: { i: reader.token, uri: uri }, as: :json
+      expect(response).to have_http_status(403)
+      expect(response.parsed_body[:error]).to include(code: 'PERMISSION_DENIED', kind: 'permission')
+
+      regular = MisskeyCompat::MiAuth.issue_token(user, permissions: ['read:federation'])
+      post '/api/ap/get', params: { i: regular.token, uri: uri }, as: :json
+      expect(response).to have_http_status(403)
+
+      allowed = MisskeyCompat::MiAuth.issue_token(admin, permissions: ['read:federation'])
+      post '/api/ap/get', params: { i: allowed.token, uri: uri }, as: :json
       expect(response).to have_http_status(200)
       expect(response.parsed_body).to eq(object)
     end
@@ -51,7 +69,7 @@ RSpec.describe 'Misskey-compat near-miss endpoints' do
       post '/api/ap/get', params: { i: read_token, uri: uri }, as: :json
 
       expect(response).to have_http_status(403)
-      expect(response.parsed_body.dig('error', 'code')).to eq('PERMISSION_DENIED')
+      expect(response.parsed_body[:error]).to include(code: 'PERMISSION_DENIED', kind: 'permission')
 
       post '/api/ap/get', params: { i: admin_token, uri: 'file:///etc/passwd' }, as: :json
 

@@ -1,12 +1,12 @@
 # frozen_string_literal: true
 
 class Api::MisskeyCompat::AchievementsController < Api::MisskeyCompat::BaseController
+  prohibits_moved_accounts :claim
   requires_write_scope :claim
   requires_misskey_permission 'read:account', :index
   requires_misskey_permission 'write:account', :claim
 
   before_action :require_user!, only: :claim
-  before_action :prohibit_moved_account!, only: :claim
   before_action :require_user_if_authenticated!, only: :index
 
   def index

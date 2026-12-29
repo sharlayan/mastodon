@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 class Api::MisskeyCompat::FollowingController < Api::MisskeyCompat::BaseController
+  prohibits_moved_accounts :create
   requires_write_scope :create, :update, :update_all, :destroy, :accept_request, :reject_request, :cancel_request, :invalidate
   requires_misskey_permission 'read:following', :requests, :index, :sent_requests
   requires_misskey_permission 'write:following', :create, :update, :update_all, :destroy, :accept_request, :reject_request, :cancel_request, :invalidate

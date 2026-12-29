@@ -59,6 +59,7 @@ class Api::MisskeyCompat::IController < Api::MisskeyCompat::BaseController
   EMAIL_UNAVAILABLE_ID = 'a2defefb-f220-8849-0af6-17f816099323'
   EMAIL_REQUIRED_ID = '324c7a88-59f2-492f-903f-89134f93e47e'
 
+  prohibits_moved_accounts :pin
   requires_write_scope :update, :read_announcement, :pin, :unpin, :change_password, :update_email
   requires_misskey_permission 'read:account', :show
   requires_misskey_permission 'write:account', :update, :read_announcement, :pin, :unpin, :change_password, :update_email

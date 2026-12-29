@@ -20,6 +20,30 @@ RSpec.describe 'Misskey-compat Drive endpoints', :attachment_processing do
   end
 
   describe 'POST /api/drive/files/create' do
+    it 'requires write:drive for both upload paths independently from posting and reading files' do
+      reader = MisskeyCompat::MiAuth.issue_token(user, permissions: %w(read:drive write:notes))
+      writer = MisskeyCompat::MiAuth.issue_token(user, permissions: ['write:drive'])
+      allow(DriveFileFromURLWorker).to receive(:enqueue)
+
+      expect do
+        post '/api/drive/files/create', params: { i: reader.token, file: fixture_file_upload('attachment.jpg', 'image/jpeg') }
+      end.to not_change(DriveFile, :count)
+      expect(response).to have_http_status(403)
+      expect(response.parsed_body[:error]).to include(code: 'PERMISSION_DENIED', kind: 'permission', id: '1370e5b7-d4eb-4566-bb1d-7748ee6a1838')
+      expect(response.headers['WWW-Authenticate']).to include('error="insufficient_scope"')
+
+      post '/api/drive/files/upload-from-url', params: { i: reader.token, url: 'https://example.com/image.jpg' }, as: :json
+      expect(response).to have_http_status(403)
+      expect(DriveFileFromURLWorker).to_not have_received(:enqueue)
+
+      post '/api/drive/files/create', params: { i: writer.token, file: fixture_file_upload('attachment.jpg', 'image/jpeg') }
+      expect(response).to have_http_status(200)
+
+      post '/api/drive/files/upload-from-url', params: { i: writer.token, url: 'https://example.com/image.jpg' }, as: :json
+      expect(response).to have_http_status(204)
+      expect(DriveFileFromURLWorker).to have_received(:enqueue).once
+    end
+
     it 'enforces the upload limit for a bypass role when server bypass is disabled' do
       user.role.update!(extra_permissions: UserRole::EXTRA_FLAGS[:bypass_rate_limit])
       Setting.rate_limit_bypass_enabled = false

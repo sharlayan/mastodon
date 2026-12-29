@@ -3,6 +3,7 @@
 class Api::MisskeyCompat::ClipsController < Api::MisskeyCompat::BaseController
   include Api::ClipNotesRateLimit
 
+  prohibits_moved_accounts :add_note, :create, :favorite, :remove_note, :unfavorite, :update
   requires_write_scope :create, :update, :destroy, :add_note, :remove_note, :favorite, :unfavorite
   requires_misskey_permission 'read:account', :index, :show, :notes, :by_user
   requires_misskey_permission 'write:account', :create, :update, :destroy, :add_note, :remove_note

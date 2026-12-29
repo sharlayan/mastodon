@@ -16,6 +16,7 @@ module MisskeyCompat::MiAuth
     read:chat write:chat
     read:drive write:drive
     read:favorites write:favorites
+    read:federation
     read:following write:following
     read:invite-codes write:invite-codes
     read:mutes write:mutes

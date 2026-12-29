@@ -10,6 +10,7 @@ class Api::MisskeyCompat::PagesController < Api::MisskeyCompat::BaseController
   AUTHENTICATED_ACTIONS = %i(featured index likes create update destroy like unlike push).freeze
   PAGE_ASSOCIATIONS = [:account, { eye_catching_media_attachment: { drive_file: :custom_name } }].freeze
 
+  prohibits_moved_accounts :create, :like, :unlike, :update
   requires_write_scope :create, :update, :destroy, :like, :unlike, :push
   requires_misskey_permission 'read:pages', :featured, :index, :show, :by_user
   requires_misskey_permission 'read:page-likes', :likes
