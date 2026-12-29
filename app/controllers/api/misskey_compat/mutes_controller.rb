@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 class Api::MisskeyCompat::MutesController < Api::MisskeyCompat::BaseController
+  prohibits_moved_accounts :create, :renote_create
   requires_write_scope :create, :destroy, :renote_create, :renote_destroy
   requires_misskey_permission 'read:mutes', :index, :renote_list
   requires_misskey_permission 'write:mutes', :create, :destroy, :renote_create, :renote_destroy

@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 class Api::MisskeyCompat::ChatController < Api::MisskeyCompat::BaseController
-  READ_ACTIONS = %i(history user_timeline room_timeline show search owned_rooms joining_rooms room_members show_room invitations_inbox invitations_outbox).freeze
+  READ_ACTIONS = %i(history user_timeline room_timeline show search owned_rooms joining_rooms show_room invitations_inbox invitations_outbox).freeze
   WRITE_ACTIONS = %i(read_all create_to_user create_to_room update destroy react unreact create_room update_room destroy_room mute_room leave_room kick_member join_room create_invitation ignore_invitation reject_invitation cancel_invitation).freeze
   BOOLEAN_VALUES = [true, false].freeze
   NULLABLE_SEARCH_IDS = %i(userId roomId).freeze
@@ -22,9 +22,10 @@ class Api::MisskeyCompat::ChatController < Api::MisskeyCompat::BaseController
     reject_invitation: %i(roomId), cancel_invitation: %i(invitationId)
   }.freeze
 
+  prohibits_moved_accounts :create_to_user, :create_to_room, :create_room, :create_invitation
   requires_write_scope(*WRITE_ACTIONS)
   requires_misskey_permission('read:chat', *READ_ACTIONS)
-  requires_misskey_permission('write:chat', *WRITE_ACTIONS)
+  requires_misskey_permission('write:chat', *WRITE_ACTIONS, :room_members)
 
   before_action :require_chat_enabled!
   before_action :require_user!

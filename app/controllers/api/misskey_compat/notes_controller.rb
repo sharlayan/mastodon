@@ -31,6 +31,8 @@ class Api::MisskeyCompat::NotesController < Api::MisskeyCompat::BaseController
   SCALAR_ID_PARAMS = %i(noteId replyId renoteId draftId).freeze
   OPTIONAL_AUTHENTICATION_ACTIONS = %i(index show show_partial_bulk children replies conversation renotes note_reactions featured clips).freeze
 
+  prohibits_moved_accounts :create, :drafts_list, :drafts_create, :drafts_delete, :drafts_update, :drafts_count,
+                           :favorites_create, :polls_vote, :reactions_create
   requires_write_scope :unrenote, :thread_muting_create, :thread_muting_delete,
                        :reactions_create, :reactions_delete, :create, :update,
                        :scheduled_cancel, :drafts_create, :drafts_update, :drafts_delete,

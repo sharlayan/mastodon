@@ -3,13 +3,13 @@
 class Api::MisskeyCompat::ListsController < Api::MisskeyCompat::BaseController
   PUBLIC_READ_ACTIONS = %i(index show memberships).freeze
 
+  prohibits_moved_accounts :create, :create_from_public, :pull, :push, :update_membership
   requires_write_scope :create, :update, :destroy, :push, :pull, :update_membership, :favorite, :unfavorite, :create_from_public
   requires_misskey_permission 'read:account', :index, :show, :timeline, :memberships
   requires_misskey_permission 'write:account', :create, :update, :destroy, :push, :pull, :update_membership, :favorite, :unfavorite, :create_from_public
 
   before_action :require_user!, except: PUBLIC_READ_ACTIONS
   before_action :require_user_if_authenticated!, only: PUBLIC_READ_ACTIONS
-  before_action :prohibit_moved_account!, only: :create_from_public
   before_action :set_list!, only: [:show, :update, :destroy, :push, :pull, :timeline, :memberships, :update_membership]
   before_action :set_public_list!, only: [:favorite, :unfavorite]
 

@@ -7,7 +7,6 @@ module Api::MisskeyCompat::Admin::ServerAccess
 
   CREDENTIAL_REQUIRED_ID = '1384574d-a912-4b81-8601-c7b1c4085df1'
   SUSPENDED_ID = 'a8c724b3-6e9c-4b46-b1a8-bc3ed6258370'
-  PERMISSION_DENIED_ID = '1370e5b7-d4eb-4566-bb1d-7748ee6a1838'
   ROLE_DENIED = {
     moderator: ['You are not assigned to a moderator role', 'd33d5333-db36-423d-a8f9-1a2b9549da41'],
     admin: ['You are not assigned to an administrator role', 'c3d38592-54c0-429d-be96-5636b0431a61'],
@@ -59,10 +58,6 @@ module Api::MisskeyCompat::Admin::ServerAccess
   def render_role_denied
     message, id = ROLE_DENIED.fetch(misskey_admin_endpoint.role)
     render_error(message, 'ROLE_PERMISSION_DENIED', 403, id: id, kind: 'permission')
-  end
-
-  def render_app_permission_denied
-    render_error('Your app does not have the necessary permissions to use this endpoint', 'PERMISSION_DENIED', 403, id: PERMISSION_DENIED_ID, kind: 'permission')
   end
 
   def require_admin_object_body!

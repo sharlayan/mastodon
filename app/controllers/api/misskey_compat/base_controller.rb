@@ -29,8 +29,13 @@ class Api::MisskeyCompat::BaseController < ApplicationController
 
   RequesterIdentity = Struct.new(:id)
 
+  class_attribute :misskey_moved_restricted_actions, instance_writer: false, default: []
   class_attribute :misskey_write_actions, instance_writer: false, default: []
   class_attribute :misskey_action_permissions, instance_writer: false, default: {}
+
+  def self.prohibits_moved_accounts(*actions)
+    self.misskey_moved_restricted_actions = (misskey_moved_restricted_actions + actions.map(&:to_s)).uniq.freeze
+  end
 
   def self.requires_write_scope(*actions)
     self.misskey_write_actions = (misskey_write_actions + actions.map(&:to_s)).uniq.freeze
@@ -143,8 +148,10 @@ class Api::MisskeyCompat::BaseController < ApplicationController
       render_error('Authentication required', code, 401)
     elsif !current_user.functional?
       render_error('Account is not available', 'AUTHENTICATION_FAILED', 403)
-    elsif current_misskey_grant ? !current_misskey_grant.allows?(required_misskey_permission) : !current_token.scopes.exists?(required_token_scope)
-      render_error('Insufficient token scope', 'PERMISSION_DENIED', 403)
+    elsif misskey_moved_restricted_actions.include?(action_name) && current_account.moved?
+      render_error('You have moved your account', 'YOUR_ACCOUNT_MOVED', 403, id: '56f20ec9-fd06-4fa5-841b-edd6d7d4fa31', kind: 'permission')
+    elsif !token_allows_action?
+      render_app_permission_denied
     end
   end
 
@@ -174,14 +181,22 @@ class Api::MisskeyCompat::BaseController < ApplicationController
     render_error(I18n.t('errors.403'), 'ACCESS_DENIED', 403, id: ACCESS_DENIED_ID)
   end
 
-  def prohibit_moved_account!
-    render_error('You have moved your account', 'YOUR_ACCOUNT_MOVED', 403, id: '56f20ec9-fd06-4fa5-841b-edd6d7d4fa31', kind: 'permission') if current_account&.moved?
+  def render_app_permission_denied
+    message = 'Your app does not have the necessary permissions to use this endpoint'
+    response.set_header('WWW-Authenticate', %(Bearer realm="Misskey", error="insufficient_scope", error_description="#{message}"))
+    render_error(message, 'PERMISSION_DENIED', 403, id: '1370e5b7-d4eb-4566-bb1d-7748ee6a1838', kind: 'permission')
   end
 
   def current_misskey_grant
     return @current_misskey_grant if defined?(@current_misskey_grant)
 
     @current_misskey_grant = current_token&.misskey_access_grant
+  end
+
+  def token_allows_action?
+    return current_misskey_grant.allows?(required_misskey_permission) if current_misskey_grant
+
+    current_token.scopes.exists?(required_token_scope)
   end
 
   def required_misskey_permission

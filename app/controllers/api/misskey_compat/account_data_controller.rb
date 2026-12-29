@@ -54,12 +54,12 @@ class Api::MisskeyCompat::AccountDataController < Api::MisskeyCompat::BaseContro
     },
   }.freeze
 
+  prohibits_moved_accounts(*IMPORT_ACTIONS, :import_antennas)
   requires_write_scope(*EXPORT_ACTIONS, *IMPORT_ACTIONS, *OWN_RATE_LIMIT_ACTIONS)
   requires_misskey_permission 'write:account', *EXPORT_ACTIONS, *IMPORT_ACTIONS, *OWN_RATE_LIMIT_ACTIONS
 
   before_action :require_user!
   before_action :require_native_user_token!
-  before_action :prohibit_moved_account!, only: :import_antennas
   before_action :require_drive_enabled!, except: :export_notes
   before_action :require_clips_enabled!, only: :export_clips
   before_action :require_antennas_enabled!, only: ANTENNA_ACTIONS

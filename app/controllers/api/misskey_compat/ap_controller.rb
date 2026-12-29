@@ -1,7 +1,8 @@
 # frozen_string_literal: true
 
 class Api::MisskeyCompat::ApController < Api::MisskeyCompat::BaseController
-  requires_misskey_permission 'read:account', :show, :get
+  requires_misskey_permission 'read:account', :show
+  requires_misskey_permission 'read:federation', :get
 
   before_action :require_user!
   before_action :require_administrator!, only: :get
@@ -47,7 +48,7 @@ class Api::MisskeyCompat::ApController < Api::MisskeyCompat::BaseController
   private
 
   def require_administrator!
-    render_error('Administrator permission required', 'PERMISSION_DENIED', 403) unless current_user.can?(:administrator)
+    render_error('Administrator permission required', 'PERMISSION_DENIED', 403, kind: 'permission') unless current_user.can?(:administrator)
   end
 
   def http_uri?(uri)

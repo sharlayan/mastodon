@@ -29,6 +29,7 @@ class Api::MisskeyCompat::ChannelsController < Api::MisskeyCompat::BaseControlle
   WRITE_ACTIONS = %i(create update follow unfollow favorite unfavorite mute_create mute_delete).freeze
   USER_ACTIONS = (WRITE_ACTIONS + %i(owned followed my_favorites mute_list)).freeze
 
+  prohibits_moved_accounts :create, :favorite, :follow, :unfavorite, :unfollow, :mute_create, :mute_delete, :mute_list
   requires_write_scope(*WRITE_ACTIONS)
   requires_misskey_permission 'read:account', *OPTIONAL_AUTHENTICATION_ACTIONS
   requires_misskey_permission 'read:channels', :owned, :followed, :my_favorites, :mute_list

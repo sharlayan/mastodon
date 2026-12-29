@@ -3,6 +3,7 @@
 class Api::MisskeyCompat::AntennasController < Api::MisskeyCompat::BaseController
   include Api::AntennaFeatureConcern
 
+  prohibits_moved_accounts :create, :remove_note, :update
   requires_write_scope :create, :update, :destroy, :remove_note
   requires_misskey_permission 'read:account', :index, :show, :notes
   requires_misskey_permission 'write:account', :create, :update, :destroy, :remove_note
